@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from './useAuth';
+import { SUPABASE_URL } from '../config/supabase.config';
 
 interface Subscription {
   status: 'trialing' | 'active' | 'canceled' | 'expired' | 'none';
@@ -82,7 +83,7 @@ export function useSubscription() {
     if (!session) throw new Error('Sesión expirada');
 
     const resp = await fetch(
-      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-payment`,
+      `${SUPABASE_URL}/functions/v1/create-payment`,
       {
         method: 'POST',
         headers: {
