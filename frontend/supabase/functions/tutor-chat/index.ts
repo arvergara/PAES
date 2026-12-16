@@ -7,13 +7,13 @@
 // Secretos requeridos (supabase secrets set ...):
 //   ANTHROPIC_API_KEY   clave de la API de Anthropic
 // Opcionales:
-//   TUTOR_MODEL         modelo de Claude (por defecto claude-opus-5-5)
+//   TUTOR_MODEL         modelo de Claude (por defecto claude-haiku-5-5)
 //   TUTOR_DAILY_LIMIT   mensajes por alumno en 24 horas (por defecto 40)
 
 import Anthropic from 'npm:@anthropic-ai/sdk@1.20.0';
 import { supabaseAdmin, corsHeaders, getUser } from '../_shared/supabase-admin.ts';
 
-const MODEL = Deno.env.get('TUTOR_MODEL') || 'claude-opus-5-5';
+const MODEL = Deno.env.get('TUTOR_MODEL') || 'claude-haiku-5-5';
 const DAILY_LIMIT = Number(Deno.env.get('TUTOR_DAILY_LIMIT') || '40');
 const MAX_TURNS = 10; // preguntas del alumno por pregunta PAES
 const MAX_CHARS = 1500;

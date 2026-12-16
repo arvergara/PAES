@@ -25,7 +25,7 @@ Después de contestar una pregunta en modo práctica (TestMode y ReadingTestMode
    cd frontend
    supabase secrets set ANTHROPIC_API_KEY=sk-ant-... --project-ref bmsmmlymsjpydpealmcw
    # opcionales
-   supabase secrets set TUTOR_MODEL=claude-haiku-5-5 TUTOR_DAILY_LIMIT=40 --project-ref bmsmmlymsjpydpealmcw
+   supabase secrets set TUTOR_MODEL=claude-sonnet-5-5 TUTOR_DAILY_LIMIT=40  # el modelo por defecto es claude-haiku-5-5 --project-ref bmsmmlymsjpydpealmcw
    ```
 3. Desplegar la función:
    ```bash
