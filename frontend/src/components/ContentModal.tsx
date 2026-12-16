@@ -693,7 +693,7 @@ function SubjectDetail({ subjectKey, content, onBack }: {
 }) {
   const [expandedAreas, setExpandedAreas] = useState<Record<string, boolean>>({});
   const [expandedTemas, setExpandedTemas] = useState<Record<string, boolean>>({});
-  const [openTema, setOpenTema] = useState<{ name: string; subtemas: string[] } | null>(null);
+  const [openTema, setOpenTema] = useState<{ name: string; subtemas: string[]; area: string } | null>(null);
   const [showTimeline, setShowTimeline] = useState(false);
 
   if (showTimeline) {
@@ -701,11 +701,11 @@ function SubjectDetail({ subjectKey, content, onBack }: {
   }
 
   if (openTema) {
-    const lesson = getLesson(subjectKey, openTema.name);
+    const lesson = getLesson(subjectKey, openTema.name, openTema.area);
     if (lesson) {
       return (
         <LessonView
-          subjectName={content.name}
+          subjectName={`${content.name} · ${openTema.area}`}
           temaName={openTema.name}
           subtemas={openTema.subtemas}
           lesson={lesson}
@@ -814,7 +814,7 @@ function SubjectDetail({ subjectKey, content, onBack }: {
                       >
                         <span className="text-sm text-gray-300 flex items-center gap-2">
                           {tema.name}
-                          {getLesson(subjectKey, tema.name) && (
+                          {getLesson(subjectKey, tema.name, area.name) && (
                             <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-1.5 py-0.5">
                               Lección
                             </span>
@@ -832,10 +832,10 @@ function SubjectDetail({ subjectKey, content, onBack }: {
                         </div>
                       </button>
 
-                      {expandedTemas[temaKey] && getLesson(subjectKey, tema.name) && (
+                      {expandedTemas[temaKey] && getLesson(subjectKey, tema.name, area.name) && (
                         <div className="px-3 pb-2">
                           <button
-                            onClick={() => setOpenTema({ name: tema.name, subtemas: tema.subtemas })}
+                            onClick={() => setOpenTema({ name: tema.name, subtemas: tema.subtemas, area: area.name })}
                             className={`w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-white bg-gradient-to-r ${content.gradient} hover:opacity-90 transition-opacity`}
                           >
                             <GraduationCap className="w-4 h-4" />
