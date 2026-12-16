@@ -47,3 +47,4 @@ scripts/output/rebuild/images/
 
 # auditoría del banco (export de Supabase + imágenes, local)
 scripts/output/audit/
+scripts/output/captures/
