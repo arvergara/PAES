@@ -21,6 +21,8 @@ interface LessonViewProps {
   subtemas: string[];
   lesson: Lesson;
   gradient: string;
+  /** 'math' muestra 'Fórmulas'; 'humanities' muestra 'Conceptos clave'. */
+  variant?: 'math' | 'humanities';
   onBack: () => void;
 }
 
@@ -108,7 +110,8 @@ function PracticeItem({ exercise, index }: { exercise: PracticeExercise; index: 
   );
 }
 
-export function LessonView({ subjectName, temaName, subtemas, lesson, gradient, onBack }: LessonViewProps) {
+export function LessonView({ subjectName, temaName, subtemas, lesson, gradient, variant = 'math', onBack }: LessonViewProps) {
+  const isMath = variant === 'math';
   useEffect(() => {
     document.getElementById('content-modal-scroll')?.scrollTo({ top: 0 });
   }, []);
@@ -166,12 +169,12 @@ export function LessonView({ subjectName, temaName, subtemas, lesson, gradient, 
       {/* Fórmulas */}
       {lesson.formulas && lesson.formulas.length > 0 && (
         <section>
-          <SectionTitle icon={<Sigma className="w-4 h-4" />}>Fórmulas y reglas</SectionTitle>
-          <div className="grid sm:grid-cols-2 gap-2">
+          <SectionTitle icon={<Sigma className="w-4 h-4" />}>{isMath ? 'Fórmulas y reglas' : 'Conceptos clave'}</SectionTitle>
+          <div className={`grid gap-2 ${isMath ? 'sm:grid-cols-2' : ''}`}>
             {lesson.formulas.map((f) => (
               <div key={f.label} className="rounded-lg bg-gray-800/60 border border-gray-700/50 px-3 py-2.5">
                 <p className="text-xs text-gray-500">{f.label}</p>
-                <p className="text-sm font-mono text-indigo-200 mt-0.5">{f.value}</p>
+                <p className={`text-sm text-indigo-200 mt-0.5 ${isMath ? 'font-mono' : 'leading-relaxed'}`}>{f.value}</p>
               </div>
             ))}
           </div>
@@ -180,7 +183,7 @@ export function LessonView({ subjectName, temaName, subtemas, lesson, gradient, 
 
       {/* Ejemplos resueltos */}
       <section>
-        <SectionTitle icon={<PenLine className="w-4 h-4" />}>Ejemplos resueltos</SectionTitle>
+        <SectionTitle icon={<PenLine className="w-4 h-4" />}>{isMath ? 'Ejemplos resueltos' : 'Preguntas resueltas paso a paso'}</SectionTitle>
         <div className="space-y-3">
           {lesson.examples.map((ex, i) => (
             <div key={i} className="rounded-xl border border-gray-700/50 bg-gray-800/30 p-4">
@@ -191,7 +194,7 @@ export function LessonView({ subjectName, temaName, subtemas, lesson, gradient, 
               <ol className="space-y-1.5 mb-3">
                 {ex.steps.map((step, sIdx) => (
                   <li key={sIdx} className="flex gap-2.5 text-sm text-gray-300 leading-relaxed">
-                    <span className="flex-shrink-0 text-xs text-gray-500 font-semibold mt-0.5 w-12">
+                    <span className="flex-shrink-0 text-xs text-gray-500 font-semibold mt-0.5 w-12 whitespace-nowrap">
                       Paso {sIdx + 1}
                     </span>
                     <span>{step}</span>

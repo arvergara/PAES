@@ -710,6 +710,7 @@ function SubjectDetail({ subjectKey, content, onBack }: {
           subtemas={openTema.subtemas}
           lesson={lesson}
           gradient={content.gradient}
+          variant={subjectKey === 'M1' || subjectKey === 'M2' ? 'math' : 'humanities'}
           onBack={() => setOpenTema(null)}
         />
       );
