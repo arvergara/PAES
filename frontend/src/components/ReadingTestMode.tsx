@@ -10,6 +10,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { useThemeColors } from '../hooks/useThemeColors';
 import type { PausedSession } from '../hooks/useTestSession';
+import { TutorChat } from './TutorChat';
 import { ErrorTagPrompt, type ErrorTag } from './ErrorTagPrompt';
 import toast from 'react-hot-toast';
 
@@ -784,6 +785,15 @@ export function ReadingTestMode({
               <p className="text-gray-500 italic">No hay explicación disponible para esta pregunta.</p>
             )}
           </div>
+
+          {currentQuestion.id && (
+            <TutorChat
+              key={currentQuestionIndex}
+              questionId={currentQuestion.id}
+              studentAnswer={currentAnswer}
+              correctAnswer={currentQuestion.correctAnswer}
+            />
+          )}
 
           <button onClick={handleNext} className={`w-full px-6 py-3 ${colors.primary} text-white rounded-lg ${colors.primaryHover} transition-colors`}>
             {(() => {
