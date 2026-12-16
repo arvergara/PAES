@@ -4,6 +4,7 @@ import { useThemeColors } from '../hooks/useThemeColors';
 import type { Question } from '../types';
 import { QuestionContent } from './QuestionContent';
 import { ReportQuestionModal } from './ReportQuestionModal';
+import { QuestionIdBadge } from './QuestionIdBadge';
 
 const SUPABASE_STORAGE_URL = 'https://bmsmmlymsjpydpealmcw.supabase.co/storage/v1/object/public/questions-images';
 
@@ -86,7 +87,8 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="flex justify-end mb-2">
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <QuestionIdBadge questionId={question.id} refCode={question.ref_code} />
         <button
           type="button"
           onClick={() => setReportOpen(true)}
@@ -174,6 +176,7 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
         isOpen={reportOpen}
         onClose={() => setReportOpen(false)}
         questionId={question.id}
+        refCode={question.ref_code}
         userAnswer={answer}
       />
     </div>
