@@ -98,8 +98,18 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
         </button>
       </div>
 
-      {/* Imagen de la pregunta */}
-      {(question.image_url || (question as any).imagen_url) && !imageError ? (
+      {/* Imagen de la pregunta.
+          - Imágenes "rebuild/…" (Ciencias reprocesada) son SOLO la figura: se muestran
+            dentro del enunciado, que nunca debe ocultarse.
+          - El resto son capturas de la pregunta completa: se muestra solo la captura. */}
+      {question.image_url?.startsWith('rebuild/') ? (
+        <div className="mb-6 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+          <QuestionContent
+            content={question.content}
+            imagenUrl={imageError ? null : `${SUPABASE_STORAGE_URL}/${question.image_url}`}
+          />
+        </div>
+      ) : (question.image_url || (question as any).imagen_url) && !imageError ? (
         <div className="mb-6 bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-100 dark:border-gray-600 overflow-hidden p-3">
           <img
            src={question.image_url ? `${SUPABASE_STORAGE_URL}/${question.image_url}` : (question as any).imagen_url}

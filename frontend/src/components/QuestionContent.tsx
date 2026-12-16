@@ -124,15 +124,49 @@ function QuestionImage({ src }: { src: string }) {
   );
 }
 
+// Marcadores que la extracción desde PDF dejó en el texto en lugar de la figura,
+// p. ej. "[Figura: tres diagramas de racimos de células…]".
+const FIGURE_PLACEHOLDER = /\[(?:Figura|Diagrama|Gr[aá]fico|Esquema|Imagen|Estructura|Tabla)[^\]]*\]/i;
+const FIGURE_PLACEHOLDER_ALL = new RegExp(FIGURE_PLACEHOLDER.source, 'gi');
+
 /**
  * Parsea el contenido de una pregunta:
  * - Detecta tablas markdown y las renderiza como <table>
  * - Convierte \n en saltos de línea
- * - Muestra imagen si existe
+ * - Muestra la figura en el lugar del marcador [Figura: …] o al final
  */
 export function QuestionContent({ content, imagenUrl }: QuestionContentProps) {
-  // Reemplazar \n literal (string) por saltos de línea reales
   const normalized = content.replace(/\\n/g, '\n');
+  const match = imagenUrl ? normalized.match(FIGURE_PLACEHOLDER) : null;
+
+  // Si hay figura y el texto trae un marcador, la figura va en ese lugar
+  // (el alumno no debe ver el marcador literal).
+  if (imagenUrl && match && match.index !== undefined) {
+    const before = normalized.slice(0, match.index);
+    const after = normalized.slice(match.index + match[0].length).replace(FIGURE_PLACEHOLDER_ALL, '');
+    return (
+      <div>
+        <ContentBody text={before} />
+        <QuestionImage src={imagenUrl} />
+        <ContentBody text={after} />
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <ContentBody text={imagenUrl ? normalized.replace(FIGURE_PLACEHOLDER_ALL, '') : normalized} />
+      {imagenUrl && <QuestionImage src={imagenUrl} />}
+    </div>
+  );
+}
+
+/**
+ * Texto de la pregunta: tablas markdown + saltos de línea.
+ */
+function ContentBody({ text }: { text: string }) {
+  const normalized = text.trim();
+  if (!normalized) return null;
 
   // Separar bloques de texto y tablas
   const parts: { type: 'text' | 'table'; value: string }[] = [];
@@ -190,9 +224,6 @@ export function QuestionContent({ content, imagenUrl }: QuestionContentProps) {
           </div>
         );
       })}
-      
-      {/* Imagen si existe */}
-      {imagenUrl && <QuestionImage src={imagenUrl} />}
     </div>
   );
 }
