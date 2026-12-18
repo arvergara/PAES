@@ -186,10 +186,19 @@ function normalizeOptions(options: unknown): QuestionOptions {
   if (typeof options === 'object') {
     Object.entries(options as Record<string, unknown>).forEach(([key, value]) => {
       if (typeof value === 'string') {
+        const cleanKey = key.toLowerCase();
+        if (OPTION_LABELS.includes(cleanKey as QuestionOptionKey)) {
+          // La clave del objeto manda: un texto que empieza con otra letra ("b) ...")
+          // no debe mover la opción de lugar, porque desalinea la clave correcta.
+          const text = value.trim().replace(new RegExp(`^${cleanKey}\\)\\s*`, 'i'), '');
+          if (isFootnote(text)) return;
+          assignOption(cleanKey, stripInlineFootnotes(text));
+          return;
+        }
         const parsed = normaliseOptionText(value, fallbackIndex);
         if (!parsed) return;
         const [label, text] = parsed;
-        assignOption(label || key.toLowerCase(), stripInlineFootnotes(text));
+        assignOption(label || cleanKey, stripInlineFootnotes(text));
         return;
       }
 

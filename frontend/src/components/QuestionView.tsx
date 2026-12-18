@@ -38,13 +38,22 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
   // Determinar si hay opciones con texto real
   const hasTextOptions = availableOptions.length > 0;
   
-  // Usar botones circulares SOLO si NO hay opciones con texto Y hay imagen
-  const useCircleButtons = !hasTextOptions && question.image_url;
+  // Las capturas v2/ salen del PDF oficial e incluyen las alternativas tal como
+  // las imprimió el DEMRE. En esas preguntas el texto extraído de las opciones
+  // suele venir desordenado (sobre todo en Matemática), así que solo se muestran
+  // las letras para responder.
+  const captureIncludesOptions = !!question.image_url?.startsWith('v2/');
+  const captureOptions = allOptions.filter(option => option in (question.options || {}));
+
+  // Botones circulares si la captura trae las alternativas, o si no hay texto y hay imagen
+  const useCircleButtons = captureIncludesOptions || (!hasTextOptions && question.image_url);
 
   // Opciones a mostrar
-  const optionsToShow = hasTextOptions 
-    ? availableOptions 
-    : ['a', 'b', 'c', 'd', 'e'];
+  const optionsToShow = captureIncludesOptions
+    ? (captureOptions.length >= 4 ? captureOptions : allOptions)
+    : hasTextOptions
+      ? availableOptions
+      : allOptions;
   
   const getCircleButtonClass = (option: string) => {
     const baseClass = "w-16 h-16 rounded-full border-2 transition-all duration-200 flex items-center justify-center font-bold text-xl";
