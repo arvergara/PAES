@@ -21,7 +21,8 @@ interface TimeSettings {
 const STORAGE_KEY = 'paes_time_settings_v7';
 
 const defaultSettings: TimeSettings = {
-  test: { M1: 1, M2: 1, L: 1, C: 1, H: 1 },
+  // M1 parte con 2,5 min: los ejercicios de M1 requieren desarrollo y 1 min no alcanza.
+  test: { M1: 2.5, M2: 1, L: 1, C: 1, H: 1 },
   paes: { M1: 2.15, M2: 2.55, L: 2.31, C: 2, H: 1.85 },
   paesQuestions: { M1: 65, M2: 55, L: 65, C: 80, H: 65 },
   readingTime: { M1: 5, M2: 5, L: 5, C: 5, H: 5 },
@@ -99,6 +100,9 @@ function formatTotalTime(totalMinutes: number): string {
 
 const allSubjects: Subject[] = ['M1', 'M2', 'L', 'C', 'H'];
 
+// Migración única: quienes tenían el antiguo default de M1 (1 min o menos) pasan a 2,5 min.
+const M1_TIME_MIGRATION_KEY = 'paes_time_m1_bump_2026_12';
+
 export function useTimeSettings() {
   const [settings, setSettings] = useState<TimeSettings>(() => {
     if (typeof window !== 'undefined') {
@@ -106,8 +110,13 @@ export function useTimeSettings() {
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
+          const test = { ...defaultSettings.test, ...parsed.test };
+          if (!localStorage.getItem(M1_TIME_MIGRATION_KEY)) {
+            if (test.M1 <= 1) test.M1 = defaultSettings.test.M1;
+            localStorage.setItem(M1_TIME_MIGRATION_KEY, '1');
+          }
           return { 
-            test: { ...defaultSettings.test, ...parsed.test },
+            test,
             paes: { ...defaultSettings.paes, ...parsed.paes },
             paesQuestions: { ...defaultSettings.paesQuestions, ...parsed.paesQuestions },
             readingTime: { ...defaultSettings.readingTime, ...parsed.readingTime },
