@@ -3,7 +3,6 @@ import { m1Lessons } from './m1';
 import { m2Lessons } from './m2';
 import { hLessons } from './h';
 import { lLessons } from './l';
-import { cLessons } from './c';
 
 export type { Lesson, WorkedExample, PracticeExercise } from './types';
 
@@ -12,7 +11,6 @@ const allLessons: Record<string, Lesson> = {
   ...m2Lessons,
   ...hLessons,
   ...lLessons,
-  ...cLessons,
 };
 
 /**
