@@ -75,19 +75,11 @@ const MATERIAS = {
   'CQ': { nombre: 'Química', icon: '🧪', color: 'from-rose-600 to-rose-800' }
 };
 
-const TEMAS_POR_MATERIA = {
-  'M1': ['Números enteros', 'Números racionales', 'Potencias y raíces', 'Porcentajes', 'Expresiones algebraicas', 'Ecuaciones de primer grado', 'Inecuaciones', 'Sistemas de ecuaciones', 'Funciones', 'Función cuadrática', 'Proporcionalidad', 'Geometría', 'Cuerpos geométricos', 'Transformaciones isométricas', 'Probabilidad y estadística'],
-  'M2': ['Números complejos', 'Funciones avanzadas', 'Geometría analítica', 'Trigonometría', 'Logaritmos', 'Homotecia', 'Combinatoria', 'Medidas de dispersión', 'Matemática financiera', 'Vectores', 'Cónicas', 'Probabilidad condicional'],
-  'L': ['Géneros literarios', 'Figuras literarias', 'Comprensión lectora', 'Tipos de narrador', 'Argumentación'],
-  'H': ['Paleolítico y Neolítico', 'Civilizaciones antiguas', 'Grecia y Roma', 'Edad Media', 'Renacimiento y Humanismo', 'Civilizaciones precolombinas', 'Pueblos originarios', 'Colonia chilena', 'Independencia de Chile', 'República siglo XIX', 'Revolución Industrial', 'Imperialismo', 'Primera Guerra Mundial', 'Revolución Rusa', 'Totalitarismos', 'Segunda Guerra Mundial', 'Chile siglo XX', 'Régimen militar', 'Guerra Fría', 'Globalización', 'Cuestión social', 'Derechos humanos', 'Democracia y ciudadanía', 'Sistema económico'],
-  'CB': ['Estructura celular', 'ADN y ARN', 'Sistema nervioso', 'Sistema endocrino', 'Sistema circulatorio', 'Sistema digestivo', 'Sistema respiratorio', 'Sistema excretor', 'Sistema reproductor', 'Ecología', 'Genética mendeliana', 'Evolución', 'Fotosíntesis y respiración', 'Mitosis y meiosis', 'Barreras defensivas'],
-  'CF': ['Cinemática', 'Leyes de Newton', 'Trabajo y energía', 'Momentum y colisiones', 'Movimiento circular', 'Electricidad', 'Electrostática', 'Óptica', 'Ondas y sonido', 'Espectro electromagnético', 'Tectónica de placas'],
-  'CQ': ['Estructura atómica', 'Enlace químico', 'Reacciones químicas', 'Estequiometría', 'Soluciones químicas', 'Ácidos y bases', 'Química orgánica', 'Sustancias y mezclas']
-};
 
 // Índice por eje = temario oficial que muestra "Contenidos PAES" (src/components/ContentModal.tsx).
 // Los nombres de eje y tema deben ser idénticos a los de allá: ContentModal enlaza a
-// resumenes.html#M1/<tema>. Cada tema muestra uno o más resúmenes de RESUMENES, en orden.
+// resumenes.html#<materia>/<tema> (o #<materia>/<eje>/<tema> si el nombre del tema se repite,
+// como en Lenguaje). Cada tema muestra uno o más resúmenes de RESUMENES, en orden.
 const EJES_POR_MATERIA = {
   'M1': [
     { eje: 'Números', temas: [
@@ -113,13 +105,92 @@ const EJES_POR_MATERIA = {
       { nombre: 'Medidas de posición', resumenes: ['Probabilidad y estadística'] },
       { nombre: 'Reglas de las probabilidades', resumenes: ['Probabilidad y estadística'] }
     ] }
+  ],
+  'M2': [
+    { eje: 'Números (adicional a M1)', temas: [
+      { nombre: 'Conjunto de los números reales', resumenes: ['Números reales'] },
+      { nombre: 'Matemática financiera', resumenes: ['Matemática financiera'] },
+      { nombre: 'Logaritmos', resumenes: ['Logaritmos'] }
+    ] },
+    { eje: 'Álgebra y Funciones (adicional a M1)', temas: [
+      { nombre: 'Sistemas de ecuaciones lineales (2x2) - casos', resumenes: ['Sistemas 2x2: casos'] },
+      { nombre: 'Función potencia, exponencial y logarítmica', resumenes: ['Función potencia', 'Funciones avanzadas'] },
+      { nombre: 'Funciones trigonométricas', resumenes: ['Trigonometría'] }
+    ] },
+    { eje: 'Geometría (adicional a M1)', temas: [
+      { nombre: 'Homotecia de figuras planas', resumenes: ['Homotecia'] },
+      { nombre: 'Razones trigonométricas en triángulos rectángulos', resumenes: ['Trigonometría'] },
+      { nombre: 'Relaciones métricas en la circunferencia', resumenes: ['Relaciones métricas en la circunferencia'] }
+    ] },
+    { eje: 'Probabilidad y Estadística (adicional a M1)', temas: [
+      { nombre: 'Medidas de dispersión', resumenes: ['Medidas de dispersión'] },
+      { nombre: 'Probabilidad condicional', resumenes: ['Probabilidad condicional'] },
+      { nombre: 'Permutación y combinatoria', resumenes: ['Combinatoria'] },
+      { nombre: 'Modelos probabilísticos', resumenes: ['Modelos probabilísticos'] }
+    ] }
+  ],
+  'L': [
+    { eje: 'Habilidades evaluadas', temas: [
+      { nombre: 'Localizar', resumenes: ['Habilidades lectoras', 'Comprensión lectora'] },
+      { nombre: 'Interpretar', resumenes: ['Habilidades lectoras', 'Comprensión lectora'] },
+      { nombre: 'Evaluar', resumenes: ['Habilidades lectoras', 'Comprensión lectora'] }
+    ] },
+    { eje: 'Textos no literarios (expositivos y argumentativos)', temas: [
+      { nombre: 'Conocimientos evaluados', resumenes: ['Textos no literarios', 'Argumentación', 'Figuras literarias'] }
+    ] },
+    { eje: 'Textos literarios (narraciones)', temas: [
+      { nombre: 'Conocimientos evaluados', resumenes: ['Textos narrativos', 'Tipos de narrador'] }
+    ] }
+  ],
+  'H': [
+    { eje: 'Eje: Historia (Mundo, América y Chile)', temas: [
+      { nombre: 'Cambios políticos, económicos, sociales y culturales del siglo XIX', resumenes: ['Estado-nación siglo XIX'] },
+      { nombre: 'Chile durante el siglo XIX', resumenes: ['República siglo XIX', 'Cuestión social'] },
+      { nombre: 'Europa, América y Chile durante la primera mitad del siglo XX', resumenes: ['Populismo y Estado de bienestar', 'Totalitarismos'] },
+      { nombre: 'Segunda mitad del siglo XX y nuevo orden internacional', resumenes: ['Orden mundial de posguerra', 'Guerra Fría'] },
+      { nombre: 'La sociedad chilena a mediados del siglo XX', resumenes: ['Sociedad chilena a mediados del siglo XX', 'Chile siglo XX'] },
+      { nombre: 'La Dictadura Militar (1973-1990) y el retorno a la democracia', resumenes: ['Régimen militar', 'Derechos humanos'] }
+    ] },
+    { eje: 'Eje: Formación Ciudadana', temas: [
+      { nombre: 'Estado, democracia y ciudadanía', resumenes: ['Democracia y ciudadanía'] },
+      { nombre: 'Institucionalidad democrática en Chile', resumenes: ['Institucionalidad democrática en Chile'] },
+      { nombre: 'La democracia en la sociedad de la información', resumenes: ['Democracia en la sociedad de la información'] },
+      { nombre: 'El acceso a la justicia y el resguardo de los derechos', resumenes: ['Acceso a la justicia'] }
+    ] },
+    { eje: 'Eje: Sistema Económico', temas: [
+      { nombre: 'Funcionamiento del mercado', resumenes: ['Funcionamiento del mercado'] },
+      { nombre: 'Modelos de desarrollo y política económica', resumenes: ['Sistema económico'] },
+      { nombre: 'Derechos laborales', resumenes: ['Derechos laborales'] }
+    ] }
+  ],
+  'CB': [
+    { eje: 'Biología', temas: [
+      { nombre: 'Organización, estructura y actividad celular', resumenes: ['Estructura celular', 'Células especializadas'] },
+      { nombre: 'Procesos y funciones biológicas', resumenes: ['Ciclo sexual, anticoncepción e ITS'] },
+      { nombre: 'Herencia y evolución', resumenes: ['Mitosis y meiosis', 'Manipulación genética', 'Evolución'] },
+      { nombre: 'Organismo y ambiente', resumenes: ['Fotosíntesis y respiración', 'Ecología'] }
+    ] }
+  ],
+  'CF': [
+    { eje: 'Física', temas: [
+      { nombre: 'Ondas', resumenes: ['Ondas electromagnéticas y luz', 'Óptica'] },
+      { nombre: 'Mecánica', resumenes: ['Leyes de Newton', 'Fuerzas y roce', 'Cinemática'] },
+      { nombre: 'Energía – Tierra', resumenes: ['Tectónica de placas'] },
+      { nombre: 'Electricidad', resumenes: ['Electricidad', 'Consumo eléctrico'] }
+    ] }
+  ],
+  'CQ': [
+    { eje: 'Química', temas: [
+      { nombre: 'Estructura atómica', resumenes: ['Sustancias y mezclas', 'Estructura atómica'] },
+      { nombre: 'Química orgánica', resumenes: ['Química orgánica', 'Grupos funcionales'] },
+      { nombre: 'Reacciones químicas y estequiometría', resumenes: ['Reacciones químicas', 'Estequiometría', 'Soluciones químicas'] }
+    ] }
   ]
 };
 
-// Lista de temas de una materia como [{ nombre, resumenes }], con o sin ejes.
+// Lista de temas de una materia como [{ nombre, resumenes, eje }].
 function temasDeMateria(key) {
-  if (EJES_POR_MATERIA[key]) return EJES_POR_MATERIA[key].flatMap(g => g.temas);
-  return (TEMAS_POR_MATERIA[key] || []).map(t => ({ nombre: t, resumenes: [t] }));
+  return (EJES_POR_MATERIA[key] || []).flatMap(g => g.temas.map(t => ({ ...t, eje: g.eje })));
 }
 
 // =====================================================
@@ -783,161 +854,6 @@ Datos: 2, 4, 4, 4, 5, 5, 7, 9 (n = 8)
 ✅ Moda = más frecuente`,
 
 // ==================== BIOLOGÍA ====================
-"Sistema nervioso": `## Sistema Nervioso Humano
-
-### Organización General
-El sistema nervioso coordina todas las funciones del cuerpo y se divide en:
-- **Sistema Nervioso Central (SNC)**: encéfalo y médula espinal
-- **Sistema Nervioso Periférico (SNP)**: nervios y ganglios
-
----
-
-### Sistema Nervioso Central (SNC)
-
-#### El Encéfalo
-Protegido por el cráneo y las meninges, incluye:
-
-**1. Cerebro**
-- Parte más grande del encéfalo
-- Dividido en dos **hemisferios** conectados por el cuerpo calloso
-- Cubierto por la **corteza cerebral** (sustancia gris)
-
-**Lóbulos cerebrales y funciones:**
-| Lóbulo | Ubicación | Función principal |
-|--------|-----------|-------------------|
-| **Frontal** | Adelante | Movimientos voluntarios, razonamiento, personalidad, área de Broca (habla) |
-| **Parietal** | Superior | Sensibilidad (tacto, dolor, temperatura), orientación espacial |
-| **Temporal** | Lateral | Audición, memoria, área de Wernicke (comprensión del lenguaje) |
-| **Occipital** | Posterior | Visión |
-
-**2. Cerebelo**
-- Ubicado bajo el cerebro, detrás del tronco encefálico
-- Funciones: **equilibrio, coordinación motora, postura, movimientos finos**
-
-**3. Tronco Encefálico**
-| Estructura | Funciones |
-|------------|-----------|
-| **Mesencéfalo** | Reflejos visuales y auditivos, control motor |
-| **Protuberancia (puente)** | Conexión cerebro-cerebelo, regulación respiratoria |
-| **Bulbo raquídeo** | Centros vitales: respiración, ritmo cardíaco, presión arterial, deglución |
-
-#### Médula Espinal
-- Continuación del bulbo raquídeo dentro de la columna vertebral
-- Funciones:
-  - Conducir información sensitiva hacia el encéfalo
-  - Conducir respuestas motoras hacia el cuerpo
-  - Centro de **reflejos medulares**
-
-**Estructura interna:**
-- **Sustancia gris** (forma de H): cuerpos neuronales
-  - Astas dorsales: entrada sensitiva
-  - Astas ventrales: salida motora
-- **Sustancia blanca**: axones mielinizados (tractos)
-
----
-
-### Sistema Nervioso Periférico (SNP)
-
-#### Nervios Craneales: 12 pares
-Salen del encéfalo. Los principales:
-- I Olfatorio: olfato
-- II Óptico: visión
-- V Trigémino: sensibilidad facial
-- VII Facial: expresión facial
-- VIII Vestibulococlear: audición y equilibrio
-- X Vago: control de vísceras
-
-#### Nervios Espinales: 31 pares
-- Salen de la médula espinal
-- Son **mixtos** (sensitivos y motores)
-- 8 cervicales, 12 torácicos, 5 lumbares, 5 sacros, 1 coccígeo
-
-#### División Funcional
-- **SNP Somático**: control voluntario de músculos esqueléticos
-- **SNP Autónomo**: control involuntario de órganos internos
-
----
-
-### Sistema Nervioso Autónomo
-
-| Característica | Simpático | Parasimpático |
-|----------------|-----------|---------------|
-| **Función general** | "Lucha o huida" | "Reposo y digestión" |
-| **Corazón** | Acelera | Enlentece |
-| **Pupilas** | Dilata (midriasis) | Contrae (miosis) |
-| **Bronquios** | Dilata | Contrae |
-| **Digestión** | Inhibe | Estimula |
-| **Glucosa sangre** | Aumenta | Normal |
-
----
-
-### La Neurona
-
-#### Partes principales
-- **Soma (cuerpo celular)**: contiene el núcleo, centro de integración
-- **Dendritas**: prolongaciones cortas que **reciben** señales
-- **Axón**: prolongación larga que **transmite** señales
-- **Vaina de mielina**: aislante que acelera la conducción
-- **Nodos de Ranvier**: espacios entre mielina
-- **Terminales axónicos**: liberan neurotransmisores
-
-#### Tipos de Neuronas
-| Tipo | Función |
-|------|---------|
-| **Sensoriales (aferentes)** | Llevan información de receptores al SNC |
-| **Motoras (eferentes)** | Llevan respuestas del SNC a efectores |
-| **Interneuronas** | Conectan neuronas, procesan información |
-
-#### Potencial de Acción (Impulso Nervioso)
-1. **Reposo**: interior negativo (-70 mV)
-2. **Despolarización**: entra Na⁺, interior positivo
-3. **Repolarización**: sale K⁺, vuelve a negativo
-4. Conducción **saltatoria** en axones mielinizados (más rápida)
-
-#### Sinapsis
-- **Sinapsis química**: liberación de neurotransmisores
-- **Sinapsis eléctrica**: paso directo de iones (más rápida)
-
-#### Neurotransmisores Principales
-| Neurotransmisor | Función |
-|-----------------|---------|
-| **Acetilcolina** | Unión neuromuscular, SNP autónomo |
-| **Dopamina** | Movimiento, motivación, recompensa |
-| **Serotonina** | Estado de ánimo, sueño, apetito |
-| **GABA** | Principal inhibitorio del SNC |
-| **Glutamato** | Principal excitatorio del SNC |
-
----
-
-### Células Gliales
-| Tipo | Ubicación | Función |
-|------|-----------|---------|
-| **Astrocitos** | SNC | Soporte, barrera hematoencefálica |
-| **Oligodendrocitos** | SNC | Forman mielina en SNC |
-| **Células de Schwann** | SNP | Forman mielina en SNP |
-| **Microglía** | SNC | Defensa inmune |
-
----
-
-### Arco Reflejo
-
-Vía nerviosa para respuestas rápidas e involuntarias:
-
-1. **Receptor**: detecta el estímulo
-2. **Neurona sensorial**: lleva información a médula
-3. **Centro integrador**: médula espinal (puede haber interneurona)
-4. **Neurona motora**: lleva respuesta al efector
-5. **Efector**: músculo o glándula que responde
-
-**Ejemplo**: Reflejo rotuliano
-- Golpe en tendón → estira músculo → receptor activa neurona sensorial → sinapsis directa con neurona motora en médula → contracción del cuádriceps → extensión de pierna
-
-### Síntesis PAES
-✅ SNC = encéfalo + médula espinal
-✅ Cerebro: lóbulos con funciones específicas
-✅ Simpático: lucha/huida; Parasimpático: reposo/digestión
-✅ Neurona: soma, dendritas (reciben), axón (transmite)
-✅ Sinapsis: química (neurotransmisores) o eléctrica`,
 
 "Fotosíntesis y respiración": `## Fotosíntesis y Respiración Celular
 
@@ -1193,130 +1109,6 @@ El ciclo celular es el proceso de vida de una célula, preparación y división.
 ✅ Meiosis I separa homólogos, Meiosis II separa cromátidas`,
 
 // ==================== FÍSICA ====================
-"Trabajo y energía": `## Trabajo, Energía y Potencia
-
-### TRABAJO MECÁNICO
-
-#### Definición
-El trabajo es la transferencia de energía mediante una fuerza que actúa sobre un cuerpo que se desplaza.
-
-**Fórmula general:**
-**W = F × d × cos θ**
-
-Donde:
-- W = trabajo (Joules, J)
-- F = fuerza (Newton, N)
-- d = desplazamiento (metros, m)
-- θ = ángulo entre F y d
-
-#### Tipos de Trabajo
-
-| Tipo | Condición | Ejemplo |
-|------|-----------|---------|
-| **Positivo** | θ < 90° (fuerza en dirección del movimiento) | Empujar un carro |
-| **Negativo** | θ > 90° (fuerza opuesta al movimiento) | Fricción |
-| **Nulo** | θ = 90° o d = 0 | Fuerza centrípeta, empujar pared |
-
-#### Unidades
-**1 Joule (J) = 1 Newton × 1 metro = 1 kg·m²/s²**
-
----
-
-### ENERGÍA
-
-La energía es la capacidad de realizar trabajo. Se mide en Joules (J).
-
-#### Energía Cinética
-Energía asociada al movimiento:
-
-**Ec = ½mv²**
-
-- m = masa (kg)
-- v = velocidad (m/s)
-
-#### Energía Potencial Gravitatoria
-Energía asociada a la posición en un campo gravitatorio:
-
-**Ep = mgh**
-
-- m = masa (kg)
-- g = aceleración de gravedad (≈10 m/s²)
-- h = altura respecto a referencia (m)
-
-#### Energía Potencial Elástica
-Energía almacenada en un resorte deformado:
-
-**Ep = ½kx²**
-
-- k = constante elástica del resorte (N/m)
-- x = deformación desde posición natural (m)
-
-#### Energía Mecánica Total
-**Em = Ec + Ep**
-
----
-
-### CONSERVACIÓN DE LA ENERGÍA
-
-#### Teorema Trabajo-Energía
-El trabajo neto sobre un cuerpo es igual al cambio en su energía cinética:
-
-**W_neto = ΔEc = Ec_final - Ec_inicial**
-
-#### Conservación de Energía Mecánica
-En sistemas sin fricción (solo fuerzas conservativas):
-
-**Em_inicial = Em_final**
-**Ec₁ + Ep₁ = Ec₂ + Ep₂**
-
-#### Con Fuerzas No Conservativas
-**W_no conservativo = ΔEm = Em_final - Em_inicial**
-
-Ejemplo: Fricción hace trabajo negativo → Em disminuye
-
----
-
-### POTENCIA
-
-#### Definición
-Rapidez con que se realiza trabajo o se transfiere energía:
-
-**P = W/t = ΔE/t**
-
-#### Unidades
-**1 Watt (W) = 1 Joule/segundo = 1 J/s**
-
-Conversiones:
-- 1 kW = 1000 W
-- 1 HP (caballo de fuerza) ≈ 746 W
-
-#### Relación con Fuerza y Velocidad
-**P = F × v**
-
-(cuando F está en dirección del movimiento)
-
----
-
-### Ejemplos de Aplicación
-
-**Ejemplo 1: Caída libre**
-Objeto cae desde h = 20 m. ¿Velocidad al llegar al suelo?
-
-Conservación: mgh = ½mv²
-v = √(2gh) = √(2 × 10 × 20) = √400 = **20 m/s**
-
-**Ejemplo 2: Potencia**
-Persona de 60 kg sube 5 m en 10 s.
-
-W = mgh = 60 × 10 × 5 = 3000 J
-P = W/t = 3000/10 = **300 W**
-
-### Síntesis PAES
-✅ W = F·d·cosθ (trabajo)
-✅ Ec = ½mv² (cinética)
-✅ Ep = mgh (potencial gravitatoria)
-✅ Em se conserva sin fricción
-✅ P = W/t = F·v (potencia)`,
 
 // ==================== QUÍMICA ====================
 "Estequiometría": `## Estequiometría
@@ -1446,245 +1238,8 @@ En **condiciones normales de presión y temperatura (CNPT)**:
 ✅ Reactivo limitante: el que se agota primero
 ✅ % rendimiento = (real/teórico) × 100`,
 
-"Ácidos y bases": `## Ácidos y Bases
-
-### Teorías Ácido-Base
-
-#### Teoría de Arrhenius (en agua)
-- **Ácido**: libera H⁺ en solución acuosa
-  - HCl → H⁺ + Cl⁻
-- **Base**: libera OH⁻ en solución acuosa
-  - NaOH → Na⁺ + OH⁻
-
-#### Teoría de Brønsted-Lowry (más general)
-- **Ácido**: **dona protones (H⁺)**
-- **Base**: **acepta protones (H⁺)**
-
-**Ejemplo:**
-HCl + H₂O → H₃O⁺ + Cl⁻
-- HCl: ácido (dona H⁺)
-- H₂O: base (acepta H⁺)
-- H₃O⁺: ácido conjugado de H₂O
-- Cl⁻: base conjugada de HCl
-
-#### Pares Conjugados
-Un ácido y su base conjugada difieren en **un H⁺**.
-
-| Ácido | Base conjugada |
-|-------|----------------|
-| HCl | Cl⁻ |
-| H₂SO₄ | HSO₄⁻ |
-| NH₄⁺ | NH₃ |
-| H₂O | OH⁻ |
-
----
-
-### Escala de pH
-
-#### Definición
-**pH = -log[H⁺]**
-
-Donde [H⁺] está en mol/L.
-
-#### Escala (a 25°C)
-
-| pH | Tipo | [H⁺] |
-|----|------|------|
-| 0-6 | **Ácido** | > 10⁻⁷ M |
-| 7 | **Neutro** | = 10⁻⁷ M |
-| 8-14 | **Básico** | < 10⁻⁷ M |
-
-#### Ejemplos de pH
-| Sustancia | pH aprox. |
-|-----------|-----------|
-| Ácido de batería | 0-1 |
-| Jugo gástrico | 1-2 |
-| Limón, vinagre | 2-3 |
-| Café | 5 |
-| Agua pura | 7 |
-| Sangre | 7,4 |
-| Jabón | 9-10 |
-| Blanqueador | 12-13 |
-
----
-
-### Propiedades
-
-#### Ácidos
-- Sabor agrio
-- Corroen metales
-- Conducen electricidad en solución
-- Tornasol azul → rojo
-- Reaccionan con metales → H₂
-- Reaccionan con carbonatos → CO₂
-
-#### Bases
-- Sabor amargo
-- Tacto jabonoso
-- Conducen electricidad en solución
-- Tornasol rojo → azul
-- Corrosivas para tejidos
-
----
-
-### Indicadores de pH
-
-| Indicador | Ácido | Neutro | Básico |
-|-----------|-------|--------|--------|
-| **Tornasol** | Rojo | - | Azul |
-| **Fenolftaleína** | Incolora | Incolora | Rosada/fucsia |
-| **Naranja de metilo** | Rojo | Naranja | Amarillo |
-
----
-
-### Neutralización
-
-**Ácido + Base → Sal + Agua**
-
-**Ejemplos:**
-- HCl + NaOH → NaCl + H₂O
-- H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O
-- HNO₃ + KOH → KNO₃ + H₂O
-
----
-
-### Titulación
-
-Técnica para determinar concentración de un ácido o base.
-
-#### En el punto de equivalencia:
-**n_ácido = n_base** (considerando estequiometría)
-
-Para monopróticos:
-**M_ácido × V_ácido = M_base × V_base**
-
-**Ejemplo:**
-Se titulan 20 mL de HCl con NaOH 0,1 M. Se gastan 25 mL de NaOH.
-
-M_HCl × 0,020 L = 0,1 M × 0,025 L
-M_HCl = (0,1 × 0,025) / 0,020 = **0,125 M**
-
-### Síntesis PAES
-✅ Arrhenius: ácido da H⁺, base da OH⁻
-✅ Brønsted: ácido dona H⁺, base acepta H⁺
-✅ pH = -log[H⁺]
-✅ pH < 7 ácido, pH = 7 neutro, pH > 7 básico
-✅ Neutralización: ácido + base → sal + agua`,
 
 // ==================== HISTORIA ====================
-"Pueblos originarios": `## Pueblos Originarios de Chile
-
-### Pueblos del Norte
-
-#### Changos
-- **Ubicación**: Costa desde Atacama hasta Coquimbo
-- **Economía**: Pescadores y recolectores marinos
-- **Organización**: Bandas nómadas familiares
-- **Características**: Profunda identidad marina, uso de balsas de cuero de lobo marino
-
-#### Atacameños (Lickanantay)
-- **Ubicación**: Oasis del desierto de Atacama, cuenca del río Loa
-- **Economía**: Agricultura en terrazas con riego, ganadería de llamas y alpacas
-- **Organización**: Comunidades sedentarias con líderes locales
-- **Características**: Expertos en manejo de agua, influencia Tiwanaku e Inca
-
-#### Diaguitas
-- **Ubicación**: Valles transversales del Norte Chico (Copiapó a Choapa)
-- **Economía**: Agricultura en terrazas, destacada **cerámica** y **metalurgia**
-- **Organización**: Comunidades agrícolas con jefaturas
-- **Características**: Cerámica policroma (negro sobre rojo), trabajo en cobre, oro y plata
-
-#### Aimaras
-- **Ubicación**: Altiplano andino (Arica-Parinacota, norte de Antofagasta)
-- **Economía**: **Ganadería** de camélidos (llamas, alpacas), agricultura altiplánica
-- **Organización**: Reinos independientes post-Tiwanaku
-- **Características**: Lengua aymara, culto a Pachamama, textiles
-
----
-
-### Pueblos del Centro
-
-#### Mapuches
-- **Ubicación**: Desde río Biobío hasta Chiloé
-- **Economía**: Agricultura (maíz, papas, porotos), ganadería, caza y pesca
-
-**Organización Social:**
-| Cargo | Función |
-|-------|---------|
-| **Lonko** | Jefe político de la comunidad (lof) |
-| **Machi** | Autoridad espiritual, sanador/a |
-| **Toqui** | Líder militar en tiempos de guerra |
-
-**Cosmovisión:**
-- **Wenu Mapu**: tierra de arriba (cielo)
-- **Nag Mapu**: tierra donde vivimos
-- **Minche Mapu**: tierra de abajo
-- **Ngünechen**: deidad suprema
-
-**Características culturales:**
-- Fuerte **resistencia** a incas y españoles (Guerra de Arauco)
-- Ritual **nguillatún** (rogativa comunitaria)
-- Tejidos y platería tradicional
-- Pueblo originario más numeroso de Chile
-
----
-
-### Pueblos del Sur
-
-#### Chonos
-- **Ubicación**: Archipiélago de los Chonos (entre Chiloé y Taitao)
-- **Economía**: Cazadores-recolectores marinos, navegantes
-- **Características**: Nómadas canoeros, poca documentación histórica
-
-#### Kawésqar (Alacalufes)
-- **Ubicación**: Canales patagónicos (golfo de Penas al estrecho de Magallanes)
-- **Economía**: Cazadores de lobos marinos, pescadores, recolectores
-- **Organización**: Bandas nómadas familiares
-- **Características**: Navegantes expertos, vestimenta de cuero, pintura corporal
-
-#### Yaganes (Yámana)
-- **Ubicación**: Canales australes, isla Navarino, Cabo de Hornos
-- **Economía**: Cazadores-recolectores marinos, caza de ballenas
-- **Características**: Adaptados al frío extremo, lengua yámana, chamanismo
-
-#### Selk'nam (Onas)
-- **Ubicación**: Isla Grande de Tierra del Fuego
-- **Economía**: Cazadores terrestres de guanacos
-- **Organización**: Bandas patrilineales con chamanes (xon)
-- **Características**: Ritual Hain de iniciación, pintura corporal, víctimas de genocidio (1880-1910)
-
----
-
-### Pueblo Insular
-
-#### Rapa Nui
-- **Ubicación**: Isla de Pascua (Océano Pacífico, 3.700 km de Chile continental)
-- **Economía**: Agricultura (camote, plátano), pesca costera
-- **Organización**: Clanes (mata) con jefes, sociedad estratificada
-
-**Características culturales:**
-- **Moáis**: estatuas megalíticas de piedra volcánica
-- **Rongorongo**: posible sistema de escritura
-- **Cosmovisión polinésica**
-- Origen polinesio (~año 1000 d.C.)
-
----
-
-### Resumen Comparativo
-
-| Zona | Pueblos | Economía principal |
-|------|---------|-------------------|
-| **Norte** | Changos, Atacameños, Diaguitas, Aimaras | Pesca, agricultura, ganadería |
-| **Centro** | Mapuches | Agricultura, ganadería |
-| **Sur** | Chonos, Kawésqar, Yaganes, Selk'nam | Caza, pesca, recolección |
-| **Insular** | Rapa Nui | Agricultura, pesca |
-
-### Síntesis PAES
-✅ Atacameños: agricultura en terrazas, desierto
-✅ Diaguitas: cerámica y metalurgia, valles transversales
-✅ Mapuches: lonko, machi, toqui; resistencia histórica
-✅ Selk'nam: cazadores terrestres, Tierra del Fuego
-✅ Rapa Nui: moáis, origen polinesio`,
 
 "Derechos humanos": `## Derechos Humanos
 
@@ -2320,96 +1875,6 @@ Circuito: V = 12 V, R₁ = 2 Ω, R₂ = 4 Ω en serie
 ✅ Serie: R se suma, I igual
 ✅ Paralelo: 1/R se suma, V igual`,
 
-"Ondas y sonido": `## Ondas y Sonido
-
-### ¿Qué es una Onda?
-Perturbación que transporta **energía sin transportar materia**.
-
----
-
-### Clasificación de Ondas
-
-#### Según el medio
-| Tipo | Necesita medio | Ejemplo |
-|------|----------------|---------|
-| **Mecánicas** | Sí | Sonido, olas |
-| **Electromagnéticas** | No | Luz, radio |
-
-#### Según la dirección de vibración
-| Tipo | Vibración | Ejemplo |
-|------|-----------|---------|
-| **Transversales** | ⊥ propagación | Luz, olas |
-| **Longitudinales** | ∥ propagación | Sonido |
-
----
-
-### Propiedades de las Ondas
-
-| Propiedad | Símbolo | Unidad | Descripción |
-|-----------|---------|--------|-------------|
-| **Amplitud** | A | m | Máximo desplazamiento |
-| **Longitud de onda** | λ | m | Distancia entre crestas |
-| **Frecuencia** | f | Hz (s⁻¹) | Ciclos por segundo |
-| **Período** | T | s | Tiempo de un ciclo |
-| **Velocidad** | v | m/s | Rapidez de propagación |
-
----
-
-### Relaciones Fundamentales
-
-**v = λ × f** (ecuación de onda)
-
-**T = 1/f** (período y frecuencia son inversos)
-
-**Ejemplo:** Onda con λ = 2 m y f = 5 Hz
-v = 2 × 5 = **10 m/s**
-
----
-
-### El Sonido
-
-- Onda **mecánica longitudinal**
-- Necesita medio material (no viaja en vacío)
-- Velocidad en aire: **~340 m/s** (a 20°C)
-- Mayor velocidad en sólidos > líquidos > gases
-
-#### Cualidades del Sonido
-| Cualidad | Relacionada con |
-|----------|-----------------|
-| **Intensidad** (volumen) | Amplitud |
-| **Tono** (agudo/grave) | Frecuencia |
-| **Timbre** | Forma de onda |
-
-**Frecuencia audible humana:** 20 Hz - 20.000 Hz
-- < 20 Hz: infrasonido
-- > 20.000 Hz: ultrasonido
-
----
-
-### Fenómenos Ondulatorios
-
-| Fenómeno | Descripción |
-|----------|-------------|
-| **Reflexión** | Rebote en una superficie |
-| **Refracción** | Cambio de dirección al cambiar de medio |
-| **Difracción** | Onda se curva al pasar por abertura |
-| **Interferencia** | Superposición de ondas |
-
----
-
-### Efecto Doppler
-Cambio aparente de frecuencia por movimiento relativo fuente-observador.
-
-- Fuente se **acerca**: frecuencia **aumenta** (agudo)
-- Fuente se **aleja**: frecuencia **disminuye** (grave)
-
-**Ejemplo:** Sirena de ambulancia que pasa
-
-### Síntesis PAES
-✅ v = λf (relación fundamental)
-✅ T = 1/f
-✅ Sonido: onda mecánica longitudinal, ~340 m/s
-✅ Intensidad ↔ amplitud, Tono ↔ frecuencia`,
 
 "Estructura celular": `## Estructura Celular
 
@@ -2495,275 +1960,8 @@ Cambio aparente de frecuencia por movimiento relativo fuente-observador.
 ✅ Núcleo: ADN, control celular
 ✅ Membrana: bicapa lipídica, permeabilidad selectiva`,
 
-"ADN y ARN": `## ADN y ARN
 
-### Ácidos Nucleicos
 
-Son polímeros de **nucleótidos**. Cada nucleótido tiene:
-- Grupo fosfato
-- Azúcar (pentosa)
-- Base nitrogenada
-
----
-
-### Comparación ADN vs ARN
-
-| Característica | ADN | ARN |
-|----------------|-----|-----|
-| **Cadenas** | 2 (doble hélice) | 1 |
-| **Azúcar** | Desoxirribosa | Ribosa |
-| **Bases** | A, T, G, C | A, U, G, C |
-| **Ubicación** | Núcleo (y mitocondria) | Núcleo y citoplasma |
-| **Función** | Almacenar información | Expresar información |
-
----
-
-### Apareamiento de Bases
-
-**En ADN:**
-- Adenina (A) = Timina (T) — 2 puentes H
-- Guanina (G) ≡ Citosina (C) — 3 puentes H
-
-**En ARN:**
-- Adenina (A) = Uracilo (U)
-- Guanina (G) ≡ Citosina (C)
-
-> La cantidad de A = T y de G = C (Regla de Chargaff)
-
----
-
-### Dogma Central de la Biología Molecular
-
-**ADN → ARN → Proteína**
-
-| Proceso | Descripción | Ubicación |
-|---------|-------------|-----------|
-| **Replicación** | ADN → ADN (copia) | Núcleo |
-| **Transcripción** | ADN → ARN | Núcleo |
-| **Traducción** | ARN → Proteína | Ribosomas |
-
----
-
-### Tipos de ARN
-
-| Tipo | Función |
-|------|---------|
-| **ARNm (mensajero)** | Lleva información del ADN al ribosoma |
-| **ARNt (transferencia)** | Transporta aminoácidos al ribosoma |
-| **ARNr (ribosomal)** | Forma parte de los ribosomas |
-
----
-
-### Código Genético
-
-- **Codón**: secuencia de 3 nucleótidos en ARNm
-- Cada codón codifica **1 aminoácido**
-- 64 codones posibles (4³)
-- **AUG**: codón de inicio (metionina)
-- **UAA, UAG, UGA**: codones de stop
-
-**Características:**
-- Universal (mismo para casi todos los seres vivos)
-- Degenerado (varios codones para un mismo aminoácido)
-- No ambiguo (un codón = un solo aminoácido)
-
----
-
-### Mutaciones
-
-| Tipo | Descripción |
-|------|-------------|
-| **Sustitución** | Cambio de una base por otra |
-| **Inserción** | Se agrega una base |
-| **Deleción** | Se elimina una base |
-
-Las inserciones y deleciones causan **corrimiento del marco de lectura**.
-
-### Síntesis PAES
-✅ ADN: A-T, G-C (doble cadena)
-✅ ARN: A-U, G-C (simple cadena)
-✅ Dogma: ADN → ARN → Proteína
-✅ Codón = 3 nucleótidos = 1 aminoácido
-✅ AUG = inicio, UAA/UAG/UGA = stop`,
-
-"Sistema circulatorio": `## Sistema Circulatorio
-
-### Componentes
-- **Corazón**: bomba muscular
-- **Vasos sanguíneos**: arterias, venas, capilares
-- **Sangre**: tejido líquido
-
----
-
-### El Corazón
-
-**4 cavidades:**
-
-| Cavidad | Ubicación | Recibe/Envía |
-|---------|-----------|--------------|
-| **Aurícula derecha** | Superior derecha | Recibe sangre del cuerpo |
-| **Ventrículo derecho** | Inferior derecha | Envía sangre a pulmones |
-| **Aurícula izquierda** | Superior izquierda | Recibe sangre de pulmones |
-| **Ventrículo izquierdo** | Inferior izquierda | Envía sangre al cuerpo |
-
-**Válvulas:** evitan retroceso de sangre
-- Tricúspide (AD-VD)
-- Mitral/bicúspide (AI-VI)
-- Sigmoideas (salida ventrículos)
-
----
-
-### Tipos de Circulación
-
-| Circulación | Recorrido | Función |
-|-------------|-----------|---------|
-| **Menor (pulmonar)** | VD → Pulmones → AI | Oxigenar sangre |
-| **Mayor (sistémica)** | VI → Cuerpo → AD | Llevar O₂ a tejidos |
-
-**Circuito completo:**
-AD → VD → Arteria pulmonar → Pulmones → Venas pulmonares → AI → VI → Aorta → Cuerpo → Venas cavas → AD
-
----
-
-### Vasos Sanguíneos
-
-| Tipo | Dirección | Sangre | Características |
-|------|-----------|--------|-----------------|
-| **Arterias** | Del corazón | Oxigenada* | Paredes gruesas, elásticas |
-| **Venas** | Al corazón | Desoxigenada* | Paredes delgadas, válvulas |
-| **Capilares** | Entre tejidos | Intercambio | Muy finos, una capa células |
-
-*Excepción: arteria pulmonar (desoxigenada), venas pulmonares (oxigenada)
-
----
-
-### La Sangre
-
-#### Componentes
-
-| Componente | % | Función |
-|------------|---|---------|
-| **Plasma** | ~55% | Transporte, proteínas |
-| **Glóbulos rojos** | ~45% | Transportar O₂ (hemoglobina) |
-| **Glóbulos blancos** | <1% | Defensa inmune |
-| **Plaquetas** | <1% | Coagulación |
-
----
-
-### Grupos Sanguíneos (ABO)
-
-| Grupo | Antígenos | Anticuerpos | Dona a | Recibe de |
-|-------|-----------|-------------|--------|-----------|
-| A | A | Anti-B | A, AB | A, O |
-| B | B | Anti-A | B, AB | B, O |
-| AB | A y B | Ninguno | AB | Todos |
-| O | Ninguno | Anti-A y Anti-B | Todos | O |
-
-**Factor Rh:** + (tiene antígeno Rh) o - (no tiene)
-
-### Síntesis PAES
-✅ Corazón: 4 cavidades (2 aurículas, 2 ventrículos)
-✅ Circulación menor: pulmones (oxigena)
-✅ Circulación mayor: cuerpo (nutre)
-✅ Arterias: del corazón; Venas: al corazón
-✅ Glóbulos rojos: O₂; Blancos: defensa`,
-
-"Sistema digestivo": `## Sistema Digestivo
-
-### Tubo Digestivo
-
-| Órgano | Función Principal |
-|--------|-------------------|
-| **Boca** | Masticación, inicio digestión almidón |
-| **Faringe** | Deglución |
-| **Esófago** | Transporte (peristaltismo) |
-| **Estómago** | Digestión proteínas, forma quimo |
-| **Intestino delgado** | Digestión y absorción nutrientes |
-| **Intestino grueso** | Absorción agua, formación heces |
-
----
-
-### Digestión en la Boca
-
-- **Dientes**: masticación (mecánica)
-- **Lengua**: mezcla, deglución
-- **Glándulas salivales**: producen saliva
-- **Amilasa salival**: inicia digestión del **almidón**
-
-Producto: **bolo alimenticio**
-
----
-
-### Digestión en el Estómago
-
-**Jugo gástrico** contiene:
-- **HCl**: pH ácido (~2), mata bacterias, activa enzimas
-- **Pepsina**: digiere **proteínas** → péptidos
-- **Moco**: protege paredes
-
-Producto: **quimo** (semilíquido)
-
----
-
-### Intestino Delgado
-
-**Partes:** Duodeno → Yeyuno → Íleon
-
-**Principal sitio de digestión y absorción**
-
-#### Estructuras de absorción:
-- **Vellosidades**: aumentan superficie
-- **Microvellosidades**: borde en cepillo
-
-#### En el duodeno recibe:
-- **Bilis** (hígado): emulsifica grasas
-- **Jugo pancreático**: enzimas digestivas
-
----
-
-### Glándulas Anexas
-
-| Glándula | Secreción | Función |
-|----------|-----------|---------|
-| **Hígado** | Bilis | Emulsifica grasas |
-| **Vesícula biliar** | Almacena bilis | Libera al duodeno |
-| **Páncreas** | Jugo pancreático | Enzimas, bicarbonato |
-
-#### Enzimas del Páncreas
-
-| Enzima | Sustrato | Producto |
-|--------|----------|----------|
-| **Amilasa** | Almidón | Maltosa |
-| **Lipasa** | Grasas | Ácidos grasos + glicerol |
-| **Tripsina** | Proteínas | Péptidos, aminoácidos |
-
----
-
-### Digestión por Tipo de Nutriente
-
-| Nutriente | Dónde inicia | Enzimas | Producto final |
-|-----------|--------------|---------|----------------|
-| **Carbohidratos** | Boca | Amilasa salival y pancreática | Monosacáridos (glucosa) |
-| **Proteínas** | Estómago | Pepsina, tripsina | Aminoácidos |
-| **Lípidos** | Intestino | Lipasa (+ bilis) | Ácidos grasos, glicerol |
-
----
-
-### Intestino Grueso
-
-**Partes:** Ciego → Colon → Recto → Ano
-
-**Funciones:**
-- Absorción de **agua** y sales minerales
-- Formación de **heces**
-- Flora bacteriana (vitamina K)
-
-### Síntesis PAES
-✅ Boca: amilasa → almidón
-✅ Estómago: pepsina → proteínas (pH ácido)
-✅ Intestino delgado: absorción principal
-✅ Bilis emulsifica grasas (no las digiere)
-✅ Páncreas: amilasa, lipasa, tripsina`,
 
 "Ecología": `## Ecología
 
@@ -2860,96 +2058,6 @@ Termina en **comunidad clímax** (estable).
 ✅ Productores = autótrofos (fotosíntesis)
 ✅ Mutualismo +/+, Parasitismo +/-, Competencia -/-`,
 
-"Genética mendeliana": `## Genética Mendeliana
-
-### Conceptos Básicos
-
-| Término | Definición |
-|---------|------------|
-| **Gen** | Segmento de ADN que codifica una característica |
-| **Alelo** | Versión alternativa de un gen |
-| **Genotipo** | Combinación de alelos (AA, Aa, aa) |
-| **Fenotipo** | Característica observable |
-| **Homocigoto** | Alelos iguales (AA o aa) |
-| **Heterocigoto** | Alelos diferentes (Aa) |
-| **Dominante** | Se expresa en heterocigoto (A) |
-| **Recesivo** | Solo se expresa en homocigoto (aa) |
-
----
-
-### Leyes de Mendel
-
-#### 1ª Ley: Segregación
-Los dos alelos de un gen se **separan** durante la formación de gametos.
-
-Cada gameto recibe **solo un alelo**.
-
-#### 2ª Ley: Distribución Independiente
-Genes de distintos caracteres se distribuyen **independientemente** (si están en cromosomas diferentes).
-
----
-
-### Cuadro de Punnett
-
-Herramienta para predecir proporciones de descendencia.
-
-**Cruce Aa × Aa:**
-
-|   | A | a |
-|---|---|---|
-| **A** | AA | Aa |
-| **a** | Aa | aa |
-
-**Proporciones genotípicas:** 1 AA : 2 Aa : 1 aa
-**Proporciones fenotípicas:** 3 dominante : 1 recesivo
-
----
-
-### Proporciones Clásicas
-
-| Cruce | Genotípica | Fenotípica |
-|-------|------------|------------|
-| **Aa × Aa** (monohíbrido) | 1:2:1 | **3:1** |
-| **AaBb × AaBb** (dihíbrido) | 1:2:1:2:4:2:1:2:1 | **9:3:3:1** |
-| **Aa × aa** (prueba) | 1:1 | **1:1** |
-
----
-
-### Herencia Ligada al Sexo
-
-**Cromosomas sexuales:**
-- Mujer: **XX**
-- Hombre: **XY**
-
-Características ligadas al **cromosoma X** (daltonismo, hemofilia):
-- Hombres expresan con una sola copia (X^d Y)
-- Mujeres pueden ser **portadoras** (X^D X^d)
-
-**Ejemplo: daltonismo (recesivo ligado a X)**
-
-| Genotipo | Fenotipo |
-|----------|----------|
-| X^D X^D | Mujer normal |
-| X^D X^d | Mujer portadora (visión normal) |
-| X^d X^d | Mujer daltónica |
-| X^D Y | Hombre normal |
-| X^d Y | Hombre daltónico |
-
----
-
-### Cruzamiento Prueba
-
-Para determinar si un individuo dominante es **AA o Aa**:
-- Cruzar con homocigoto recesivo (aa)
-- Si aparece recesivo en descendencia → era Aa
-- Si toda la descendencia es dominante → era AA
-
-### Síntesis PAES
-✅ Genotipo = alelos, Fenotipo = observable
-✅ Aa × Aa → 3:1 (fenotípica)
-✅ AaBb × AaBb → 9:3:3:1
-✅ Ligado a X: hombres solo necesitan 1 alelo
-✅ Cruzamiento prueba: con recesivo (aa)`,
 
 "Estructura atómica": `## Estructura Atómica
 
@@ -3039,98 +2147,6 @@ Para determinar si un individuo dominante es **AA o Aa**:
 ✅ Catión: pierde e⁻ (+), Anión: gana e⁻ (-)
 ✅ Electronegatividad: F es el más electronegativo`,
 
-"Enlace químico": `## Enlace Químico
-
-### Tipos de Enlaces
-
-| Enlace | Entre | Proceso |
-|--------|-------|---------|
-| **Iónico** | Metal + No metal | Transferencia de e⁻ |
-| **Covalente** | No metal + No metal | Compartición de e⁻ |
-| **Metálico** | Metal + Metal | "Mar de electrones" |
-
----
-
-### Enlace Iónico
-
-- Metal **cede** electrones → **catión** (+)
-- No metal **recibe** electrones → **anión** (-)
-- Atracción electrostática entre iones
-
-**Ejemplo: NaCl**
-- Na → Na⁺ + e⁻
-- Cl + e⁻ → Cl⁻
-- Na⁺ + Cl⁻ → NaCl
-
-**Propiedades de compuestos iónicos:**
-- Sólidos cristalinos
-- Alto punto de fusión
-- Conducen electricidad disueltos o fundidos
-- Solubles en agua (generalmente)
-
----
-
-### Enlace Covalente
-
-Átomos **comparten** pares de electrones.
-
-| Tipo | Electrones compartidos | Ejemplo |
-|------|------------------------|---------|
-| **Simple** | 2 e⁻ (1 par) | H-H |
-| **Doble** | 4 e⁻ (2 pares) | O=O |
-| **Triple** | 6 e⁻ (3 pares) | N≡N |
-
-#### Covalente Polar vs Apolar
-
-| Tipo | Electronegatividad | Ejemplo |
-|------|-------------------|---------|
-| **Polar** | Diferente (ΔEN > 0,4) | H-Cl, H₂O |
-| **Apolar** | Igual o similar | O₂, CH₄ |
-
-**H₂O es polar**: O es más electronegativo, atrae e⁻
-
----
-
-### Enlace Metálico
-
-- Cationes metálicos en "mar de electrones"
-- Electrones deslocalizados
-
-**Propiedades de metales:**
-- Buenos conductores (calor y electricidad)
-- Maleables y dúctiles
-- Brillo metálico
-
----
-
-### Electronegatividad
-
-Capacidad de un átomo de atraer electrones en un enlace.
-
-**Escala de Pauling:**
-- **F** es el más electronegativo (4,0)
-- Aumenta → derecha en la tabla
-- Aumenta ↑ arriba en la tabla
-
-**Diferencia de electronegatividad (ΔEN):**
-- ΔEN < 0,4: Covalente apolar
-- 0,4 < ΔEN < 1,7: Covalente polar
-- ΔEN > 1,7: Iónico
-
----
-
-### Estructura de Lewis
-
-Representación de electrones de valencia.
-
-**Regla del octeto:** Los átomos tienden a tener 8 e⁻ en su capa de valencia (excepto H que busca 2).
-
-### Síntesis PAES
-✅ Iónico: transferencia de e⁻ (metal + no metal)
-✅ Covalente: compartición de e⁻ (no metales)
-✅ Covalente polar: ΔEN significativa
-✅ Metálico: mar de electrones
-✅ F es el más electronegativo`,
 
 "Reacciones químicas": `## Reacciones Químicas
 
@@ -3302,77 +2318,6 @@ Tomar 62,5 mL de HCl 2M y completar a 250 mL con agua.
 ✅ Dilución: M₁V₁ = M₂V₂
 ✅ Polar con polar, apolar con apolar`,
 
-"Independencia de Chile": `## Independencia de Chile (1810-1823)
-
-### Causas Externas
-- **Ilustración**: ideas de libertad, igualdad
-- **Independencia de EE.UU.** (1776): modelo republicano
-- **Revolución Francesa** (1789): soberanía popular
-- **Invasión napoleónica** a España (1808): rey cautivo
-
-### Causas Internas
-- **Descontento criollo**: excluidos de cargos altos
-- **Monopolio comercial** español
-- Identidad americana creciente
-
----
-
-### Etapas
-
-#### Patria Vieja (1810-1814)
-| Fecha | Evento |
-|-------|--------|
-| **18 sept 1810** | Primera Junta de Gobierno |
-| 1811 | Primer Congreso Nacional |
-| 1812 | Reglamento Constitucional (J.M. Carrera) |
-| 1-2 oct 1814 | **Desastre de Rancagua** |
-
-**Líderes:** José Miguel Carrera, Bernardo O'Higgins
-
-#### Reconquista (1814-1817)
-- Restauración del dominio español
-- Represión: Tribunal de Vindicación
-- Exilio de patriotas a Mendoza
-- O'Higgins y San Martín preparan Ejército de los Andes
-
-#### Patria Nueva (1817-1823)
-| Fecha | Evento |
-|-------|--------|
-| **12 feb 1817** | Batalla de Chacabuco (victoria) |
-| **12 feb 1818** | Declaración de Independencia |
-| **5 abril 1818** | Batalla de Maipú (consolida) |
-| 1823 | Abdicación de O'Higgins |
-
----
-
-### Personajes Clave
-
-| Personaje | Rol |
-|-----------|-----|
-| **Bernardo O'Higgins** | Director Supremo (1817-1823) |
-| **José Miguel Carrera** | Líder Patria Vieja |
-| **José de San Martín** | Comandante Ejército de los Andes |
-| **Manuel Rodríguez** | Guerrillero, símbolo resistencia |
-
----
-
-### Gobierno de O'Higgins (1817-1823)
-
-**Obras:**
-- Abolición títulos de nobleza
-- Creación Escuela Militar
-- Cementerio General
-- Paseo público (Alameda)
-- Expedición libertadora del Perú
-
-**Conflictos:** con aristocracia, Iglesia
-**Abdicación:** 28 enero 1823
-
-### Síntesis PAES
-✅ 18 sept 1810: Primera Junta Nacional
-✅ 1814: Desastre de Rancagua → Reconquista
-✅ 12 feb 1818: Declaración de Independencia
-✅ O'Higgins: Director Supremo 1817-1823`,
 
 "Cuestión social": `## La Cuestión Social (1880-1920)
 
@@ -3613,336 +2558,9 @@ Conflicto ideológico, político y económico entre **EE.UU.** y **URSS** sin en
 ✅ 1989: Caída Muro de Berlín
 ✅ 1991: Disolución URSS`,
 
-"Primera Guerra Mundial": `## Primera Guerra Mundial (1914-1918)
 
-### Causas
 
-#### Causas Profundas
-- **Imperialismo**: competencia por colonias
-- **Nacionalismo** exaltado
-- **Militarismo**: carrera armamentista
-- **Sistema de alianzas**: efecto dominó
 
-#### Detonante
-**28 junio 1914**: Asesinato del archiduque **Francisco Fernando** de Austria-Hungría en Sarajevo (Bosnia)
-
----
-
-### Bandos
-
-| Triple Entente | Triple Alianza (Potencias Centrales) |
-|----------------|--------------------------------------|
-| Francia | Alemania |
-| Reino Unido | Austria-Hungría |
-| Rusia (hasta 1917) | Imperio Otomano |
-| Italia (desde 1915) | Bulgaria |
-| EE.UU. (desde 1917) | |
-
----
-
-### Desarrollo del Conflicto
-
-| Fase | Características |
-|------|-----------------|
-| **Guerra de movimientos** (1914) | Ofensivas rápidas, Plan Schlieffen |
-| **Guerra de trincheras** (1915-17) | Frente estancado, desgaste |
-| **Fase final** (1917-18) | Entrada EE.UU., salida Rusia |
-
-**Nuevas armas:** ametralladoras, tanques, gases tóxicos, aviones, submarinos
-
----
-
-### Hechos Clave
-
-| Año | Evento |
-|-----|--------|
-| 1914 | Batalla del Marne (frena avance alemán) |
-| 1916 | Batallas de Verdún y Somme |
-| 1917 | Revolución Rusa → retiro de Rusia |
-| 1917 | Entrada de EE.UU. |
-| 11 nov 1918 | **Armisticio** |
-
----
-
-### Consecuencias
-
-#### Tratado de Versalles (1919)
-- Alemania declarada culpable
-- Pérdidas territoriales
-- Reparaciones económicas
-- Limitación militar
-- Humillación → resentimiento alemán
-
-#### Políticas
-- Caída de 4 imperios: alemán, austrohúngaro, ruso, otomano
-- Nuevos países en Europa
-- **Sociedad de Naciones** (1920)
-
-#### Sociales
-- ~10 millones de muertos
-- Millones de heridos y desplazados
-- Incorporación mujer al trabajo
-- Trauma colectivo ("generación perdida")
-
-### Síntesis PAES
-✅ 1914-1918
-✅ Detonante: asesinato Francisco Fernando
-✅ Triple Entente vs Potencias Centrales
-✅ Guerra de trincheras: característica
-✅ Tratado de Versalles: humilla a Alemania`,
-
-"Segunda Guerra Mundial": `## Segunda Guerra Mundial (1939-1945)
-
-### Causas
-
-- **Tratado de Versalles** (1919): resentimiento alemán
-- **Crisis económica** de 1929
-- **Ascenso del nazismo**: Hitler al poder (1933)
-- **Expansionismo**: Alemania (Austria, Sudetes), Italia (Etiopía), Japón (Manchuria)
-- **Política de apaciguamiento** fracasada
-
----
-
-### Bandos
-
-| Eje | Aliados |
-|-----|---------|
-| Alemania | Reino Unido |
-| Italia | Francia |
-| Japón | URSS (desde 1941) |
-| | EE.UU. (desde 1941) |
-
----
-
-### Cronología
-
-| Fecha | Evento |
-|-------|--------|
-| **1 sept 1939** | Invasión de Polonia → inicio guerra |
-| 1940 | Caída de Francia, Batalla de Inglaterra |
-| **22 junio 1941** | Operación Barbarroja (invasión URSS) |
-| **7 dic 1941** | Ataque a Pearl Harbor → EE.UU. entra |
-| 1942-43 | Batalla de Stalingrado (punto de inflexión) |
-| **6 junio 1944** | Día D (desembarco en Normandía) |
-| 30 abril 1945 | Suicidio de Hitler |
-| 8 mayo 1945 | Rendición Alemania (Día V-E) |
-| **6 y 9 agosto 1945** | Bombas atómicas: Hiroshima y Nagasaki |
-| 2 sept 1945 | Rendición Japón (fin de la guerra) |
-
----
-
-### El Holocausto
-
-- Genocidio sistemático nazi
-- **6 millones de judíos** asesinados
-- Otros grupos: gitanos, homosexuales, discapacitados, prisioneros políticos
-- Campos de concentración y exterminio: Auschwitz, Treblinka
-- "Solución final" (1942)
-
----
-
-### Consecuencias
-
-#### Políticas
-- **ONU** (1945): reemplaza Sociedad de Naciones
-- **Juicios de Núremberg** (1945-46): crímenes de guerra
-- División de Alemania (RFA y RDA)
-- Inicio **Guerra Fría**
-- Descolonización acelerada
-
-#### Humanas
-- **~70 millones de muertos** (el conflicto más mortífero)
-- Millones de refugiados
-- Ciudades destruidas
-
-#### Económicas
-- Europa devastada
-- **Plan Marshall** (1948): reconstrucción
-- EE.UU. y URSS como superpotencias
-
-### Síntesis PAES
-✅ 1939-1945
-✅ 1 sept 1939: invasión Polonia (inicio)
-✅ Pearl Harbor (1941): entra EE.UU.
-✅ Día D (6 junio 1944): Normandía
-✅ Holocausto: 6 millones de judíos
-✅ Bombas atómicas: Hiroshima y Nagasaki`,
-
-"Globalización": `## Globalización
-
-### Definición
-Proceso de creciente **interconexión mundial** en lo económico, político, cultural y tecnológico.
-
----
-
-### Causas
-
-1. **Fin de la Guerra Fría** (1991): expansión del capitalismo
-2. **Revolución tecnológica**: internet, telecomunicaciones
-3. **Liberalización comercial**: reducción de aranceles
-4. **Mejoras en transporte**: aéreo y marítimo
-
----
-
-### Dimensiones
-
-| Dimensión | Características |
-|-----------|-----------------|
-| **Económica** | Libre comercio, inversión extranjera, empresas transnacionales |
-| **Cultural** | Difusión de valores, idiomas, productos culturales |
-| **Tecnológica** | Internet, comunicación instantánea |
-| **Política** | Organismos internacionales, acuerdos multilaterales |
-
----
-
-### Organismos Internacionales
-
-| Organismo | Función |
-|-----------|---------|
-| **FMI** | Estabilidad financiera, préstamos |
-| **Banco Mundial** | Financiamiento desarrollo |
-| **OMC** | Regulación comercio internacional |
-| **ONU** | Cooperación política, paz |
-
----
-
-### Ventajas y Desventajas
-
-| Ventajas | Desventajas |
-|----------|-------------|
-| Acceso a mercados | Desigualdad entre países |
-| Transferencia tecnológica | Dependencia económica |
-| Variedad de productos | Pérdida de identidad cultural |
-| Cooperación internacional | Vulnerabilidad a crisis globales |
-| Crecimiento económico | Daño ambiental |
-
----
-
-### Chile y la Globalización
-
-**Inserción económica:**
-- Múltiples **TLC**: EE.UU., UE, China, Corea, etc.
-- Exportaciones: cobre, frutas, vino, salmón
-- Inversión extranjera
-
-**Características:**
-- Economía abierta
-- Dependencia de commodities
-- Desigualdad interna persistente
-
----
-
-### Desafíos Actuales
-
-- **Cambio climático**: problema global
-- **Pandemias**: COVID-19 mostró interconexión
-- **Migraciones**: flujos internacionales
-- **Desigualdad**: brecha Norte-Sur
-- **Desinformación**: redes sociales
-
-### Síntesis PAES
-✅ Post-1991: caída URSS acelera globalización
-✅ Dimensiones: económica, cultural, tecnológica
-✅ FMI, Banco Mundial, OMC: organismos clave
-✅ Chile: inserción vía TLC, exporta commodities
-✅ Ventajas y desventajas coexisten`,
-
-"Géneros literarios": `## Géneros Literarios
-
-### Clasificación Principal
-
-| Género | Característica | Voz |
-|--------|----------------|-----|
-| **Narrativo** | Cuenta hechos | Narrador |
-| **Lírico** | Expresa sentimientos | Hablante lírico |
-| **Dramático** | Para ser representado | Personajes (diálogos) |
-
----
-
-### Género Narrativo
-
-Relata una secuencia de hechos reales o ficticios mediante un **narrador**.
-
-#### Subgéneros
-
-| Subgénero | Características |
-|-----------|-----------------|
-| **Cuento** | Breve, un conflicto central |
-| **Novela** | Extensa, múltiples personajes y tramas |
-| **Mito** | Explica origen del mundo (sagrado) |
-| **Leyenda** | Mezcla realidad y fantasía |
-| **Fábula** | Animales, moraleja final |
-| **Crónica** | Hechos reales en orden cronológico |
-
-#### Elementos narrativos
-- Narrador
-- Personajes
-- Espacio
-- Tiempo
-- Acontecimiento (trama)
-
----
-
-### Género Lírico
-
-Expresa emociones y sentimientos subjetivos mediante el **hablante lírico**.
-
-#### Elementos
-
-| Elemento | Definición |
-|----------|------------|
-| **Hablante lírico** | Voz que se expresa en el poema |
-| **Motivo lírico** | Tema o sentimiento central |
-| **Objeto lírico** | Aquello que provoca el sentimiento |
-| **Temple de ánimo** | Estado emocional del hablante |
-
-#### Subgéneros
-
-| Subgénero | Característica |
-|-----------|----------------|
-| **Oda** | Alabanza, tono elevado |
-| **Elegía** | Lamento, dolor por pérdida |
-| **Soneto** | 14 versos (2 cuartetos + 2 tercetos) |
-| **Égloga** | Tema pastoril, naturaleza |
-| **Himno** | Celebración colectiva |
-
----
-
-### Género Dramático
-
-Textos escritos para ser **representados** en escena.
-
-#### Características
-- Predominan los **diálogos**
-- **Acotaciones**: indicaciones escénicas
-- División en **actos** y **escenas**
-- Conflicto dramático central
-
-#### Subgéneros
-
-| Subgénero | Características |
-|-----------|-----------------|
-| **Tragedia** | Conflicto inevitable, final desdichado |
-| **Comedia** | Tono humorístico, final feliz |
-| **Drama** | Mezcla elementos trágicos y cómicos |
-| **Tragicomedia** | Combina tragedia y comedia |
-
----
-
-### Diferencias Clave
-
-| Aspecto | Narrativo | Lírico | Dramático |
-|---------|-----------|--------|-----------|
-| **Voz** | Narrador | Hablante lírico | Personajes |
-| **Función** | Contar | Expresar | Representar |
-| **Forma** | Prosa (generalmente) | Verso (generalmente) | Diálogos |
-
-### Síntesis PAES
-✅ Narrativo: narrador cuenta hechos
-✅ Lírico: hablante expresa sentimientos
-✅ Dramático: diálogos para representar
-✅ Cuento: breve; Novela: extensa
-✅ Hablante lírico ≠ autor`,
 
 "Figuras literarias": `## Figuras Literarias
 
@@ -4332,98 +2950,6 @@ Una función tiene inversa si es **biyectiva** (inyectiva y sobreyectiva).
 ✅ Son funciones inversas entre sí
 ✅ (f∘g)(x) = f(g(x)) - primero g, luego f`,
 
-"Geometría analítica": `## Geometría Analítica
-
-### Plano Cartesiano
-
-Sistema de coordenadas con ejes X (horizontal) e Y (vertical) que se cruzan en el origen (0,0).
-
-#### Cuadrantes
-
-| Cuadrante | X | Y | Ejemplo |
-|-----------|---|---|---------|
-| I | + | + | (3, 4) |
-| II | - | + | (-2, 5) |
-| III | - | - | (-1, -3) |
-| IV | + | - | (4, -2) |
-
----
-
-### Distancia entre Dos Puntos
-
-**d = √[(x₂-x₁)² + (y₂-y₁)²]**
-
-**Ejemplo:** Distancia entre (1, 2) y (4, 6)
-d = √[(4-1)² + (6-2)²] = √[9 + 16] = √25 = **5**
-
----
-
-### Punto Medio
-
-**M = ((x₁+x₂)/2, (y₁+y₂)/2)**
-
-**Ejemplo:** Punto medio entre (1, 3) y (5, 7)
-M = ((1+5)/2, (3+7)/2) = **(3, 5)**
-
----
-
-### Ecuación de la Recta
-
-#### Pendiente
-**m = (y₂-y₁)/(x₂-x₁)**
-
-#### Formas de la ecuación
-
-| Forma | Ecuación | Uso |
-|-------|----------|-----|
-| **Pendiente-intercepto** | y = mx + n | Conoces m y el corte en Y |
-| **Punto-pendiente** | y - y₁ = m(x - x₁) | Conoces m y un punto |
-| **General** | Ax + By + C = 0 | Forma estándar |
-
-**Ejemplo:** Recta con m = 2 que pasa por (1, 3)
-y - 3 = 2(x - 1) → **y = 2x + 1**
-
----
-
-### Rectas Paralelas y Perpendiculares
-
-| Relación | Condición |
-|----------|-----------|
-| **Paralelas** | m₁ = m₂ (misma pendiente) |
-| **Perpendiculares** | m₁ × m₂ = -1 |
-
-**Ejemplo:** Si m₁ = 2
-- Paralela: m₂ = 2
-- Perpendicular: m₂ = -1/2
-
----
-
-### Ecuación de la Circunferencia
-
-**(x - h)² + (y - k)² = r²**
-
-- Centro: (h, k)
-- Radio: r
-
-**Centro en el origen:** x² + y² = r²
-
-**Ejemplo:** Centro (2, 3), radio 5
-(x - 2)² + (y - 3)² = 25
-
-#### Identificar centro y radio
-De x² + y² - 4x + 6y - 12 = 0:
-1. Completar cuadrados
-2. (x² - 4x + 4) + (y² + 6y + 9) = 12 + 4 + 9
-3. (x - 2)² + (y + 3)² = 25
-4. Centro: (2, -3), Radio: 5
-
-### Síntesis PAES
-✅ d = √[(x₂-x₁)² + (y₂-y₁)²]
-✅ Punto medio: promediar coordenadas
-✅ Pendiente: m = Δy/Δx
-✅ Paralelas: m₁ = m₂
-✅ Perpendiculares: m₁ × m₂ = -1
-✅ Circunferencia: (x-h)² + (y-k)² = r²`,
 
 "Sistemas de ecuaciones": `## Sistemas de Ecuaciones Lineales
 
@@ -4519,113 +3045,6 @@ Cada ecuación representa una **recta**. La solución es el punto de intersecci�
 ✅ CI: rectas iguales (∞ soluciones)
 ✅ I: rectas paralelas (0 soluciones)`,
 
-"Sistema endocrino": `## Sistema Endocrino
-
-### Conceptos Básicos
-
-| Término | Definición |
-|---------|------------|
-| **Hormona** | Mensajero químico liberado a la sangre |
-| **Glándula endocrina** | Órgano que secreta hormonas directamente a la sangre |
-| **Célula diana** | Célula que posee receptores para una hormona específica |
-
----
-
-### Principales Glándulas y Hormonas
-
-#### Hipófisis (Glándula "Maestra")
-
-| Parte | Hormona | Función |
-|-------|---------|---------|
-| **Adenohipófisis** | GH (somatotropina) | Crecimiento |
-| | TSH | Estimula tiroides |
-| | ACTH | Estimula suprarrenales |
-| | FSH y LH | Regulan gónadas |
-| | Prolactina | Producción de leche |
-| **Neurohipófisis** | ADH (vasopresina) | Reabsorción agua en riñón |
-| | Oxitocina | Contracciones parto, lactancia |
-
----
-
-#### Tiroides
-
-| Hormona | Función |
-|---------|---------|
-| **T3 y T4** | Regulan metabolismo basal |
-| **Calcitonina** | Disminuye Ca²⁺ en sangre |
-
-**Requiere yodo** para sintetizar T3 y T4
-
----
-
-#### Paratiroides
-
-| Hormona | Función |
-|---------|---------|
-| **PTH (parathormona)** | Aumenta Ca²⁺ en sangre |
-
-PTH y calcitonina son **antagonistas**
-
----
-
-#### Páncreas (Función Endocrina)
-
-| Célula | Hormona | Función |
-|--------|---------|---------|
-| **β (beta)** | Insulina | Baja glucosa (hipoglicemiante) |
-| **α (alfa)** | Glucagón | Sube glucosa (hiperglicemiante) |
-
-Son hormonas **antagonistas** para regular glicemia
-
----
-
-#### Glándulas Suprarrenales
-
-| Parte | Hormona | Función |
-|-------|---------|---------|
-| **Médula** | Adrenalina | Respuesta al estrés (lucha/huida) |
-| | Noradrenalina | Similar a adrenalina |
-| **Corteza** | Cortisol | Eleva glucemia, antiinflamatorio |
-| | Aldosterona | Retiene Na⁺ y agua |
-
----
-
-#### Gónadas
-
-| Glándula | Hormona | Función |
-|----------|---------|---------|
-| **Testículos** | Testosterona | Caracteres sexuales masculinos |
-| **Ovarios** | Estrógenos | Caracteres sexuales femeninos |
-| | Progesterona | Prepara útero, embarazo |
-
----
-
-### Retroalimentación Negativa
-
-Mecanismo de autorregulación hormonal:
-1. Hormona alcanza nivel alto
-2. Inhibe liberación de más hormona
-3. Mantiene homeostasis
-
-**Ejemplo:** T4 alta → inhibe TSH → menos T4
-
----
-
-### Endocrino vs Nervioso
-
-| Aspecto | Endocrino | Nervioso |
-|---------|-----------|----------|
-| **Señal** | Hormona (química) | Impulso eléctrico |
-| **Velocidad** | Lenta (segundos-días) | Rápida (milisegundos) |
-| **Duración** | Prolongada | Breve |
-| **Alcance** | General (vía sangre) | Específico (sinapsis) |
-
-### Síntesis PAES
-✅ Insulina baja glucosa, glucagón la sube
-✅ T3/T4: metabolismo (necesitan yodo)
-✅ PTH sube Ca²⁺, calcitonina lo baja
-✅ Adrenalina: respuesta al estrés
-✅ Retroalimentación negativa: autorregulación`,
 
 "Números racionales": `## Números Racionales (ℚ)
 
@@ -5146,72 +3565,6 @@ Invierte la figura respecto a un eje.
 ✅ Reflexión eje X: (x,y)→(x,-y)
 ✅ Reflexión eje Y: (x,y)→(-x,y)`,
 
-"Sistema respiratorio": `## Sistema Respiratorio
-
-### Órganos (Recorrido del Aire)
-
-**Fosas nasales → Faringe → Laringe → Tráquea → Bronquios → Bronquiolos → Alvéolos**
-
-| Órgano | Función |
-|--------|---------|
-| **Fosas nasales** | Filtrar, humedecer, calentar aire |
-| **Faringe** | Conducto común aire/alimentos |
-| **Laringe** | Contiene cuerdas vocales |
-| **Tráquea** | Tubo con anillos cartilaginosos |
-| **Bronquios** | Se dividen hacia cada pulmón |
-| **Bronquiolos** | Ramificaciones finas |
-| **Alvéolos** | Intercambio gaseoso (hematosis) |
-
----
-
-### Mecánica Respiratoria
-
-| Fase | Diafragma | Costillas | Volumen | Presión | Aire |
-|------|-----------|-----------|---------|---------|------|
-| **Inspiración** | Contrae (baja) | Suben | Aumenta | Disminuye | Entra |
-| **Espiración** | Relaja (sube) | Bajan | Disminuye | Aumenta | Sale |
-
-**Músculos:** Diafragma (principal) + Intercostales
-
----
-
-### Intercambio Gaseoso (Hematosis)
-
-Ocurre en los **alvéolos** por **difusión**.
-
-| Gas | Dirección | Razón |
-|-----|-----------|-------|
-| **O₂** | Alvéolo → Sangre | Mayor concentración en alvéolo |
-| **CO₂** | Sangre → Alvéolo | Mayor concentración en sangre |
-
-**Condiciones:** Paredes muy delgadas, gran superficie (50-100 m²)
-
----
-
-### Transporte de Gases
-
-| Gas | Transporte |
-|-----|------------|
-| **O₂** | Unido a hemoglobina (oxihemoglobina) |
-| **CO₂** | Disuelto en plasma, unido a Hb, como bicarbonato |
-
----
-
-### Relación con Respiración Celular
-
-| Proceso | Ubicación | Función |
-|---------|-----------|---------|
-| **Respiración externa** | Pulmones | Intercambio O₂/CO₂ con aire |
-| **Respiración celular** | Mitocondrias | Producir ATP usando O₂ |
-
-**Ecuación respiración celular:**
-C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP
-
-### Síntesis PAES
-✅ Hematosis: intercambio en alvéolos por difusión
-✅ Inspiración: diafragma baja, aire entra
-✅ O₂ transportado por hemoglobina
-✅ Respiración celular ocurre en mitocondrias`,
 
 "Evolución": `## Evolución Biológica
 
@@ -5355,69 +3708,6 @@ Formación de nuevas especies por **aislamiento reproductivo**.
 ✅ Alcohol: -OH, Aldehído: -CHO, Cetona: C=O interno
 ✅ Isómeros: misma fórmula, diferente estructura`,
 
-"Momentum y colisiones": `## Momentum y Colisiones
-
-### Cantidad de Movimiento (Momentum)
-
-**p = m · v**
-
-| Magnitud | Fórmula | Unidad SI |
-|----------|---------|-----------|
-| Momentum | p = mv | kg·m/s |
-
-Es una magnitud **vectorial** (tiene dirección y sentido).
-
----
-
-### Impulso
-
-**J = F · Δt**
-
-| Relación | Fórmula |
-|----------|---------|
-| Impulso | J = F·Δt |
-| Teorema impulso-momentum | J = Δp = p_f - p_i |
-
-**Ejemplo:** Pelota de 0,2 kg pateada de reposo a 15 m/s en 0,1 s
-- Δp = 0,2 × 15 = 3 kg·m/s
-- F = 3/0,1 = **30 N**
-
----
-
-### Conservación del Momentum
-
-En un **sistema aislado** (sin fuerzas externas):
-
-**p_total antes = p_total después**
-
-m₁v₁ᵢ + m₂v₂ᵢ = m₁v₁f + m₂v₂f
-
----
-
-### Tipos de Colisiones
-
-| Tipo | Momentum | Energía cinética |
-|------|----------|------------------|
-| **Elástica** | Se conserva | Se conserva |
-| **Inelástica** | Se conserva | NO se conserva (disminuye) |
-| **Perfectamente inelástica** | Se conserva | Mínima (quedan pegados) |
-
----
-
-### Colisión Perfectamente Inelástica
-
-Los cuerpos quedan **unidos** después del choque:
-
-**v_f = (m₁v₁ᵢ + m₂v₂ᵢ) / (m₁ + m₂)**
-
-**Ejemplo:** Carro A (3 kg, 4 m/s) choca con carro B (1 kg, reposo)
-- v_f = (3×4 + 1×0)/(3+1) = 12/4 = **3 m/s**
-
-### Síntesis PAES
-✅ p = mv (momentum)
-✅ J = FΔt = Δp (impulso)
-✅ Sistema aislado: momentum total se conserva
-✅ Elástica: conserva energía; Inelástica: no conserva`,
 
 "Democracia y ciudadanía": `## Democracia y Ciudadanía
 
@@ -5487,187 +3777,8 @@ Principios fundamentales:
 ✅ Ciudadanía: derechos y deberes
 ✅ Plebiscito: mecanismo de democracia directa`,
 
-"Sistema excretor": `## Sistema Excretor (Urinario)
 
-### Funciones
 
-- Eliminar desechos metabólicos (urea, toxinas)
-- Regular equilibrio hídrico y de sales
-- Mantener pH sanguíneo
-
----
-
-### Órganos
-
-| Órgano | Función |
-|--------|---------|
-| **Riñones** | Filtran sangre, producen orina |
-| **Uréteres** | Conducen orina a la vejiga |
-| **Vejiga** | Almacena orina |
-| **Uretra** | Elimina orina al exterior |
-
----
-
-### Estructura del Riñón
-
-| Zona | Ubicación | Función |
-|------|-----------|---------|
-| **Corteza** | Externa | Filtración (glomérulos) |
-| **Médula** | Interna | Reabsorción |
-| **Pelvis renal** | Centro | Recoge orina → uréter |
-
-**Nefrona:** Unidad funcional del riñón (~1 millón por riñón)
-
----
-
-### Formación de Orina
-
-| Proceso | Ubicación | Qué ocurre |
-|---------|-----------|------------|
-| **Filtración** | Glomérulo | Plasma pasa a cápsula de Bowman |
-| **Reabsorción** | Túbulos | Agua, glucosa, sales vuelven a sangre |
-| **Secreción** | Túbulos | H⁺, K⁺, fármacos pasan a orina |
-
----
-
-### Regulación Hormonal
-
-| Hormona | Origen | Efecto |
-|---------|--------|--------|
-| **ADH** | Hipófisis posterior | ↑ reabsorción agua → orina concentrada |
-| **Aldosterona** | Corteza suprarrenal | ↑ reabsorción Na⁺ → retiene agua |
-
-**Poca agua en el cuerpo:**
-- ↑ ADH → más reabsorción → orina concentrada
-
-**Exceso de agua:**
-- ↓ ADH → menos reabsorción → orina diluida
-
-### Síntesis PAES
-✅ Nefrona: unidad funcional del riñón
-✅ 3 procesos: filtración, reabsorción, secreción
-✅ ADH: regula reabsorción de agua
-✅ Aldosterona: retiene Na⁺ y agua`,
-
-"Números complejos": `## Números Complejos
-
-### Definición
-
-**z = a + bi** donde i² = -1
-
-| Componente | Nombre | Ejemplo (z = 3-5i) |
-|------------|--------|-------------------|
-| a | Parte real | Re(z) = 3 |
-| b | Parte imaginaria | Im(z) = -5 |
-
----
-
-### Operaciones
-
-Sea z₁ = a+bi y z₂ = c+di
-
-| Operación | Fórmula | Ejemplo |
-|-----------|---------|---------|
-| **Suma** | (a+c) + (b+d)i | (3+2i)+(1-5i) = 4-3i |
-| **Resta** | (a-c) + (b-d)i | (3+2i)-(1-5i) = 2+7i |
-| **Multiplicación** | (ac-bd) + (ad+bc)i | (2+3i)(4-i) = 11+10i |
-| **División** | Multiplicar por conjugado | Ver ejemplo abajo |
-
-**División:** (3+2i)/(1-2i)
-- Multiplicar por conjugado: (3+2i)(1+2i)/(1-2i)(1+2i)
-- = (-1+8i)/5 = -1/5 + 8i/5
-
----
-
-### Conjugado y Módulo
-
-| Concepto | Fórmula | Ejemplo (z=3+4i) |
-|----------|---------|------------------|
-| **Conjugado** | z̄ = a - bi | z̄ = 3-4i |
-| **Módulo** | \|z\| = √(a²+b²) | \|z\| = √(9+16) = 5 |
-
-Propiedad: z · z̄ = a² + b² = \|z\|²
-
----
-
-### Plano Complejo (Argand)
-
-- Eje horizontal: eje real (a)
-- Eje vertical: eje imaginario (b)
-- z = a+bi → punto (a, b)
-
-**Ejemplo:** z = 2+3i → punto (2, 3)
-
-### Síntesis PAES
-✅ i² = -1
-✅ Módulo: |z| = √(a²+b²)
-✅ Conjugado: cambia signo de parte imaginaria
-✅ División: multiplicar por conjugado del denominador`,
-
-"Sistema reproductor": `## Sistema Reproductor Humano
-
-### Sistema Masculino
-
-| Órgano | Función |
-|--------|---------|
-| **Testículos** | Producen espermatozoides y testosterona |
-| **Epidídimo** | Maduración de espermatozoides |
-| **Conducto deferente** | Transporte de espermatozoides |
-| **Próstata/Vesículas** | Producen líquido seminal |
-
-**Espermatogénesis:** Proceso continuo desde pubertad
-- Espermatogonia (2n) → Meiosis → 4 espermatozoides (n)
-- Regulada por FSH, LH y testosterona
-
----
-
-### Sistema Femenino
-
-| Órgano | Función |
-|--------|---------|
-| **Ovarios** | Producen óvulos y hormonas |
-| **Trompas de Falopio** | Sitio de fecundación |
-| **Útero** | Desarrollo del embrión |
-| **Endometrio** | Se renueva cada ciclo |
-
-**Ovogénesis:** Inicia en vida fetal, 1 óvulo por ciclo
-
----
-
-### Ciclo Menstrual (~28 días)
-
-| Fase | Días | Eventos | Hormonas |
-|------|------|---------|----------|
-| **Menstrual** | 1-5 | Sangrado, endometrio se desprende | ↓Progesterona |
-| **Folicular** | 6-14 | Folículo madura, endometrio crece | FSH, Estrógenos |
-| **Ovulación** | ~14 | Óvulo liberado | Pico de LH |
-| **Lútea** | 15-28 | Cuerpo lúteo, endometrio secretor | Progesterona |
-
----
-
-### Fecundación e Implantación
-
-1. Fecundación en trompa de Falopio
-2. Espermatozoide (n) + Óvulo (n) = Zigoto (2n)
-3. Zigoto → Blastocisto (día 5)
-4. Implantación en endometrio (~día 7)
-
----
-
-### Métodos Anticonceptivos
-
-| Tipo | Ejemplos | Mecanismo |
-|------|----------|-----------|
-| **Hormonales** | Píldora, inyección | Inhiben ovulación |
-| **Barrera** | Condón, diafragma | Bloquean espermatozoides |
-| **DIU** | Cobre, hormonal | Impiden implantación |
-| **Quirúrgicos** | Vasectomía, ligadura | Cortan conductos |
-
-### Síntesis PAES
-✅ Ovulación: día 14, pico de LH
-✅ Fecundación: en trompas de Falopio
-✅ Espermatogénesis: 4 espermatozoides por célula
-✅ Progesterona: mantiene endometrio`,
 
 "Homotecia": `## Homotecia
 
@@ -5945,85 +4056,6 @@ Ejemplo: Elegir 2 delegados de 5 estudiantes
 ✅ Neoliberal: privatización + apertura
 ✅ Impacto: crecimiento + desigualdad`,
 
-"Movimiento circular": `## Movimiento Circular Uniforme (MCU)
-
-### Definición
-Movimiento en trayectoria circular con **rapidez constante**.
-- La dirección de v cambia → hay aceleración
-- Aceleración apunta al centro (centrípeta)
-
----
-
-### Magnitudes Angulares
-
-| Magnitud | Fórmula | Unidad |
-|----------|---------|--------|
-| **Velocidad angular** | ω = Δθ/Δt | rad/s |
-| **Período** | T = tiempo de 1 vuelta | s |
-| **Frecuencia** | f = 1/T | Hz (1/s) |
-
-**Relaciones:**
-- ω = 2π/T = 2πf
-- 1 vuelta = 2π rad = 360°
-
----
-
-### Velocidad Tangencial
-
-**v = ω · r**
-
-También: v = 2πr/T
-
-| Variable | Significado |
-|----------|-------------|
-| v | Velocidad tangencial (m/s) |
-| ω | Velocidad angular (rad/s) |
-| r | Radio (m) |
-
----
-
-### Aceleración Centrípeta
-
-**ac = v²/r = ω²r**
-
-- Apunta hacia el **centro**
-- Cambia la dirección de v (no su módulo)
-
-**Ejemplo:** v = 6 m/s, r = 3 m
-- ac = 36/3 = **12 m/s²**
-
----
-
-### Fuerza Centrípeta
-
-**Fc = m · ac = mv²/r**
-
-No es una fuerza nueva, puede ser:
-- Tensión de cuerda
-- Roce estático
-- Fuerza gravitacional
-- Normal (en curvas peraltadas)
-
-**Ejemplo:** m = 2 kg, v = 4 m/s, r = 2 m
-- ac = 16/2 = 8 m/s²
-- Fc = 2 × 8 = **16 N**
-
----
-
-### Resumen de Fórmulas MCU
-
-| Magnitud | Fórmula |
-|----------|---------|
-| ω | 2π/T = 2πf |
-| v | ωr = 2πr/T |
-| ac | v²/r = ω²r |
-| Fc | mac = mv²/r |
-
-### Síntesis PAES
-✅ v = ωr (tangencial)
-✅ ac = v²/r (hacia el centro)
-✅ Fc = mv²/r
-✅ ω = 2πf = 2π/T`,
 
 "Matemática financiera": `## Matemática Financiera
 
@@ -6090,142 +4122,7 @@ Donde m = capitalizaciones por año
 ✅ Compuesto > Simple a largo plazo
 ✅ Tasa efectiva considera capitalizaciones`,
 
-"Vectores": `## Vectores
 
-### Definición
-Magnitud con **módulo** (tamaño), **dirección** y **sentido**.
-
-**Notación:** v⃗ = (vₓ, vᵧ) o v⃗ = vₓî + vᵧĵ
-
----
-
-### Operaciones
-
-| Operación | Fórmula | Ejemplo |
-|-----------|---------|---------|
-| **Suma** | (a+c, b+d) | (3,2)+(1,-1) = (4,1) |
-| **Resta** | (a-c, b-d) | (3,2)-(1,-1) = (2,3) |
-| **Escalar** | k(a,b) = (ka, kb) | 2(3,2) = (6,4) |
-
----
-
-### Módulo (Magnitud)
-
-**|v⃗| = √(vₓ² + vᵧ²)**
-
-**Ejemplo:** v⃗ = (3, 4)
-- |v⃗| = √(9+16) = √25 = **5**
-
----
-
-### Vector Unitario
-
-Vector de módulo 1 en la misma dirección:
-
-**û = v⃗ / |v⃗|**
-
-**Ejemplo:** v⃗ = (3, 4), |v⃗| = 5
-- û = (3/5, 4/5) = (0,6; 0,8)
-
----
-
-### Producto Punto (Escalar)
-
-**a⃗ · b⃗ = aₓbₓ + aᵧbᵧ = |a⃗||b⃗|cos θ**
-
-| Resultado | Significado |
-|-----------|-------------|
-| = 0 | Vectores perpendiculares (θ = 90°) |
-| > 0 | Ángulo agudo |
-| < 0 | Ángulo obtuso |
-
-**Ejemplo:** a⃗ = (1,2), b⃗ = (3,-1)
-- a⃗ · b⃗ = 1×3 + 2×(-1) = 3 - 2 = **1**
-
----
-
-### Vector entre Dos Puntos
-
-De P(x₁,y₁) a Q(x₂,y₂):
-
-**PQ⃗ = (x₂-x₁, y₂-y₁)**
-
-### Síntesis PAES
-✅ |v⃗| = √(vₓ² + vᵧ²)
-✅ Producto punto: a⃗·b⃗ = aₓbₓ + aᵧbᵧ
-✅ Perpendiculares: producto punto = 0
-✅ Unitario: û = v⃗/|v⃗|`,
-
-"Cónicas": `## Cónicas
-
-### Circunferencia
-
-**Ecuación canónica:** (x-h)² + (y-k)² = r²
-
-| Elemento | Valor |
-|----------|-------|
-| Centro | (h, k) |
-| Radio | r |
-
-**Ejemplo:** Centro (2,-3), r = 4
-- (x-2)² + (y+3)² = 16
-
----
-
-### Elipse
-
-**Ecuación:** (x-h)²/a² + (y-k)²/b² = 1
-
-| Elemento | Fórmula |
-|----------|---------|
-| Centro | (h, k) |
-| Semi-eje mayor | a (el mayor) |
-| Semi-eje menor | b |
-| Focos | c² = a² - b² |
-
-**Ejemplo:** x²/25 + y²/9 = 1
-- a = 5, b = 3, c = √(25-9) = 4
-- Focos: (±4, 0)
-
----
-
-### Parábola
-
-**Eje vertical:** (x-h)² = 4p(y-k)
-**Eje horizontal:** (y-k)² = 4p(x-h)
-
-| Elemento | Descripción |
-|----------|-------------|
-| Vértice | (h, k) |
-| Foco | A distancia p del vértice |
-| Directriz | A distancia p (lado opuesto) |
-
-**Ejemplo:** (y-1)² = 8(x+2)
-- 4p = 8 → p = 2
-- Vértice: (-2, 1)
-- Foco: (0, 1)
-
----
-
-### Hipérbola
-
-**Ecuación:** (x-h)²/a² - (y-k)²/b² = 1
-
-| Elemento | Fórmula |
-|----------|---------|
-| Centro | (h, k) |
-| Focos | c² = a² + b² |
-| Asíntotas | y-k = ±(b/a)(x-h) |
-
-**Ejemplo:** x²/9 - y²/4 = 1
-- a = 3, b = 2, c = √13
-- Asíntotas: y = ±(2/3)x
-
-### Síntesis PAES
-✅ Circunferencia: (x-h)²+(y-k)² = r²
-✅ Elipse: c² = a² - b² (focos)
-✅ Hipérbola: c² = a² + b² (focos)
-✅ Parábola: foco a distancia p del vértice`,
 
 "Probabilidad condicional": `## Probabilidad Condicional
 
@@ -6289,68 +4186,6 @@ Usar Bayes con probabilidad total.
 ✅ Bayes invierte condicionales
 ✅ Prob. total: suma de todas las ramas`,
 
-"Colonia chilena": `## Colonia Chilena (1541-1810)
-
-### Conquista Española
-
-| Fecha | Evento |
-|-------|--------|
-| **1540** | Pedro de Valdivia llega a Chile |
-| **1541** | Funda Santiago (12 febrero) |
-| **1553** | Muerte de Valdivia en Tucapel (Lautaro) |
-| **1598** | Gran rebelión mapuche, destrucción de ciudades |
-
-**Guerra de Arauco:** Conflicto prolongado entre españoles y mapuches al sur del Biobío.
-
----
-
-### Organización Política
-
-| Institución | Función |
-|-------------|---------|
-| **Gobernador/Capitán General** | Máxima autoridad, representante del rey |
-| **Real Audiencia** | Tribunal de justicia |
-| **Cabildo** | Gobierno local de ciudades |
-
-Chile fue **Capitanía General** dependiente del Virreinato del Perú.
-
----
-
-### Economía Colonial
-
-| Sistema | Características |
-|---------|-----------------|
-| **Encomienda** | Españoles reciben indígenas para trabajo/tributo |
-| **Hacienda** | Gran propiedad rural, base de la economía |
-| **Inquilinaje** | Campesinos trabajan a cambio de tierra y protección |
-
-**Comercio:** Trigo y ganado a Perú; monopolio español.
-
----
-
-### Sociedad Colonial (Castas)
-
-| Grupo | Descripción |
-|-------|-------------|
-| **Peninsulares** | Españoles nacidos en España (cargos altos) |
-| **Criollos** | Hijos de españoles nacidos en América |
-| **Mestizos** | Mezcla español-indígena |
-| **Indígenas** | Pueblos originarios, sometidos o resistentes |
-
----
-
-### Rol de la Iglesia
-
-- Evangelización de indígenas
-- Control de educación
-- Propietaria de tierras (diezmos)
-- Alianza con la Corona (Patronato Regio)
-
-### Síntesis PAES
-✅ 1541: Fundación de Santiago
-✅ Guerra de Arauco: frontera en el Biobío
-✅ Encomienda → Hacienda
-✅ Sociedad de castas: peninsulares > criollos > mestizos`,
 
 "República siglo XIX": `## República Siglo XIX Chile
 
@@ -6628,580 +4463,15 @@ Donde: h = altura, g = generatriz, r = radio
 ✅ A_esfera = 4πr²
 ✅ Euler: V - A + C = 2`,
 
-"Electrostática": `## Electrostática
 
-### Carga Eléctrica
-- **Positiva** (+): protones
-- **Negativa** (−): electrones
-- Unidad: Coulomb (C)
-- Carga elemental: e = 1,6 × 10⁻¹⁹ C
 
-**Interacción:** Cargas iguales se repelen, opuestas se atraen
 
----
 
-### Ley de Coulomb
 
-**F = k · |q₁·q₂| / r²**
 
-| Variable | Significado | Valor/Unidad |
-|----------|-------------|--------------|
-| F | Fuerza eléctrica | Newton (N) |
-| k | Constante de Coulomb | 9 × 10⁹ N·m²/C² |
-| q₁, q₂ | Cargas | Coulomb (C) |
-| r | Distancia entre cargas | metros (m) |
 
-**Ejemplo:** Dos cargas de 1 μC a 0,1 m:
-F = (9×10⁹)(1×10⁻⁶)²/(0,1)² = 0,9 N
 
----
 
-### Campo Eléctrico
-
-**E = F / q** o **E = k · |Q| / r²**
-
-| Variable | Significado | Unidad |
-|----------|-------------|--------|
-| E | Campo eléctrico | N/C o V/m |
-| F | Fuerza sobre carga prueba | N |
-| q | Carga prueba | C |
-
----
-
-### Líneas de Campo
-
-- Salen de cargas **positivas**
-- Entran a cargas **negativas**
-- Mayor densidad = mayor intensidad
-- Nunca se cruzan
-
----
-
-### Potencial Eléctrico
-
-**V = k · Q / r**
-
-| Variable | Significado | Unidad |
-|----------|-------------|--------|
-| V | Potencial | Volt (V) |
-| Q | Carga fuente | C |
-| r | Distancia | m |
-
-**Diferencia de potencial:** ΔV = V_B - V_A
-
-### Síntesis PAES
-✅ F = kq₁q₂/r² (Ley de Coulomb)
-✅ E = F/q = kQ/r² (Campo eléctrico)
-✅ k = 9 × 10⁹ N·m²/C²
-✅ Cargas iguales: repulsión; opuestas: atracción`,
-
-"Paleolítico y Neolítico": `## Paleolítico y Neolítico
-
-### Paleolítico (2.500.000 - 10.000 a.C.)
-
-"Edad de Piedra Tallada"
-
-| Característica | Descripción |
-|----------------|-------------|
-| **Modo de vida** | Nómadas, caza y recolección |
-| **Vivienda** | Cuevas, refugios temporales |
-| **Herramientas** | Piedra tallada (bifaces, hachas) |
-| **Organización** | Bandas pequeñas familiares |
-| **Arte** | Rupestre (pinturas en cuevas) |
-
-**Subperíodos:**
-- Inferior: Homo habilis/erectus, herramientas toscas
-- Medio: Mejora técnicas de talla
-- Superior: Homo sapiens, arte rupestre, lenguaje
-
----
-
-### Revolución Neolítica (10.000 - 5.000 a.C.)
-
-Paso de economía depredadora a **productora**
-
-| Cambio | Descripción |
-|--------|-------------|
-| **Agricultura** | Cultivo de trigo, cebada, arroz, maíz |
-| **Ganadería** | Domesticación de animales |
-| **Sedentarismo** | Aldeas permanentes |
-| **Herramientas** | Piedra pulimentada, cerámica |
-
----
-
-### Consecuencias
-
-- **Excedentes alimentarios** → acumulación
-- **División del trabajo** → especialización
-- **Primeras aldeas** → luego ciudades
-- **Jerarquías sociales** → desigualdad
-- Base para la **Edad de los Metales**
-
-### Síntesis PAES
-✅ Paleolítico: nómadas, caza-recolección
-✅ Neolítico: agricultura, sedentarismo
-✅ Revolución Neolítica = cambio fundamental
-✅ Excedentes → división del trabajo → ciudades`,
-
-"Civilizaciones antiguas": `## Civilizaciones Antiguas (Fluviales)
-
-### Mesopotamia (Tigris y Éufrates)
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Política** | Ciudades-Estado (Ur, Uruk), luego imperios |
-| **Sociedad** | Jerárquica: rey, sacerdotes, comerciantes, campesinos, esclavos |
-| **Economía** | Agricultura de regadío, comercio |
-| **Cultura** | Escritura cuneiforme, zigurat, Código Hammurabi |
-
-**Pueblos:** Sumerios, Acadios, Babilonios, Asirios
-
----
-
-### Egipto (Río Nilo)
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Política** | Estado unificado, Faraón = dios viviente |
-| **Sociedad** | Piramidal: faraón, sacerdotes, escribas, campesinos |
-| **Economía** | Agricultura (crecidas del Nilo), impuestos |
-| **Cultura** | Jeroglíficos, pirámides, momificación, politeísmo |
-
----
-
-### India (Río Indo)
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Ciudades** | Harappa, Mohenjo-Daro |
-| **Urbanismo** | Calles en cuadrícula, alcantarillado |
-| **Escritura** | No descifrada (sellos) |
-
----
-
-### China (Río Amarillo)
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Política** | Dinastías (Shang, Zhou), Mandato del Cielo |
-| **Cultura** | Escritura en huesos oraculares, bronce, culto a antepasados |
-
-### Síntesis PAES
-✅ Civilizaciones fluviales: ríos = agricultura
-✅ Mesopotamia: cuneiforme, Hammurabi
-✅ Egipto: faraón, pirámides, jeroglíficos
-✅ Todas: sociedades jerárquicas, politeístas`,
-
-"Grecia y Roma": `## Grecia y Roma Antiguas
-
-### Grecia
-
-**Polis (ciudad-Estado):** Unidad política independiente
-
-| Polis | Características |
-|-------|-----------------|
-| **Atenas** | Democracia directa, comercio, filosofía |
-| **Esparta** | Oligarquía militar, sociedad guerrera |
-
-**Democracia ateniense (s. V a.C., Pericles):**
-- Ciudadanos votan en Asamblea (Ekklesía)
-- Excluidos: mujeres, metecos, esclavos
-- Cargos por sorteo
-
-**Cultura griega:**
-- Filosofía: Sócrates, Platón, Aristóteles
-- Arte: órdenes dórico, jónico, corintio
-- Teatro: tragedia y comedia
-
----
-
-### Roma
-
-| Período | Fechas | Características |
-|---------|--------|-----------------|
-| **Monarquía** | 753-509 a.C. | Reyes |
-| **República** | 509-27 a.C. | Senado, cónsules, comicios |
-| **Imperio** | 27 a.C.-476 d.C. | Emperador, Pax Romana |
-
-**Aportes romanos:**
-- Derecho romano (base del actual)
-- Ingeniería: arcos, acueductos, calzadas
-- Latín → lenguas romances
-
----
-
-### Legado del Mundo Clásico
-
-| Ámbito | Grecia | Roma |
-|--------|--------|------|
-| Política | Democracia | República, ciudadanía |
-| Derecho | - | Base del derecho occidental |
-| Filosofía | Sócrates, Platón, Aristóteles | Difusión |
-| Arte | Canon de belleza | Arquitectura monumental |
-
-### Síntesis PAES
-✅ Grecia: democracia, filosofía, polis
-✅ Roma: derecho, república, imperio
-✅ 476 d.C.: caída Imperio Romano Occidente
-✅ Legado: democracia, derecho, arte, filosofía`,
-
-"Edad Media": `## Edad Media (476-1453)
-
-### Periodización
-
-| Etapa | Fechas | Características |
-|-------|--------|-----------------|
-| **Alta** | V-X | Reinos germánicos, feudalismo |
-| **Plena** | XI-XIII | Cruzadas, renacimiento urbano |
-| **Baja** | XIV-XV | Crisis, peste, fin feudalismo |
-
----
-
-### Feudalismo
-
-Sistema político-económico-social
-
-| Elemento | Descripción |
-|----------|-------------|
-| **Señor feudal** | Dueño de tierras, protección militar |
-| **Vasallo** | Jura fidelidad, servicio militar |
-| **Feudo** | Tierra cedida a cambio de servicios |
-| **Siervos** | Trabajan la tierra, atados a ella |
-
----
-
-### Sociedad Estamental
-
-| Estamento | Función | Características |
-|-----------|---------|-----------------|
-| **Nobleza** | Guerrear | Señores feudales, caballeros |
-| **Clero** | Orar | Iglesia, monasterios, cultura |
-| **Campesinos** | Trabajar | Mayoría, siervos o libres |
-
-Sociedad **rígida**, poca movilidad social
-
----
-
-### Iglesia Medieval
-
-- **Papa:** máxima autoridad espiritual y política
-- **Monasterios:** centros culturales, copistas
-- **Cruzadas (1095-1291):** guerras por Tierra Santa
-
----
-
-### Cristianismo e Islam
-
-| Religión | Expansión |
-|----------|-----------|
-| **Cristianismo** | Europa occidental, conversiones |
-| **Islam** | Desde 622, Medio Oriente, norte África, España (Al-Andalus) |
-
-**Al-Andalus (711-1492):** España musulmana, foco cultural
-
-### Síntesis PAES
-✅ Feudalismo: señor-vasallo-feudo
-✅ Tres estamentos: nobleza, clero, campesinos
-✅ Iglesia: gran poder político y cultural
-✅ Cruzadas: XI-XIII por Jerusalén`,
-
-"Renacimiento y Humanismo": `## Renacimiento y Humanismo
-
-### Renacimiento (s. XV-XVI)
-
-Movimiento artístico-cultural desde **Italia**
-
-| Característica | Descripción |
-|----------------|-------------|
-| **Centro** | Italia (Florencia, Roma, Venecia) |
-| **Base** | Recuperación cultura grecorromana |
-| **Visión** | Antropocentrismo (hombre al centro) |
-| **Mecenas** | Médici, papas, príncipes |
-
-**Arte renacentista:**
-- Perspectiva, proporción, realismo
-- Leonardo da Vinci: Mona Lisa, Última Cena
-- Miguel Ángel: David, Capilla Sixtina
-- Rafael: Escuela de Atenas
-
----
-
-### Humanismo
-
-Movimiento intelectual base del Renacimiento
-
-| Característica | Descripción |
-|----------------|-------------|
-| **Centro** | El ser humano (dignidad, razón) |
-| **Fuentes** | Textos clásicos griegos y latinos |
-| **Educación** | Laica, formación integral |
-
-**Imprenta de Gutenberg (c. 1450):** Difusión masiva de ideas
-
----
-
-### Reforma Protestante (1517)
-
-| Aspecto | Descripción |
-|---------|-------------|
-| **Líder** | Martín Lutero |
-| **Inicio** | 95 Tesis (1517), Wittenberg |
-| **Causas** | Venta de indulgencias, corrupción |
-| **Ideas** | Sola fide, sola scriptura |
-
-Consecuencia: división del cristianismo (católicos vs protestantes)
-
----
-
-### Contrarreforma
-
-Respuesta católica a la Reforma
-
-| Elemento | Descripción |
-|----------|-------------|
-| **Concilio de Trento** | 1545-1563, reafirma dogmas |
-| **Jesuitas** | 1534, Ignacio de Loyola, educación |
-| **Inquisición** | Persecución de herejías |
-
-### Síntesis PAES
-✅ Renacimiento: Italia, antropocentrismo, arte
-✅ Humanismo: razón, clásicos, imprenta
-✅ Lutero 1517: Reforma Protestante
-✅ Trento 1545-1563: Contrarreforma católica`,
-
-"Civilizaciones precolombinas": `## Civilizaciones Precolombinas
-
-### Mayas
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Ubicación** | Sur México, Guatemala, Honduras |
-| **Política** | Ciudades-Estado independientes |
-| **Economía** | Agricultura (maíz), cacao como moneda |
-| **Cultura** | Escritura jeroglífica, calendario, cero matemático |
-
-Ciudades: Tikal, Palenque, Chichén Itzá
-
----
-
-### Aztecas (Mexicas)
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Ubicación** | Centro de México |
-| **Capital** | Tenochtitlán (1325) |
-| **Política** | Imperio militar, tlatoani (emperador) |
-| **Economía** | Chinampas (islas artificiales), tributos |
-| **Religión** | Sacrificios humanos (Huitzilopochtli) |
-
-Organización social: calpullis (clanes)
-
----
-
-### Incas
-
-| Aspecto | Características |
-|---------|-----------------|
-| **Ubicación** | Andes (Perú, Ecuador, Bolivia, Chile) |
-| **Imperio** | Tahuantinsuyo ("4 regiones") |
-| **Capital** | Cuzco |
-| **Política** | Imperio centralizado, Inca = dios |
-| **Economía** | Mita (trabajo obligatorio), sin moneda |
-| **Cultura** | Quipus (cuerdas con nudos), caminos |
-
-Organización social: ayllu (comunidad familiar)
-
----
-
-### Comparación
-
-| Aspecto | Mayas | Aztecas | Incas |
-|---------|-------|---------|-------|
-| Política | Ciudades-Estado | Imperio militar | Imperio centralizado |
-| Economía | Cacao | Tributos | Redistribución |
-| Registro | Escritura | Pictografía | Quipus |
-
-### Síntesis PAES
-✅ Mayas: ciudades-Estado, escritura, cero
-✅ Aztecas: Tenochtitlán, tributos, sacrificios
-✅ Incas: Tahuantinsuyo, mita, quipus
-✅ Todas: agricultura base, politeístas`,
-
-"Revolución Industrial": `## Revolución Industrial
-
-### Primera Revolución Industrial (1760-1840)
-
-**Origen:** Inglaterra
-
-| Causa | Descripción |
-|-------|-------------|
-| **Revolución agrícola** | Excedentes, mano de obra libre |
-| **Capital** | Comercio colonial, bancos |
-| **Recursos** | Carbón, hierro abundantes |
-| **Demografía** | Crecimiento población = mercado |
-
----
-
-### Innovaciones
-
-| Innovación | Impacto |
-|------------|---------|
-| **Máquina de vapor** | Watt (1769), industria y transporte |
-| **Industria textil** | Fábricas, algodón |
-| **Ferrocarril** | Conecta ciudades, comercio |
-| **Factory system** | Trabajo concentrado, disciplina |
-
----
-
-### Consecuencias Sociales
-
-| Cambio | Descripción |
-|--------|-------------|
-| **Urbanización** | Migración campo-ciudad |
-| **Proletariado** | Obreros asalariados, jornadas largas |
-| **Burguesía** | Dueños de fábricas, poder económico |
-| **Condiciones** | Hacinamiento, trabajo infantil |
-
-Surgen: sindicatos, ludismo, movimiento obrero
-
----
-
-### Segunda Revolución Industrial (1870-1914)
-
-| Característica | Descripción |
-|----------------|-------------|
-| **Energías** | Electricidad, petróleo |
-| **Sectores** | Acero, química, automóvil |
-| **Empresas** | Grandes corporaciones, monopolios |
-| **Expansión** | Alemania, EE.UU., Japón |
-
-### Síntesis PAES
-✅ 1ª Rev: carbón, vapor, textil (Inglaterra)
-✅ 2ª Rev: electricidad, petróleo, acero
-✅ Consecuencias: urbanización, proletariado
-✅ Burguesía industrial gana poder`,
-
-"Imperialismo": `## Imperialismo (1870-1914)
-
-### Definición y Causas
-
-**Imperialismo:** Dominio de potencias sobre territorios coloniales
-
-| Tipo de causa | Descripción |
-|---------------|-------------|
-| **Económicas** | Materias primas, mercados, inversión |
-| **Políticas** | Prestigio nacional, rivalidad |
-| **Ideológicas** | "Superioridad racial", misión civilizadora |
-| **Demográficas** | Emigración, válvula de escape |
-
----
-
-### Reparto de África
-
-**Conferencia de Berlín (1884-1885):**
-- Organizada por Bismarck
-- Principio de "ocupación efectiva"
-- Fronteras artificiales sin respetar etnias
-
-| Potencia | Territorios |
-|----------|-------------|
-| **Gran Bretaña** | Egipto, Sudáfrica, Nigeria |
-| **Francia** | Argelia, África Occidental |
-| **Bélgica** | Congo |
-| **Alemania** | Camerún, Tanzania |
-
-Solo independientes: Liberia, Etiopía
-
----
-
-### Imperialismo en Asia
-
-| Región | Situación |
-|--------|-----------|
-| **India** | Colonia británica (Raj, 1858) |
-| **China** | Semi-colonial, tratados desiguales |
-| **Japón** | Se moderniza y se vuelve imperialista |
-
----
-
-### Consecuencias
-
-- **Explotación económica** de colonias
-- **Fronteras artificiales** → conflictos actuales
-- **Destrucción** de estructuras tradicionales
-- **Tensiones** entre potencias → WWI
-- **Nacionalismos** anticoloniales
-
-### Síntesis PAES
-✅ Causas: económicas, políticas, ideológicas
-✅ Berlín 1884-85: reparto de África
-✅ India: "joya de la corona" británica
-✅ Fronteras artificiales → conflictos`,
-
-"Revolución Rusa": `## Revolución Rusa (1917)
-
-### Causas
-
-| Factor | Descripción |
-|--------|-------------|
-| **Zarismo** | Autocracia de Nicolás II, sin libertades |
-| **Guerra** | WWI: derrotas, millones de muertos |
-| **Crisis** | Hambre, escasez, inflación |
-| **Desigualdad** | Nobleza vs campesinos/obreros |
-
-Antecedente: Revolución de 1905 (Domingo Sangriento)
-
----
-
-### Revolución de Febrero 1917
-
-- Manifestaciones por "pan y paz" en Petrogrado
-- Ejército se une a manifestantes
-- **Nicolás II abdica** (2 marzo)
-- **Gobierno Provisional** (Kérenski)
-- **Doble poder:** Gobierno + Soviets
-
----
-
-### Revolución de Octubre 1917
-
-| Fecha | Evento |
-|-------|--------|
-| Abril | Lenin regresa, "Tesis de Abril" |
-| **25 octubre** | Bolcheviques toman el poder |
-| | Asalto al Palacio de Invierno |
-
-**Primeros decretos:**
-- Decreto sobre la Paz (salir de WWI)
-- Decreto sobre la Tierra (reparto)
-
----
-
-### Guerra Civil y URSS
-
-| Período | Evento |
-|---------|--------|
-| 1918-1921 | Guerra Civil (rojos vs blancos) |
-| 1918 | Tratado Brest-Litovsk (paz con Alemania) |
-| 1921 | NEP (Nueva Política Económica) |
-| **1922** | Creación de la **URSS** |
-| 1924 | Muerte de Lenin |
-
----
-
-### Consecuencias
-
-- Primer Estado socialista
-- Partido único (comunista)
-- Influencia mundial (partidos comunistas)
-- Komintern (III Internacional, 1919)
-- Base de la Guerra Fría posterior
-
-### Síntesis PAES
-✅ Febrero 1917: cae el zar
-✅ Octubre 1917: bolcheviques al poder (Lenin)
-✅ 1922: se crea la URSS
-✅ Primer Estado socialista de la historia`,
 
 "Chile siglo XX": `## Chile Siglo XX (1925-1973)
 
@@ -7328,64 +4598,6 @@ Las placas litosféricas se mueven 2-10 cm/año por convección del manto
 ✅ 3 bordes: divergente, convergente, transformante
 ✅ Chile: subducción Nazca-Sudamericana`,
 
-"Espectro electromagnético": `## Espectro Electromagnético
-
-### Ondas Electromagnéticas
-
-- Ondas transversales (campos eléctrico y magnético)
-- Velocidad en vacío: **c = 3 × 10⁸ m/s**
-- Fórmula: **c = f × λ**
-
-| Variable | Significado |
-|----------|-------------|
-| c | Velocidad de la luz |
-| f | Frecuencia (Hz) |
-| λ | Longitud de onda (m) |
-
-**Relación inversa:** Mayor f → menor λ
-
----
-
-### Tipos de Radiación (menor a mayor energía)
-
-| Tipo | λ aproximada | Aplicaciones |
-|------|--------------|--------------|
-| **Ondas de radio** | > 1 m | Radio, TV, celulares |
-| **Microondas** | 1 mm - 1 m | Hornos, radares, satélites |
-| **Infrarrojo** | 700 nm - 1 mm | Control remoto, visión nocturna |
-| **Luz visible** | 400-700 nm | Visión humana, fotografía |
-| **Ultravioleta** | 10-400 nm | Esterilización, bronceado |
-| **Rayos X** | 0.01-10 nm | Radiografías, seguridad |
-| **Rayos gamma** | < 0.01 nm | Radioterapia, astronomía |
-
----
-
-### Luz Visible
-
-| Color | λ (nm) | Frecuencia | Energía |
-|-------|--------|------------|---------|
-| Rojo | ~700 | Menor | Menor |
-| Violeta | ~400 | Mayor | Mayor |
-
----
-
-### Relación Frecuencia-Energía
-
-**E = h × f**
-
-| Variable | Significado |
-|----------|-------------|
-| E | Energía del fotón |
-| h | Constante de Planck (6.63×10⁻³⁴ J·s) |
-| f | Frecuencia |
-
-**Mayor frecuencia = mayor energía**
-
-### Síntesis PAES
-✅ c = f × λ (velocidad = frecuencia × longitud onda)
-✅ Radio → Gamma (menor a mayor energía)
-✅ Visible: rojo (baja E) a violeta (alta E)
-✅ E = hf (energía proporcional a frecuencia)`,
 
 "Sustancias y mezclas": `## Sustancias Puras y Mezclas
 
@@ -7445,76 +4657,730 @@ Combinación de sustancias sin proporción fija
 ✅ Compuesto: proporción fija (H₂O, NaCl)
 ✅ Homogénea: una fase; Heterogénea: varias fases
 ✅ Separación según propiedad física diferente`,
+"Números reales": `## Conjunto de los Números Reales (ℝ)
 
-"Barreras defensivas": `## Barreras Defensivas del Cuerpo Humano
+### Qué son
+ℝ reúne a los **racionales** (ℚ, se pueden escribir como fracción) y a los **irracionales** (𝕀, decimales infinitos no periódicos). ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ y 𝕀 ⊂ ℝ.
 
-### Barrera Primaria (1ª línea)
+| Conjunto | Ejemplos |
+|---|---|
+| Racionales | 3, −2/5, 0,75, 0,333... |
+| Irracionales | √2, √3, π, e, 0,1010010001... |
 
-**Innata, siempre presente** - Impide entrada de patógenos
+<div class="tip">💡 La raíz de un número que no es cuadrado perfecto es irracional: √2, √5, √12. Pero √9 = 3 y √(4/25) = 2/5 son racionales.</div>
 
-| Componente | Función | Ubicación |
-|------------|---------|-----------|
-| **Piel** | Barrera física, células unidas | Externa |
-| **Mucosas** | Atrapan microorganismos | Respiratoria, digestiva |
-| **Cilios** | Barren moco hacia afuera | Tráquea, bronquios |
-| **pH gástrico** | Destruye patógenos (HCl) | Estómago |
+### Operaciones con irracionales
+- Racional (distinto de 0) **por** irracional da irracional: 3√2.
+- Irracional **más** racional da irracional: 1 + √3.
+- Dos irracionales pueden dar racional: √2 · √2 = 2, (1 + √3) + (1 − √3) = 2.
 
-Otros: lágrimas, saliva, microbiota normal
+<div class="alerta">⚠️ "Irracional por irracional siempre es irracional" es falso. Contraejemplo: √8 · √2 = √16 = 4.</div>
 
----
+### Orden y aproximación
+Para comparar raíces, eleva al cuadrado: 3√2 = √18 y 2√5 = √20, entonces **2√5 &gt; 3√2**.
+Para ubicar √20: 4² = 16 y 5² = 25, así que 4 &lt; √20 &lt; 5 (más cerca de 4: √20 ≈ 4,47).
 
-### Barrera Secundaria (2ª línea)
-
-**Innata, inespecífica** - Actúa cuando patógeno ya entró
-
-| Mecanismo | Función |
-|-----------|---------|
-| **Inflamación** | Enrojecimiento, calor, dolor, hinchazón → llegan leucocitos |
-| **Fiebre** | Dificulta reproducción de patógenos |
-| **Fagocitos** | Neutrófilos y macrófagos "comen" patógenos |
-
-**Fagocitosis:** Reconocer → Ingerir → Destruir
-
----
-
-### Barrera Terciaria (3ª línea)
-
-**Inmunidad adaptativa/específica** - Tiene memoria
-
-| Componente | Función |
-|------------|---------|
-| **Linfocitos B** | Producen anticuerpos |
-| **Linfocitos T** | Th: coordinan; Tc: destruyen células infectadas |
-| **Antígenos** | Moléculas extrañas reconocidas |
-| **Anticuerpos** | Se unen específicamente al antígeno |
-
----
-
-### Memoria Inmunológica y Vacunas
-
-**Memoria:** Linfocitos de memoria permiten respuesta más rápida en reinfección
-
-**Vacunas:**
-- Contienen patógenos muertos/atenuados o antígenos
-- Activan linfocitos sin causar enfermedad grave
-- Generan células de memoria
-
----
-
-### Comparación
-
-| Barrera | Tipo | Velocidad | Especificidad |
-|---------|------|-----------|---------------|
-| Primaria | Innata | Inmediata | No específica |
-| Secundaria | Innata | Rápida | No específica |
-| Terciaria | Adaptativa | Lenta (1ª vez) | Específica |
+### Simplificar y operar raíces
+- √12 = √(4 · 3) = 2√3
+- 2√3 + 5√3 = 7√3 (solo se suman raíces iguales)
+- √3 · √12 = √36 = 6
+- Racionalizar: 6/√3 = 6√3/3 = 2√3
 
 ### Síntesis PAES
-✅ 1ª: piel, mucosas, cilios, pH (bloquean entrada)
-✅ 2ª: inflamación, fiebre, fagocitos (inespecífica)
-✅ 3ª: linfocitos, anticuerpos, memoria (específica)
-✅ Vacunas aprovechan memoria inmunológica`
+✅ ℝ = racionales + irracionales
+✅ Irracional · irracional puede ser racional
+✅ Para comparar raíces, elévalas al cuadrado o mete el coeficiente dentro
+✅ Solo se suman raíces con el mismo índice y la misma cantidad subradical`,
+"Sistemas 2x2: casos": `## Sistemas de Ecuaciones 2×2: Tipos de Solución
 
+Cada ecuación lineal es una recta. El sistema tiene tantas soluciones como puntos comparten las dos rectas.
+
+| Caso | Rectas | Soluciones | Condición en a₁x + b₁y = c₁ y a₂x + b₂y = c₂ |
+|---|---|---|---|
+| Compatible determinado | Se cortan | Una sola | a₁/a₂ ≠ b₁/b₂ |
+| Compatible indeterminado | Coinciden | Infinitas | a₁/a₂ = b₁/b₂ = c₁/c₂ |
+| Incompatible | Paralelas | Ninguna | a₁/a₂ = b₁/b₂ ≠ c₁/c₂ |
+
+<div class="tip">💡 Truco: despeja y en ambas (y = mx + n). Distinta pendiente → una solución. Misma pendiente y mismo n → infinitas. Misma pendiente y distinto n → ninguna.</div>
+
+### Ejemplos
+- x + 2y = 4 y 2x + 4y = 8: la segunda es el doble de la primera → **infinitas**.
+- x + 2y = 4 y 2x + 4y = 5: 1/2 = 2/4 ≠ 4/5 → **sin solución**.
+- x + y = 5 y x − y = 1: 1/1 ≠ 1/(−1) → **una solución**, (3, 2).
+
+### Con parámetro (típico de PAES)
+¿Para qué valor de k el sistema kx + 2y = 3 y 6x + 4y = 1 no tiene solución?
+- Paralelas: k/6 = 2/4 → k = 3.
+- Revisa los c: 3/1 ≠ 2/4 → con k = 3 no hay solución.
+
+### Síntesis PAES
+✅ Una solución: pendientes distintas
+✅ Infinitas: ecuaciones proporcionales (incluido el término libre)
+✅ Ninguna: coeficientes proporcionales, término libre no
+✅ Con parámetro: iguala las razones a₁/a₂ = b₁/b₂`,
+"Función potencia": `## Función Potencia f(x) = a·xⁿ
+
+### Forma y gráficos
+- **n par** (x², x⁴): gráfico en forma de U, simétrico respecto al eje Y. Si a &gt; 0 abre hacia arriba; si a &lt; 0, hacia abajo.
+- **n impar** (x³, x⁵): pasa por el origen y por (1, a) y (−1, −a). Si a &gt; 0 es creciente.
+- Mientras mayor es n, más "plana" cerca de 0 y más empinada lejos de 0.
+
+| Función | Dominio | Recorrido |
+|---|---|---|
+| x² | ℝ | [0, +∞[ |
+| x³ | ℝ | ℝ |
+| −2x⁴ | ℝ | ]−∞, 0] |
+
+### Rol del coeficiente a
+|a| &gt; 1 estira el gráfico verticalmente; 0 &lt; |a| &lt; 1 lo achata; a negativo lo refleja respecto al eje X.
+
+### Modelación
+El volumen de un cubo de arista x es V = x³; el área de un cuadrado es A = x². Si la arista se duplica, el volumen se multiplica por 2³ = 8.
+
+<div class="tip">💡 En f(x) = a·xⁿ, si x se multiplica por k, f(x) se multiplica por kⁿ.</div>
+
+### Síntesis PAES
+✅ n par: forma de U, simétrica; n impar: pasa por el origen y es "S"
+✅ a negativo refleja respecto al eje X
+✅ Escala: x por k → f por kⁿ`,
+"Relaciones métricas en la circunferencia": `## Relaciones Métricas en la Circunferencia
+
+### Elementos
+Radio, diámetro (2r), **cuerda** (segmento entre dos puntos de la circunferencia), **secante** (recta que la corta en dos puntos), **tangente** (la toca en un solo punto y es perpendicular al radio en ese punto), **arco**.
+
+### Ángulos y arcos
+| Ángulo | Vértice | Medida |
+|---|---|---|
+| Del centro | En el centro | Igual al arco que subtiende |
+| Inscrito | En la circunferencia | **La mitad** del arco |
+| Semi-inscrito | En la circunferencia (cuerda y tangente) | La mitad del arco |
+| Interior | Dentro | Semisuma de los arcos |
+| Exterior | Fuera | Semidiferencia de los arcos |
+
+<div class="tip">💡 Todo ángulo inscrito que subtiende un diámetro mide 90°. Ángulos inscritos que subtienden el mismo arco son iguales.</div>
+
+### Teoremas de cuerdas, secantes y tangentes
+- **Dos cuerdas que se cortan** en P: AP · PB = CP · PD.
+- **Dos secantes desde un punto exterior** P: PA · PB = PC · PD (segmento externo por secante completa).
+- **Tangente y secante desde P**: PT² = PA · PB.
+
+**Ejemplo.** Dos cuerdas se cortan: un segmento mide 4 y el otro 6 en una cuerda, y en la otra uno mide 3. Entonces 4 · 6 = 3 · x → **x = 8**.
+
+### Síntesis PAES
+✅ Inscrito = mitad del arco; del centro = arco completo
+✅ Inscrito en semicircunferencia = 90°
+✅ Cuerdas: producto de los segmentos de una = producto de los de la otra
+✅ Tangente²  = segmento externo · secante completa`,
+"Modelos probabilísticos": `## Modelos Probabilísticos
+
+### Variable aleatoria
+Asigna un número a cada resultado de un experimento. Ejemplo: X = número de caras al lanzar 3 monedas (X puede ser 0, 1, 2 o 3).
+
+### Modelo binomial
+Se usa cuando se repite **n veces** un experimento con solo dos resultados (éxito o fracaso), **independientes** y con la **misma probabilidad p** de éxito.
+
+**P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ**
+
+- Esperanza: E(X) = n · p
+- Varianza: V(X) = n · p · (1 − p)
+
+**Ejemplo.** Probabilidad de sacar exactamente 2 caras en 3 lanzamientos: C(3, 2) · (1/2)² · (1/2) = 3 · 1/8 = **3/8**.
+
+<div class="tip">💡 C(n, k) = n! / (k!(n − k)!) cuenta de cuántas formas pueden ubicarse los k éxitos.</div>
+
+### Distribución normal
+Modela variables continuas (estaturas, puntajes, pesos). Su gráfico es una **campana simétrica** centrada en la media μ, con desviación estándar σ.
+- Media = mediana = moda.
+- Regla empírica: entre μ − σ y μ + σ está cerca del **68%** de los datos; entre μ ± 2σ, cerca del **95%**; entre μ ± 3σ, cerca del **99,7%**.
+- **Normal estándar**: Z = (X − μ)/σ tiene media 0 y desviación 1.
+
+**Ejemplo.** Puntajes con μ = 500 y σ = 100. ¿Qué porcentaje está entre 400 y 600? μ ± σ → **≈ 68%**. ¿Sobre 700? 700 = μ + 2σ → (100% − 95%)/2 ≈ **2,5%**.
+
+### Síntesis PAES
+✅ Binomial: n ensayos independientes, éxito con probabilidad p constante
+✅ E(X) = np, V(X) = np(1 − p)
+✅ Normal: campana simétrica; 68–95–99,7
+✅ Z = (X − μ)/σ`,
+"Habilidades lectoras": `## Habilidades que Evalúa la Prueba de Competencia Lectora
+
+La prueba tiene 7 textos y 65 preguntas. Cada pregunta mide una de estas tres habilidades.
+
+### 1. Localizar
+Encontrar información que **está escrita** en el texto, aunque con otras palabras.
+- Extraer información explícita.
+- Reconocer información dicha con sinónimos o paráfrasis.
+
+<div class="tip">💡 Si la pregunta dice "según el texto", la respuesta está escrita. Busca la palabra clave en el texto y lee la oración completa.</div>
+
+### 2. Interpretar
+Construir un significado que **no está escrito literalmente**.
+- Relaciones entre partes: problema-solución, causa-efecto, categoría-ejemplo.
+- Inferencias locales (de un párrafo) y globales (de todo el texto).
+- Sentido de una parte, un párrafo o del texto completo.
+- Sintetizar ideas centrales y jerarquizar ideas (principal vs. secundarias).
+- Función de un elemento: para qué está un ejemplo, una cita o una figura retórica.
+
+<div class="alerta">⚠️ Una inferencia tiene que poder justificarse con pistas del texto. Si necesitas conocimientos de afuera para defender una alternativa, probablemente es incorrecta.</div>
+
+### 3. Evaluar
+Emitir un juicio **sobre** el texto.
+- Intención comunicativa del autor o narrador.
+- Calidad, pertinencia y suficiencia de la información.
+- Forma del texto: registro, estructura, propósito.
+- Postura, actitud o tono del emisor.
+- Recursos no lingüísticos (imágenes, tipografía, diagramación).
+- Relación del texto con nuevos contextos.
+
+### Estrategia por pregunta
+1. Lee el enunciado antes de volver al texto: ¿localizar, interpretar o evaluar?
+2. Ubica el párrafo pertinente.
+3. Descarta alternativas que dicen algo **verdadero pero que no responde** la pregunta, o que **exageran** ("siempre", "todos", "nunca").
+
+### Síntesis PAES
+✅ Localizar: está escrito
+✅ Interpretar: se deduce con pistas del texto
+✅ Evaluar: juicio sobre la intención, la forma o la calidad del texto
+✅ Descarta alternativas absolutas o que no responden lo preguntado`,
+"Textos no literarios": `## Textos No Literarios: Expositivos y Argumentativos
+
+### Expositivo vs. argumentativo
+| | Expositivo | Argumentativo |
+|---|---|---|
+| Propósito | Informar, explicar | Convencer, persuadir |
+| Estructura | Introducción, desarrollo, cierre | Tesis, argumentos, conclusión |
+| Ejemplos | Artículo de divulgación, infografía | Columna de opinión, editorial, carta al director |
+
+### Elementos de la argumentación
+- **Tesis**: la postura del emisor. Puede estar al inicio, al final o implícita.
+- **Argumentos**: razones que apoyan la tesis (datos, ejemplos, autoridad, analogías, causa-efecto).
+- **Contraargumento** y refutación: el autor presenta una postura contraria y la rebate.
+
+### Hecho vs. opinión
+- **Hecho**: verificable ("Chile tiene 16 regiones").
+- **Opinión**: juicio o valoración ("Chile tiene demasiadas regiones"). Señales: adjetivos valorativos, "creo", "debería", "es lamentable".
+
+### Recursos que preguntan
+- **Lingüísticos y retóricos**: preguntas retóricas, citas, intertextualidad, modalizadores ("quizás", "sin duda"), figuras (metáfora, hipérbole, ironía).
+- **No lingüísticos**: negritas, cursivas, imágenes, tablas, mapas, diagramación.
+- **Estrategias persuasivas**: humor, apelación a las emociones, estereotipos.
+
+### Fallas de argumentación (falacias)
+| Falla | Ejemplo |
+|---|---|
+| Generalización apresurada | "Dos jóvenes me robaron: los jóvenes son delincuentes" |
+| Ataque personal (ad hominem) | "No le crean: es un político" |
+| Exageración | "Si suben el pasaje, nadie podrá ir a trabajar" |
+| Prejuicio o estereotipo | Atribuir rasgos a un grupo completo |
+
+### Síntesis PAES
+✅ Busca primero la tesis: ¿qué quiere que pienses el autor?
+✅ Hecho = verificable; opinión = valoración
+✅ Pregúntate para qué está cada recurso (cita, ejemplo, pregunta retórica)
+✅ Las falacias debilitan el argumento aunque suenen convincentes`,
+"Textos narrativos": `## Textos Literarios: Narraciones
+
+En la PAES los textos literarios son **narrativos** (cuentos, fragmentos de novela). No se evalúa lírica ni dramática por separado.
+
+### Elementos de la narración
+- **Personajes**: protagonista, antagonista, secundarios. Se analizan sus rasgos, motivaciones, dilemas, evolución y relaciones.
+- **Tiempo**: cronológico o con alteraciones (**analepsis** o flashback, **prolepsis** o anticipación, **in media res**). También el tiempo histórico en que ocurre.
+- **Espacio**: físico, psicológico y social. Pregúntate qué aporta al sentido.
+- **Conflicto**: el problema humano que mueve el relato (persona contra persona, contra sí misma, contra la sociedad o la naturaleza).
+- **Tema**: la idea de fondo (la soledad, el poder, la muerte, el amor).
+
+### Recursos narrativos
+- Narración en primera, segunda o tercera persona (ver "Tipos de narrador").
+- **Relato enmarcado**: una historia dentro de otra.
+- **Historias paralelas** y saltos temporales.
+- **Símbolos**: un objeto que representa una idea (la jaula = encierro).
+- **Tópicos literarios**: *carpe diem* (aprovechar el momento), *locus amoenus* (lugar idílico), *tempus fugit* (el tiempo huye), *ubi sunt* (¿dónde están los que ya no están?).
+
+### Personajes tipo
+Figuras que se repiten en la literatura: el **pícaro** (vive de engaños), el **avaro**, el **seductor**, la **madrastra**, el héroe, el sabio. La PAES pregunta cómo se presentan y qué representan.
+
+### Relación con otros contextos
+Cómo se conecta el relato con su época, con otros textos o con la experiencia del lector.
+
+<div class="tip">💡 En una pregunta de "sentido global", la respuesta une conflicto + tema. Una alternativa que solo resume una escena suele ser incorrecta.</div>
+
+### Síntesis PAES
+✅ Personajes, tiempo, espacio, conflicto y tema
+✅ Analepsis = atrás; prolepsis = adelante
+✅ Símbolos y tópicos: qué representan
+✅ La visión del narrador influye en cómo vemos los hechos`,
+"Estado-nación siglo XIX": `## Ideas Liberales, Republicanas y el Estado-Nación (siglo XIX)
+
+### Ideas que transforman Europa y América
+- **Liberalismo**: libertades individuales (expresión, propiedad, culto), igualdad ante la ley, separación de poderes, constitución escrita, gobierno representativo.
+- **Republicanismo**: soberanía popular, gobierno electo y temporal, rechazo a la monarquía absoluta.
+- **Nacionalismo**: un pueblo con lengua, historia y cultura comunes tiene derecho a su propio Estado.
+
+Origen: Ilustración, independencia de EE.UU. (1776) y Revolución Francesa (1789). En Europa: revoluciones liberales de 1820, 1830 y 1848; unificaciones de **Italia** (1861-1870) y **Alemania** (1871).
+
+### Qué es el Estado-nación
+Organización política con **territorio definido, población, soberanía e identidad nacional** compartida. Para construirlo, los Estados del siglo XIX:
+- Crearon símbolos patrios, himnos y fiestas nacionales.
+- Extendieron la **educación pública** y el servicio militar.
+- Ordenaron el territorio (límites, mapas, censos) e instituciones (constituciones, códigos legales).
+
+### En América Latina
+Tras las independencias (1810-1825), las nuevas repúblicas enfrentaron caudillismo, guerras civiles y disputas entre **conservadores** (orden, Iglesia, centralismo) y **liberales** (libertades, laicización, federalismo en algunos países).
+
+### Impactos
+- Ampliación gradual de derechos políticos (sufragio censitario → más amplio).
+- Exclusión de mujeres, pueblos indígenas y sectores populares de la "nación" oficial.
+- Conflictos por límites y ocupación de territorios indígenas.
+
+### Síntesis PAES
+✅ Liberalismo = libertades individuales + constitución + separación de poderes
+✅ Estado-nación = territorio + soberanía + identidad nacional
+✅ Se construye con educación, símbolos, instituciones y ocupación del territorio
+✅ La nación oficial excluyó a amplios grupos`,
+"Populismo y Estado de bienestar": `## Crisis del Estado Liberal: Nuevos Modelos (primera mitad del siglo XX)
+
+### La crisis
+La Primera Guerra Mundial (1914-1918) y la **Gran Depresión de 1929** desprestigiaron el liberalismo económico (Estado mínimo, libre mercado). Surgieron tres respuestas.
+
+### 1. Totalitarismos europeos
+Fascismo (Italia, Mussolini), nazismo (Alemania, Hitler) y estalinismo (URSS). Rasgos: partido único, culto al líder, propaganda, represión, control de la economía y de la vida privada. (Ver "Totalitarismos".)
+
+### 2. Populismo en América Latina
+- Líder carismático que se presenta como representante directo del "pueblo" frente a la oligarquía.
+- Base en trabajadores urbanos y sindicatos.
+- **Industrialización por sustitución de importaciones (ISI)**, nacionalizaciones y beneficios sociales.
+- Ejemplos: **Getúlio Vargas** (Brasil), **Juan Domingo Perón** (Argentina), **Lázaro Cárdenas** (México).
+
+### 3. Inicios del Estado de bienestar
+El Estado interviene para garantizar derechos sociales: salud, educación, previsión, vivienda. Base teórica: **Keynes** (el gasto público reactiva la economía). Ejemplos: New Deal de Roosevelt (EE.UU., 1933) y el modelo europeo de posguerra.
+
+### En Chile
+**Estado de compromiso** y **Estado desarrollista** (desde 1938): Frente Popular, creación de la **CORFO** (1939), ISI, expansión de la educación y la salud públicas.
+
+### Síntesis PAES
+✅ Causa común: crisis de 1929 y del liberalismo
+✅ Totalitarismo: control total; populismo: líder + pueblo + ISI; bienestar: Estado garantiza derechos sociales
+✅ Chile: CORFO, ISI y Estado desarrollista`,
+"Orden mundial de posguerra": `## Nuevo Orden Mundial después de la Segunda Guerra Mundial
+
+### Un mundo nuevo (1945)
+- Europa queda destruida; **EE.UU. y la URSS** emergen como superpotencias.
+- Comienza la **Guerra Fría** (1947-1991): enfrentamiento ideológico, político y económico entre capitalismo y socialismo, sin guerra directa entre ambos. (Ver "Guerra Fría".)
+
+### ONU y derechos humanos
+- **Organización de las Naciones Unidas (1945)**: mantener la paz y la seguridad, fomentar la cooperación. Órganos clave: Asamblea General y Consejo de Seguridad (5 miembros permanentes con veto: EE.UU., URSS/Rusia, China, Reino Unido y Francia).
+- **Declaración Universal de los Derechos Humanos (1948)**: derechos inherentes a toda persona, universales e indivisibles. Marco regulador de las relaciones internacionales.
+
+### Descolonización
+Entre 1945 y 1975, la mayoría de las colonias de Asia y África se independizan.
+- **Causas**: debilitamiento de Europa tras la guerra, nacionalismos locales, apoyo de la ONU al derecho de autodeterminación, presión de EE.UU. y la URSS.
+- **Formas**: pacífica (India, 1947, con Gandhi) o violenta (Argelia, 1954-1962; Vietnam).
+- **Consecuencias**: nuevos Estados con fronteras artificiales, conflictos étnicos, dependencia económica; surge el **Movimiento de Países No Alineados** (Tercer Mundo).
+
+### Síntesis PAES
+✅ Posguerra = bipolaridad EE.UU.-URSS y Guerra Fría
+✅ ONU (1945) y Declaración Universal de DD.HH. (1948)
+✅ Descolonización de Asia y África, pacífica o violenta`,
+"Sociedad chilena a mediados del siglo XX": `## La Sociedad Chilena a Mediados del Siglo XX
+
+### Pobreza extendida
+Hacia 1950-1960, gran parte de la población vivía en condiciones precarias: bajos salarios, desnutrición infantil, alta mortalidad infantil, analfabetismo y viviendas insalubres.
+
+### Migración campo-ciudad
+- **Causas**: pobreza rural y el sistema de **hacienda e inquilinaje**; atracción de la industria y los servicios urbanos (ISI).
+- **Consecuencias**: crecimiento explosivo de Santiago, déficit de vivienda, aparición de **poblaciones callampa** y **tomas de terreno** (por ejemplo, La Victoria, 1957).
+- Nuevos actores sociales: pobladores organizados que exigen vivienda y servicios.
+
+### Respuestas del Estado
+- Planes de vivienda (CORVI, 1953) y expansión de la salud (Servicio Nacional de Salud, 1952) y la educación.
+- **Reforma agraria** (Alessandri, Frei Montalva y Allende) y **sindicalización campesina** (1967).
+- Ampliación del sufragio: voto femenino en elecciones presidenciales (1949) y aumento del padrón electoral.
+
+### Polarización
+Las demandas sociales crecientes y la competencia entre proyectos globales (derecha, centro con la Democracia Cristiana, izquierda con la Unidad Popular) aumentaron la polarización política hacia 1970.
+
+### Síntesis PAES
+✅ Pobreza y precariedad generalizada
+✅ Migración campo-ciudad → poblaciones callampa y tomas
+✅ Respuestas: vivienda, salud, reforma agraria, más participación política
+✅ Antecedente de la polarización de los años 60 y 70`,
+"Institucionalidad democrática en Chile": `## Institucionalidad Democrática en Chile
+
+### Poderes del Estado
+| Poder | Quién lo ejerce | Función principal |
+|---|---|---|
+| Ejecutivo | Presidente de la República (4 años, sin reelección inmediata) | Gobierno y administración del Estado |
+| Legislativo | Congreso Nacional: Cámara de Diputadas y Diputados (155) y Senado (50) | Elaborar leyes y fiscalizar (la Cámara) |
+| Judicial | Tribunales de justicia, con la Corte Suprema a la cabeza | Resolver conflictos y aplicar la ley |
+
+### Organismos autónomos
+- **Tribunal Constitucional**: controla que las leyes respeten la Constitución.
+- **Contraloría General de la República**: controla la legalidad de los actos de la administración.
+- **Banco Central**: estabilidad de la moneda y de los pagos.
+- **Ministerio Público** (Fiscalía): dirige la investigación de los delitos.
+- **Servicio Electoral (Servel)** y Tribunal Calificador de Elecciones.
+- Defensoría Penal Pública, Defensoría de la Niñez, Instituto Nacional de Derechos Humanos.
+
+### Cómo se forma una ley
+Iniciativa (mensaje del Presidente o moción parlamentaria) → discusión en ambas cámaras → aprobación → promulgación por el Presidente → publicación en el Diario Oficial.
+
+### Gobierno regional y local
+Gobernador regional y consejo regional (electos); delegado presidencial; municipalidades con alcalde y concejo municipal.
+
+### Síntesis PAES
+✅ Tres poderes con frenos y contrapesos
+✅ Organismos autónomos controlan y equilibran el poder
+✅ La ley pasa por ambas cámaras y la promulga el Presidente`,
+"Democracia en la sociedad de la información": `## La Democracia en la Sociedad de la Información
+
+### Oportunidades
+- **Acceso a la información** y transparencia (Ley de Transparencia, 2008).
+- **Participación**: peticiones, consultas, organización ciudadana en redes.
+- Control ciudadano del poder y fiscalización de autoridades.
+- Libertad de expresión con más voces.
+
+### Riesgos
+- **Desinformación y noticias falsas** (fake news).
+- **Burbujas de filtro** y cámaras de eco: los algoritmos muestran lo que ya pensamos y aumentan la polarización.
+- Concentración de la propiedad de los medios.
+- Vulneración de la **privacidad** y uso de datos personales.
+- Discursos de odio y ciberacoso.
+- **Brecha digital**: desigualdad de acceso según ingreso, edad o territorio.
+
+### Ciudadanía digital responsable
+Contrastar fuentes, verificar antes de compartir, distinguir información de opinión, proteger los datos personales y respetar a los demás.
+
+<div class="tip">💡 En PAES suelen pedir evaluar una fuente: quién la emite, con qué intención, si tiene evidencia y si coincide con otras fuentes.</div>
+
+### Síntesis PAES
+✅ Medios y redes amplían el acceso y la participación
+✅ Riesgos: desinformación, polarización, privacidad, brecha digital
+✅ La respuesta es el pensamiento crítico ante las fuentes`,
+"Acceso a la justicia": `## Acceso a la Justicia y Resguardo de los Derechos
+
+### El sistema judicial chileno
+- **Corte Suprema**: máximo tribunal, unifica criterios.
+- **Cortes de Apelaciones**: revisan fallos de primera instancia y conocen los recursos de protección y de amparo.
+- **Tribunales de primera instancia**: civiles, de garantía y orales en lo penal, de familia, del trabajo, de cobranza.
+
+### Reforma procesal penal (2000-2005)
+Separó funciones que antes tenía el juez:
+| Institución | Función |
+|---|---|
+| **Ministerio Público** (fiscales) | Investiga y acusa |
+| **Defensoría Penal Pública** | Defiende gratuitamente al imputado |
+| **Juzgado de garantía** | Protege los derechos del imputado y la víctima durante la investigación |
+| **Tribunal oral en lo penal** | Juzga en un juicio oral y público |
+
+Principios: presunción de inocencia, juicio oral y público, derecho a defensa.
+
+### Acciones para proteger derechos
+- **Recurso de protección**: ante actos u omisiones ilegales o arbitrarias que afecten derechos constitucionales.
+- **Recurso de amparo** (habeas corpus): ante privaciones ilegales de libertad.
+- Defensoría de la Niñez, INDH y Corporación de Asistencia Judicial (asesoría gratuita).
+
+### Obstáculos al acceso
+Costos, desconocimiento de los derechos, distancia geográfica y demoras en los procesos.
+
+### Síntesis PAES
+✅ Fiscal investiga, defensor defiende, juez de garantía protege derechos, tribunal oral juzga
+✅ Recurso de protección y de amparo
+✅ Acceso a la justicia = derecho, no privilegio`,
+"Funcionamiento del mercado": `## Funcionamiento del Mercado
+
+### Problema económico
+Las necesidades son ilimitadas y los recursos son **escasos**: hay que decidir qué, cómo y para quién producir. Elegir implica un **costo de oportunidad** (lo que se deja de hacer).
+
+### Oferta y demanda
+- **Demanda**: cantidad que los consumidores quieren comprar. Si el precio sube, la cantidad demandada baja.
+- **Oferta**: cantidad que los productores quieren vender. Si el precio sube, la cantidad ofrecida sube.
+- **Precio de equilibrio**: donde oferta = demanda.
+
+| Si... | Entonces... |
+|---|---|
+| Aumenta la demanda | Sube el precio |
+| Aumenta la oferta | Baja el precio |
+| Disminuye la oferta (sequía, alza de costos) | Sube el precio |
+
+### Factores que alteran el mercado
+- **Monopolio** (un solo vendedor), **oligopolio** (pocos), **colusión** (acuerdo ilegal de precios, sancionado por la Fiscalía Nacional Económica y el Tribunal de Defensa de la Libre Competencia).
+- **Externalidades**: costos o beneficios para terceros (contaminación).
+- **Información asimétrica**: una parte sabe más que la otra.
+
+### Estado y mercado
+El Estado regula (SERNAC, superintendencias), provee bienes públicos, redistribuye con impuestos y gasto social, y aplica política monetaria (Banco Central) y fiscal (gobierno).
+
+### Síntesis PAES
+✅ Escasez → elección → costo de oportunidad
+✅ Más demanda sube el precio; más oferta lo baja
+✅ Fallas de mercado: monopolio, colusión, externalidades, información asimétrica
+✅ El Estado regula y corrige`,
+"Derechos laborales": `## Derechos Laborales en Chile
+
+### Derechos principales
+Contrato de trabajo, **sueldo mínimo**, jornada máxima (en reducción gradual a 40 horas semanales según la Ley 21.561), descanso semanal y feriado anual, protección a la maternidad (fuero, posnatal), **sindicalización**, negociación colectiva y **huelga**, seguridad social (salud, pensiones, seguro de cesantía) y protección ante accidentes del trabajo.
+
+### Evolución histórica
+- **Cuestión social** (fines del s. XIX): jornadas extenuantes, pago en fichas, sin protección. Respuesta: huelgas, mancomunales y sociedades de resistencia.
+- **Leyes sociales de 1924** y **Código del Trabajo de 1931**: primeras protecciones legales y reconocimiento de sindicatos.
+- **Plan Laboral de 1979** (Dictadura): restringió la negociación colectiva y la huelga; flexibilizó el empleo.
+- Desde 1990: reformas que fortalecen la fiscalización (**Dirección del Trabajo**) y los sindicatos (reforma de 2016), y que reducen la jornada (40 horas).
+
+### Aporte de los movimientos sociales
+Las organizaciones de trabajadores (FOCH, CUT desde 1953) impulsaron muchas de estas leyes con movilizaciones.
+
+### Tendencias actuales
+Trabajo por plataformas digitales (ley de 2022), teletrabajo, automatización, informalidad e inmigración laboral.
+
+### Síntesis PAES
+✅ Derechos: contrato, salario mínimo, jornada, sindicalización, huelga, seguridad social
+✅ Origen en la cuestión social; Código del Trabajo de 1931
+✅ Plan Laboral de 1979 restringió derechos colectivos
+✅ Desafíos actuales: plataformas, teletrabajo, informalidad`,
+"Células especializadas": `## Relación Estructura-Función en Células Especializadas
+
+La forma de una célula y la cantidad de cada organelo dependen de su función.
+
+| Célula | Función | Adaptaciones |
+|---|---|---|
+| **Enterocito** (intestino delgado) | Absorber nutrientes | **Microvellosidades** que aumentan la superficie; muchas mitocondrias para el transporte activo; uniones estrechas entre células |
+| **Célula muscular esquelética** (fibra) | Contracción | Muchas **mitocondrias** (energía), **retículo sarcoplásmico** que almacena calcio, varios núcleos, proteínas contráctiles (actina y miosina) |
+| **Neurona** | Transmitir impulsos nerviosos | **Dendritas** que reciben señales, **axón** largo que conduce, vaina de mielina que acelera, botones con vesículas de neurotransmisores |
+| **Célula secretora del páncreas** (acinar) | Producir y secretar enzimas digestivas | Abundante **retículo endoplasmático rugoso** y ribosomas (síntesis de proteínas), **aparato de Golgi** desarrollado, vesículas de secreción |
+
+<div class="tip">💡 Pregunta de clave: si la célula fabrica proteínas para exportar → RER + Golgi. Si gasta mucha energía → mitocondrias. Si absorbe → mucha superficie (microvellosidades). Si fabrica lípidos o detoxifica → REL.</div>
+
+### Repaso de organelos
+| Organelo | Función |
+|---|---|
+| Núcleo / nucléolo | Contiene el ADN / forma ribosomas |
+| Ribosomas | Síntesis de proteínas |
+| RER | Síntesis y transporte de proteínas |
+| REL | Síntesis de lípidos, detoxificación, reserva de calcio |
+| Golgi | Modifica, empaqueta y distribuye |
+| Lisosomas | Digestión intracelular |
+| Peroxisomas | Degradan peróxido de hidrógeno y ácidos grasos |
+| Mitocondrias | Respiración celular (ATP) |
+| Cloroplastos (vegetal) | Fotosíntesis |
+| Vacuola central (vegetal) | Reserva de agua y turgencia |
+| Pared celular (vegetal, bacterias) | Soporte y protección |
+| Centriolos (animal) | Organizan microtúbulos en la división |
+| Cilios y flagelos | Movimiento |
+
+### Síntesis PAES
+✅ Procariontes: sin núcleo ni organelos con membrana; eucariontes: con núcleo
+✅ Vegetal: pared, cloroplastos, vacuola grande; animal: centriolos, lisosomas
+✅ La cantidad de cada organelo revela la función de la célula`,
+"Ciclo sexual, anticoncepción e ITS": `## Reproducción Humana: Gametos, Ciclo Sexual, Anticoncepción e ITS
+
+### Gametos y fecundación
+- **Ovocito**: célula grande, inmóvil, con reservas; se libera uno por ciclo.
+- **Espermatozoide**: pequeño, móvil (flagelo), con **acrosoma** que contiene enzimas para penetrar el ovocito.
+- **Fecundación**: ocurre en el tercio superior de la **trompa de Falopio**; se forma el cigoto (2n).
+
+### Ciclo sexual femenino (≈ 28 días)
+**Ciclo ovárico**
+| Fase | Días aprox. | Qué ocurre | Hormona dominante |
+|---|---|---|---|
+| Folicular | 1-13 | Madura un folículo | FSH, estrógenos |
+| Ovulación | ≈ 14 | Se libera el ovocito | Peak de **LH** |
+| Lútea | 15-28 | El folículo se transforma en **cuerpo lúteo** | **Progesterona** |
+
+**Ciclo uterino**
+| Fase | Qué ocurre |
+|---|---|
+| Menstrual | Se desprende el endometrio |
+| Proliferativa | El endometrio crece (estrógenos) |
+| Secretora | El endometrio se prepara para la implantación (progesterona) |
+
+Si no hay fecundación, el cuerpo lúteo degenera, baja la progesterona y comienza la menstruación.
+
+### Métodos de control de la natalidad
+| Tipo | Ejemplos | Cómo actúa |
+|---|---|---|
+| Naturales | Billings (moco cervical), calendario, temperatura basal | Evitar relaciones en días fértiles |
+| Artificiales reversibles: hormonales | Píldora, inyección, implante | Inhiben la ovulación |
+| Artificiales reversibles: barrera | Preservativo, diafragma | Impiden el paso de espermatozoides |
+| Quirúrgicos (poco reversibles) | Vasectomía, ligadura de trompas | Cortan conductos |
+
+<div class="alerta">⚠️ El <b>preservativo</b> es el único método que además protege contra las infecciones de transmisión sexual.</div>
+
+### Infecciones de transmisión sexual
+| ITS | Agente | Rasgo clave |
+|---|---|---|
+| VIH/sida | Virus | Ataca linfocitos T CD4; sin cura, controlable con antirretrovirales |
+| Herpes genital | Virus | Lesiones recurrentes; sin cura |
+| Gonorrea | Bacteria | Secreción; se trata con antibióticos |
+| Clamidia | Bacteria | A menudo sin síntomas; antibióticos |
+
+Prevención: preservativo, testeo, pareja única, no compartir jeringas.
+
+### Síntesis PAES
+✅ Fecundación en la trompa
+✅ Ovulación por peak de LH; fase lútea dominada por progesterona
+✅ Hormonales inhiben la ovulación; barrera impide el paso
+✅ Virus: VIH y herpes (sin cura); bacterias: gonorrea y clamidia (antibióticos)`,
+"Manipulación genética": `## Manipulación Genética y sus Aplicaciones
+
+### Qué es
+Modificar el material genético de un organismo, por ejemplo insertando un gen de otra especie. El organismo resultante es un **organismo genéticamente modificado (OGM)** o **transgénico**.
+
+### Herramientas básicas
+- **Enzimas de restricción**: cortan el ADN en secuencias específicas (tijeras).
+- **ADN ligasa**: une fragmentos de ADN (pegamento).
+- **Vectores**: llevan el gen a la célula (plásmidos bacterianos, virus).
+- **PCR**: copia millones de veces un fragmento de ADN.
+- **CRISPR-Cas9**: edita genes en un punto preciso.
+
+### Ejemplo: insulina humana en bacterias
+1. Se corta el gen de la insulina humana y un plásmido con la misma enzima de restricción.
+2. Se une el gen al plásmido con ligasa (ADN recombinante).
+3. Se introduce el plásmido en una bacteria.
+4. La bacteria se multiplica y fabrica insulina humana.
+
+### Aplicaciones
+| Área | Ejemplos |
+|---|---|
+| Medicina | Insulina, hormona de crecimiento, vacunas, terapia génica |
+| Alimentos | Cultivos resistentes a plagas o sequías, arroz dorado (vitamina A) |
+| Industria | **Enzimas para detergentes**, fibras textiles, biocombustibles |
+| Ambiente | Bacterias que degradan contaminantes (biorremediación) |
+
+### Debate
+Beneficios: más producción, medicamentos más baratos. Riesgos y dudas: impacto ecológico, pérdida de biodiversidad, dependencia de semillas patentadas, temas éticos.
+
+### Síntesis PAES
+✅ Enzimas de restricción cortan; ligasa une; vector transporta
+✅ Insulina recombinante: ejemplo clásico
+✅ Aplicaciones en medicina, alimentos, industria y ambiente`,
+"Ondas electromagnéticas y luz": `## Ondas Electromagnéticas y Luz
+
+### Elementos de una onda
+- **Longitud de onda (λ)**: distancia entre dos crestas (m).
+- **Frecuencia (f)**: oscilaciones por segundo (Hz).
+- **Período (T)**: tiempo de una oscilación; T = 1/f.
+- **Amplitud**: altura máxima; se relaciona con la energía o intensidad.
+- **Rapidez**: **v = λ · f**. En el vacío, toda onda electromagnética viaja a c ≈ 300.000 km/s.
+
+<div class="tip">💡 Con la misma rapidez, si la frecuencia sube, la longitud de onda baja. Más frecuencia = más energía.</div>
+
+### Espectro electromagnético (de menor a mayor frecuencia)
+Ondas de radio → microondas → infrarrojo → **luz visible** (rojo … violeta) → ultravioleta → rayos X → rayos gamma.
+
+### Comportamiento de la luz
+- **Propagación rectilínea**: explica las sombras.
+- **Reflexión**: ángulo de incidencia = ángulo de reflexión.
+- **Refracción**: la luz cambia de rapidez y dirección al pasar de un medio a otro (lápiz "quebrado" en un vaso de agua).
+- **Absorción**: un objeto se ve rojo porque refleja el rojo y absorbe los demás colores.
+- **Dispersión**: un prisma separa la luz blanca en colores (arcoíris), porque cada color se refracta distinto.
+
+### Fenómenos (cualitativos)
+- **Efecto Doppler**: si la fuente se acerca, la frecuencia percibida aumenta; si se aleja, disminuye (corrimiento al rojo de las galaxias).
+- **Interferencia**: dos ondas se suman (constructiva) o se anulan (destructiva).
+- **Difracción**: la onda rodea obstáculos o se abre al pasar por una rendija.
+
+### Tecnología
+Radar y radiotelescopios (radio), horno (microondas), control remoto (infrarrojo), fibra óptica (reflexión total interna), telescopios refractores (lentes) y reflectores (espejos), láser, telefonía móvil, TV y radio.
+
+### Síntesis PAES
+✅ v = λ · f; T = 1/f
+✅ Espectro: radio, micro, IR, visible, UV, X, gamma
+✅ Reflexión rebota; refracción desvía; dispersión separa colores
+✅ Doppler: se acerca → mayor frecuencia`,
+"Fuerzas y roce": `## Fuerzas: Diagramas de Cuerpo Libre y Roce
+
+### Leyes de Newton (repaso)
+1. **Inercia**: si la fuerza neta es cero, el cuerpo sigue en reposo o con velocidad constante.
+2. **Fuerza neta**: F = m · a.
+3. **Acción y reacción**: fuerzas iguales y opuestas, actúan en cuerpos distintos.
+
+### Fuerzas comunes
+| Fuerza | Fórmula / dirección |
+|---|---|
+| **Peso** | P = m · g (g ≈ 10 m/s²), hacia el centro de la Tierra |
+| **Normal** | Perpendicular a la superficie de contacto |
+| **Tensión** | A lo largo de la cuerda, tirando |
+| **Elástica (Hooke)** | F = k · Δx, opuesta a la deformación |
+| **Roce** | Paralela a la superficie, opuesta al movimiento o a la tendencia a moverse |
+
+### Diagrama de cuerpo libre
+Dibuja el cuerpo como un punto y todas las fuerzas que actúan **sobre él**. Suma por ejes: ΣFx = m · ax; ΣFy = m · ay.
+
+**Ejemplo.** Caja de 5 kg sobre el suelo horizontal: P = 50 N hacia abajo y N = 50 N hacia arriba. Si se empuja con 30 N y el roce es 10 N: F neta = 20 N → a = 20/5 = **4 m/s²**.
+
+### Roce
+- **Estático**: impide que el cuerpo empiece a moverse. Máximo: fₑ = μₑ · N.
+- **Cinético**: actúa con el cuerpo en movimiento: f_c = μ_c · N.
+- En general **μₑ &gt; μ_c**: cuesta más partir que mantener el movimiento.
+- **Roce con el aire**: aumenta con la rapidez; explica la **rapidez límite** de un paracaidista.
+
+<div class="alerta">⚠️ La normal no siempre es igual al peso: en un plano inclinado o si alguien empuja hacia abajo, cambia.</div>
+
+### Síntesis PAES
+✅ F neta = m · a
+✅ Peso = m · g; Hooke: F = k · Δx
+✅ Roce = μ · N; estático máximo &gt; cinético
+✅ Acción y reacción actúan en cuerpos distintos`,
+"Consumo eléctrico": `## Potencia, Energía y Consumo Eléctrico en el Hogar
+
+### Fórmulas
+- **Ley de Ohm**: V = I · R
+- **Potencia**: P = V · I = I² · R = V²/R (watts, W)
+- **Energía**: E = P · t. En las cuentas de la luz se usa el **kilowatt-hora (kWh)**.
+
+**Ejemplo.** Un hervidor de 2.000 W usado 15 minutos al día durante 30 días: 2 kW · 0,25 h · 30 = **15 kWh**. A $150 por kWh cuesta $2.250 al mes.
+
+### Eficiencia energética
+Eficiencia = energía útil / energía consumida. Una ampolleta LED entrega la misma luz que una incandescente gastando cerca de un 80% menos, porque desperdicia menos energía en calor. La **etiqueta de eficiencia energética** (A a G) compara artefactos.
+
+### Instalación eléctrica domiciliaria
+| Componente | Función |
+|---|---|
+| Medidor | Registra la energía consumida (kWh) |
+| Tablero eléctrico | Distribuye los circuitos de la casa |
+| **Disyuntor / automático** | Corta la corriente ante sobrecargas o cortocircuitos |
+| **Diferencial** | Corta ante fugas de corriente (protege a las personas) |
+| **Conexión a tierra** | Desvía corrientes de fuga hacia el suelo |
+| Enchufes e interruptores | Conectan artefactos y abren o cierran circuitos |
+
+En la casa los artefactos se conectan **en paralelo**: todos reciben 220 V y uno puede apagarse sin afectar a los demás.
+
+### Síntesis PAES
+✅ P = V · I; E = P · t (kWh)
+✅ Más potencia o más tiempo = más consumo
+✅ Disyuntor protege la instalación; diferencial protege a las personas
+✅ En la casa: conexión en paralelo a 220 V`,
+"Grupos funcionales": `## Grupos Funcionales en Química Orgánica
+
+Un grupo funcional es un átomo o grupo de átomos que da propiedades características a la molécula.
+
+| Función | Grupo | Terminación (IUPAC) | Ejemplo |
+|---|---|---|---|
+| Haluro | R−X (F, Cl, Br, I) | prefijo cloro-, bromo- | Clorometano CH₃Cl |
+| Alcohol | R−OH | -ol | Etanol CH₃CH₂OH |
+| Fenol | OH unido a anillo bencénico | -fenol | Fenol C₆H₅OH |
+| Éter | R−O−R' | -oxi- / éter | Dimetiléter CH₃OCH₃ |
+| Aldehído | R−CHO (carbonilo en el extremo) | -al | Metanal (formaldehído) HCHO |
+| Cetona | R−CO−R' (carbonilo al medio) | -ona | Propanona (acetona) CH₃COCH₃ |
+| Ácido carboxílico | R−COOH | ácido …-oico | Ácido etanoico (acético) CH₃COOH |
+| Éster | R−COO−R' | -ato de …-ilo | Etanoato de etilo |
+| Anhídrido | R−CO−O−CO−R' | anhídrido …-oico | Anhídrido acético |
+| Amina | R−NH₂ | -amina | Metilamina CH₃NH₂ |
+| Amida | R−CONH₂ | -amida | Etanamida CH₃CONH₂ |
+| Nitrilo | R−C≡N | -nitrilo | Etanonitrilo CH₃CN |
+| Sulfuro | R−S−R' | sulfuro de … | Sulfuro de dimetilo |
+
+<div class="tip">💡 Aldehído y cetona tienen el mismo grupo carbonilo (C=O): si está en la punta de la cadena es aldehído; si está al medio, cetona.</div>
+
+### Prefijos según número de carbonos
+1 met-, 2 et-, 3 prop-, 4 but-, 5 pent-, 6 hex-, 7 hept-, 8 oct-.
+
+### Aplicaciones
+Etanol (bebidas, desinfectante), acetona (solvente), ácido acético (vinagre), ésteres (aromas de frutas), aminas y amidas (medicamentos, proteínas), formaldehído (conservante).
+
+### Síntesis PAES
+✅ -ol alcohol, -al aldehído, -ona cetona, -oico ácido, -ato éster, -amina, -amida, -nitrilo
+✅ Carbonilo en extremo = aldehído; al medio = cetona
+✅ Reconoce el grupo, cuenta carbonos y nombra`,
 };
 
 // =====================================================
@@ -7571,12 +5437,12 @@ function seleccionarMateria(key) {
     <div class="p-4 border-b border-slate-700 font-semibold text-blue-400 flex items-center gap-2">
       📚 Temas disponibles
     </div>
-    ${(EJES_POR_MATERIA[key] || [{ eje: null, temas }]).map(grupo => `
-      ${grupo.eje ? `<div class="eje-titulo">Eje ${grupo.eje}</div>` : ''}
+    ${(EJES_POR_MATERIA[key] || []).map(grupo => `
+      ${grupo.eje ? `<div class="eje-titulo">${/^(Eje|Habilidades)/.test(grupo.eje) ? grupo.eje : 'Eje ' + grupo.eje}</div>` : ''}
       ${grupo.temas.map(tema => {
         const tieneResumen = tema.resumenes.some(r => RESUMENES[r]);
         return `
-          <button onclick="mostrarTema(this.dataset.tema)" data-tema="${tema.nombre}"
+          <button onclick="mostrarTema(this.dataset.tema, this.dataset.eje)" data-tema="${tema.nombre}" data-eje="${grupo.eje}"
             class="sidebar-item w-full text-left p-4 text-sm hover:bg-blue-600/30 border-b border-slate-700/50 flex items-center gap-2 ${tieneResumen ? '' : 'opacity-50'}">
             <span class="${tieneResumen ? 'star' : 'text-slate-500'}">${tieneResumen ? '★' : '○'}</span> 
             <span>${tema.nombre}</span>
@@ -7595,14 +5461,16 @@ function seleccionarMateria(key) {
   `;
 }
 
-function mostrarTema(nombre) {
+function mostrarTema(nombre, eje) {
   const mat = MATERIAS[materiaActual];
-  const tema = temasDeMateria(materiaActual).find(t => t.nombre === nombre);
+  const todos = temasDeMateria(materiaActual);
+  const tema = todos.find(t => t.nombre === nombre && (!eje || t.eje === eje));
   if (!tema) return;
   const partes = tema.resumenes.filter(r => RESUMENES[r]);
+  const repetido = todos.filter(t => t.nombre === nombre).length > 1;
 
-  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.toggle('active', el.dataset.tema === nombre));
-  history.replaceState(null, '', '#' + materiaActual + '/' + encodeURIComponent(nombre));
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.toggle('active', el.dataset.tema === nombre && el.dataset.eje === tema.eje));
+  history.replaceState(null, '', '#' + materiaActual + '/' + (repetido ? encodeURIComponent(tema.eje) + '/' : '') + encodeURIComponent(nombre));
 
   if (partes.length === 0) {
     document.getElementById('content').innerHTML = `
@@ -7622,7 +5490,7 @@ function mostrarTema(nombre) {
           <span class="star text-3xl">★</span>
           <h2 class="text-2xl font-bold">${nombre}</h2>
         </div>
-        <p class="text-white/60 text-sm mt-1">${mat.nombre}</p>
+        <p class="text-white/60 text-sm mt-1">${mat.nombre}${tema.eje && tema.eje !== mat.nombre ? ' · ' + tema.eje : ''}</p>
       </div>
       <div class="p-6 prose max-w-none text-slate-200">
         ${partes.map(r => marked.parse(RESUMENES[r], { breaks: true })).join('<hr>')}
@@ -7632,15 +5500,17 @@ function mostrarTema(nombre) {
   window.scrollTo({ top: 0 });
 }
 
-// Abre materia y tema desde la URL: resumenes.html#M1/<tema>
+// Abre materia y tema desde la URL: resumenes.html#M1/<tema> o #L/<eje>/<tema>.
+// Cada parte va codificada por separado (un nombre puede traer "/").
 function abrirDesdeHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (!h) return;
-  const [key, ...resto] = h.split('/');
-  if (!MATERIAS[key]) return;
+  const partes = location.hash.slice(1).split('/').map(p => decodeURIComponent(p));
+  const [key, ...resto] = partes;
+  if (!key || !MATERIAS[key]) return;
   seleccionarMateria(key);
-  const nombre = resto.join('/');
-  if (nombre) mostrarTema(nombre);
+  if (resto.length === 0) return;
+  const ejes = (EJES_POR_MATERIA[key] || []).map(g => g.eje);
+  if (resto.length >= 2 && ejes.includes(resto[0])) mostrarTema(resto.slice(1).join('/'), resto[0]);
+  else mostrarTema(resto.join('/'));
 }
 
 function volverMaterias() {

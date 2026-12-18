@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Calculator, BookOpen, FlaskConical, Clock, Check, X, Play, ChevronDown, ChevronUp } from 'lucide-react';
 import { TutorPAESLogo } from './TutorPAESLogo';
 import { AuthModal } from './AuthModal';
+import { NEXT_PAES, daysUntilNextPaes } from '../config/paesDate';
 import { supabase } from '../lib/supabase';
 
 export function LandingPage() {
@@ -43,7 +44,7 @@ export function LandingPage() {
     setShowAuthModal(true);
   };
 
-  const daysUntilPAES = Math.ceil((new Date('2026-11-24').getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+  const daysUntilPAES = daysUntilNextPaes();
 
   const totalQuestions = Object.entries(questionCounts)
     .filter(([k]) => !['C'].includes(k)) // avoid double-counting Ciencias
@@ -116,7 +117,7 @@ export function LandingPage() {
       <div className="relative bg-gradient-to-r from-cyan-600 via-teal-500 to-cyan-600 py-3 px-4 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse" />
         <span className="relative text-sm font-bold">
-          🔥 Quedan <span className="text-yellow-300">{daysUntilPAES} días</span> para la PAES 2026 · 
+          🔥 Quedan <span className="text-yellow-300">{daysUntilPAES} días</span> para la {NEXT_PAES.NAME}{!NEXT_PAES.CONFIRMED && ' (fecha estimada)'} · 
           <button onClick={handleRegister} className="underline cursor-pointer hover:text-yellow-200 transition-colors ml-1">
             ¡Comienza gratis hoy!
           </button>

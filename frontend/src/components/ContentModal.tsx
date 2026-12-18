@@ -11,9 +11,22 @@ interface ContentModalProps {
 
 type SubjectKey = 'M1' | 'M2' | 'L' | 'C' | 'H';
 
-// Materias cuyo índice en public/resumenes.html (EJES_POR_MATERIA) usa exactamente
-// los mismos ejes y temas que este temario. Si cambias un nombre aquí, cámbialo allá.
-const RESUMEN_INDEXADO: SubjectKey[] = ['M1'];
+// El índice de public/resumenes.html (EJES_POR_MATERIA) usa exactamente los mismos ejes y
+// temas que este temario. Si cambias un nombre aquí, cámbialo allá.
+// Ciencias se divide allá en Biología (CB), Física (CF) y Química (CQ).
+const AREAS_SIN_RESUMEN = ['Habilidades científicas'];
+const CIENCIAS_A_RESUMEN: Record<string, string> = { 'Biología': 'CB', 'Física': 'CF', 'Química': 'CQ' };
+
+// Enlace al resumen del tema, o null si el tema no tiene resumen.
+function resumenHref(subjectKey: SubjectKey, areaName: string, temaName: string): string | null {
+  if (AREAS_SIN_RESUMEN.includes(areaName)) return null;
+  if (subjectKey === 'H' && areaName === 'Habilidades evaluadas') return null;
+  const key = subjectKey === 'C' ? CIENCIAS_A_RESUMEN[areaName] : subjectKey;
+  if (!key) return null;
+  // En Lenguaje el tema "Conocimientos evaluados" se repite en dos ejes: va con el eje.
+  const conEje = subjectKey === 'L' && areaName !== 'Habilidades evaluadas';
+  return `/resumenes.html#${key}/${conEje ? encodeURIComponent(areaName) + '/' : ''}${encodeURIComponent(temaName)}`;
+}
 
 interface SubjectContent {
   name: string;
@@ -36,7 +49,7 @@ interface SubjectContent {
   }[];
 }
 
-// Temarios oficiales PAES 2026 - Fuente: DEMRE
+// Temarios oficiales vigentes - Fuente: DEMRE, temarios PAES de Invierno (Admisión 2027, publicados el 23-ene-2026)
 const subjectContents: Record<SubjectKey, SubjectContent> = {
   M1: {
     name: 'Competencia Matemática 1',
@@ -422,70 +435,44 @@ const subjectContents: Record<SubjectKey, SubjectContent> = {
     gradient: 'from-red-500 to-orange-500',
     bgGlow: 'bg-red-500/10',
     borderColor: 'border-red-500/30 hover:border-red-500/50',
-    description: 'Prueba electiva. Módulo común + módulo electivo (Biología, Física o Química).',
-    reference: '7° básico a 2° medio (común) + 3° y 4° medio (electivo)',
+    description: 'Prueba electiva. Módulo común (54 preguntas de Biología, Física y Química) + módulo electivo de una de ellas (26 preguntas). Técnico-Profesional rinde el módulo TP.',
+    reference: 'Temario DEMRE PAES de Invierno (Admisión 2027)',
     duration: '2h 40min',
     questions: '80 preguntas',
     areas: [
       {
-        name: 'Módulo Común',
+        name: 'Habilidades científicas',
         temas: [
-          {
-            name: 'Biología',
-            subtemas: [
-              'Célula: estructura y función',
-              'Genética y herencia',
-              'Evolución y biodiversidad',
-              'Ecología y medio ambiente'
-            ]
-          },
-          {
-            name: 'Física',
-            subtemas: [
-              'Movimiento y fuerzas',
-              'Energía y trabajo',
-              'Ondas y sonido',
-              'Electricidad y magnetismo'
-            ]
-          },
-          {
-            name: 'Química',
-            subtemas: [
-              'Estructura atómica',
-              'Tabla periódica y propiedades',
-              'Enlaces químicos',
-              'Reacciones químicas'
-            ]
-          }
+          { name: 'Observar y plantear preguntas', subtemas: ['Identificar preguntas de investigación', 'Identificar hipótesis verificables'] },
+          { name: 'Planificar y conducir una investigación', subtemas: ['Componentes de una investigación (objetivo, pregunta, hipótesis, variables, procedimiento, resultado, conclusión)', 'Distinguir variables y seleccionar procedimientos e instrumentos'] },
+          { name: 'Procesar y analizar la evidencia', subtemas: ['Identificar relaciones, patrones y tendencias', 'Obtener conclusiones e inferencias'] },
+          { name: 'Evaluar y comunicar', subtemas: ['Validez, confiabilidad, alcances y limitaciones de una investigación', 'Seleccionar tablas, gráficos o modelos adecuados para comunicar'] }
         ]
       },
       {
-        name: 'Módulo Electivo (elige 1)',
+        name: 'Biología',
         temas: [
-          {
-            name: 'Biología electivo',
-            subtemas: [
-              'Contenidos avanzados de biología celular y molecular',
-              'Fisiología humana',
-              'Biotecnología'
-            ]
-          },
-          {
-            name: 'Física electivo',
-            subtemas: [
-              'Mecánica avanzada',
-              'Termodinámica',
-              'Física moderna'
-            ]
-          },
-          {
-            name: 'Química electivo',
-            subtemas: [
-              'Química orgánica',
-              'Termoquímica',
-              'Equilibrio químico'
-            ]
-          }
+          { name: 'Organización, estructura y actividad celular', subtemas: ['Organelos y estructuras de células procariontes y eucariontes (animal y vegetal)', 'Relación estructura-función en enterocito, célula muscular, neurona y células secretoras del páncreas'] },
+          { name: 'Procesos y funciones biológicas', subtemas: ['Gametos y fecundación', 'Ciclo ovárico y ciclo uterino', 'Métodos de control de la natalidad', 'Infecciones de transmisión sexual (VIH, herpes, gonorrea, clamidia)'] },
+          { name: 'Herencia y evolución', subtemas: ['Ciclo celular y mitosis', 'Meiosis y variabilidad genética', 'Manipulación genética y sus aplicaciones', 'Evidencias de la evolución', 'Lamarck, Darwin, Wallace y selección natural'] },
+          { name: 'Organismo y ambiente', subtemas: ['Fotosíntesis y respiración celular en los ecosistemas', 'Nutrición autótrofa y heterótrofa', 'Factores que afectan la fotosíntesis', 'Cadenas tróficas y flujo de materia y energía'] }
+        ]
+      },
+      {
+        name: 'Física',
+        temas: [
+          { name: 'Ondas', subtemas: ['Elementos de una onda electromagnética y espectro electromagnético', 'Reflexión, refracción, absorción y dispersión de la luz; color', 'Efecto Doppler, interferencia y difracción (cualitativo)', 'Espejos y lentes: formación de imágenes', 'Aplicaciones tecnológicas (radar, fibra óptica, telescopios, telefonía)'] },
+          { name: 'Mecánica', subtemas: ['Leyes de Newton con velocidad y aceleración constantes', 'Diagramas de cuerpo libre', 'Peso, fuerza elástica (ley de Hooke), tensión y normal', 'Roce estático y cinético; roce con el aire (cualitativo)'] },
+          { name: 'Energía – Tierra', subtemas: ['Deriva continental y sus evidencias', 'Tectónica de placas y sus consecuencias (sismos, volcanismo, relieve)', 'Modelo físico del interior de la Tierra'] },
+          { name: 'Electricidad', subtemas: ['Corriente eléctrica y ley de Ohm', 'Circuitos en serie, paralelo y mixtos', 'Potencia, energía y consumo eléctrico; eficiencia energética', 'Componentes de una instalación eléctrica domiciliaria'] }
+        ]
+      },
+      {
+        name: 'Química',
+        temas: [
+          { name: 'Estructura atómica', subtemas: ['Clasificación de la materia y métodos de separación de mezclas', 'Propiedades físicas de los elementos', 'Modelos atómicos de Dalton, Thomson, Rutherford y Bohr', 'Partículas subatómicas, número atómico (Z) y número másico (A); átomos e iones'] },
+          { name: 'Química orgánica', subtemas: ['Propiedades del carbono (tetravalencia, hibridación, enlaces simples, dobles y triples)', 'Modelos de representación de moléculas', 'Hidrocarburos alifáticos, cíclicos y aromáticos', 'Grupos funcionales: formulación, nomenclatura y aplicaciones'] },
+          { name: 'Reacciones químicas y estequiometría', subtemas: ['Leyes ponderales y balance de ecuaciones', 'Mol, masa molar, reactivo limitante y en exceso', 'Composición porcentual, fórmula empírica y molecular', 'Disoluciones: concentración, dilución y solubilidad'] }
         ]
       }
     ]
@@ -848,10 +835,10 @@ function SubjectDetail({ subjectKey, content, onBack }: {
                         </div>
                       )}
 
-                      {expandedTemas[temaKey] && RESUMEN_INDEXADO.includes(subjectKey) && (
+                      {expandedTemas[temaKey] && resumenHref(subjectKey, area.name, tema.name) && (
                         <div className="px-3 pb-2">
                           <a
-                            href={`/resumenes.html#${subjectKey}/${encodeURIComponent(tema.name)}`}
+                            href={resumenHref(subjectKey, area.name, tema.name) ?? undefined}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-gray-200 border border-gray-600 hover:bg-gray-700/50 transition-colors"
@@ -934,7 +921,7 @@ export function ContentModal({ isOpen, onClose }: ContentModalProps) {
               <BookOpen className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Contenidos PAES 2026</h2>
+              <h2 className="text-lg font-bold text-white">Contenidos PAES</h2>
               <p className="text-xs text-gray-400">Temario oficial DEMRE</p>
             </div>
           </div>
