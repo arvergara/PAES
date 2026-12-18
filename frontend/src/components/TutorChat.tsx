@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Send, Loader2, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config/supabase.config';
+import { SUPABASE_ANON_KEY, TUTOR_CHAT_URL } from '../config/supabase.config';
 import { useThemeColors } from '../hooks/useThemeColors';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
@@ -60,7 +60,7 @@ export function TutorChat({ questionId, studentAnswer, correctAnswer }: TutorCha
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('Debes iniciar sesión para usar el tutor.');
 
-      const res = await fetch(`${SUPABASE_URL}/functions/v1/tutor-chat`, {
+      const res = await fetch(TUTOR_CHAT_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -97,6 +97,8 @@ export function TutorChat({ questionId, studentAnswer, correctAnswer }: TutorCha
       setSending(false);
     }
   };
+
+  if (!TUTOR_CHAT_URL) return null;
 
   if (!open) {
     return (
