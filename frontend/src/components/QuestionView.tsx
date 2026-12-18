@@ -40,13 +40,22 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
   // Determinar si hay opciones con texto real
   const hasTextOptions = availableOptions.length > 0;
   
-  // Usar botones circulares SOLO si NO hay opciones con texto Y hay imagen
-  const useCircleButtons = !hasTextOptions && question.image_url;
+  // Las capturas v2/ salen del PDF oficial e incluyen las alternativas tal como
+  // las imprimió el DEMRE. En esas preguntas el texto extraído de las opciones
+  // suele venir desordenado (sobre todo en Matemática), así que solo se muestran
+  // las letras para responder.
+  const captureIncludesOptions = !!question.image_url?.startsWith('v2/');
+  const captureOptions = allOptions.filter(option => option in (question.options || {}));
+
+  // Botones circulares si la captura trae las alternativas, o si no hay texto y hay imagen
+  const useCircleButtons = captureIncludesOptions || (!hasTextOptions && question.image_url);
 
   // Opciones a mostrar
-  const optionsToShow = hasTextOptions 
-    ? availableOptions 
-    : ['a', 'b', 'c', 'd', 'e'];
+  const optionsToShow = captureIncludesOptions
+    ? (captureOptions.length >= 4 ? captureOptions : allOptions)
+    : hasTextOptions
+      ? availableOptions
+      : allOptions;
   
   const getCircleButtonClass = (option: string) => {
     const baseClass = "w-16 h-16 rounded-full border-2 transition-all duration-200 flex items-center justify-center font-bold text-xl";
@@ -108,8 +117,18 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
         </div>
       </div>
 
-      {/* Imagen de la pregunta */}
-      {(question.image_url || (question as any).imagen_url) && !imageError ? (
+      {/* Imagen de la pregunta.
+          - Imágenes "rebuild/…" (Ciencias reprocesada) son SOLO la figura: se muestran
+            dentro del enunciado, que nunca debe ocultarse.
+          - El resto son capturas de la pregunta completa: se muestra solo la captura. */}
+      {question.image_url?.startsWith('rebuild/') ? (
+        <div className="mb-6 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+          <QuestionContent
+            content={question.content}
+            imagenUrl={imageError ? null : `${SUPABASE_STORAGE_URL}/${question.image_url}`}
+          />
+        </div>
+      ) : (question.image_url || (question as any).imagen_url) && !imageError ? (
         <div className="mb-6 bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-100 dark:border-gray-600 overflow-hidden p-3">
           <img
            src={question.image_url ? `${SUPABASE_STORAGE_URL}/${question.image_url}` : (question as any).imagen_url}
