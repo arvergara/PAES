@@ -10,8 +10,10 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { useThemeColors } from '../hooks/useThemeColors';
 import type { PausedSession } from '../hooks/useTestSession';
+import { TutorChat } from './TutorChat';
 import { ErrorTagPrompt, type ErrorTag } from './ErrorTagPrompt';
 import toast from 'react-hot-toast';
+import { formatTimeOption } from './SettingsMenu';
 
 interface ReadingTestModeProps {
   subject: Subject;
@@ -573,7 +575,7 @@ export function ReadingTestMode({
             <Clock className="w-5 h-5" />
             <span>
               Tienes <span className="font-bold">{readingTime} minutos</span> para leer el texto. 
-              Luego tendrás <span className="font-bold">{timePerQuestion} min</span> por cada una de las {totalQuestions} preguntas.
+              Luego tendrás <span className="font-bold">{formatTimeOption(timePerQuestion)}</span> por cada una de las {totalQuestions} preguntas.
             </span>
           </div>
         </div>
@@ -784,6 +786,15 @@ export function ReadingTestMode({
               <p className="text-gray-500 italic">No hay explicación disponible para esta pregunta.</p>
             )}
           </div>
+
+          {currentQuestion.id && (
+            <TutorChat
+              key={currentQuestionIndex}
+              questionId={currentQuestion.id}
+              studentAnswer={currentAnswer}
+              correctAnswer={currentQuestion.correctAnswer}
+            />
+          )}
 
           <button onClick={handleNext} className={`w-full px-6 py-3 ${colors.primary} text-white rounded-lg ${colors.primaryHover} transition-colors`}>
             {(() => {

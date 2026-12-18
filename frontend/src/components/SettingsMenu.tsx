@@ -20,9 +20,39 @@ interface TimeSettings {
 
 const STORAGE_KEY = 'paes_time_settings_v7';
 
+// Duración y cantidad de preguntas oficiales de la PAES Regular 2026 (DEMRE).
+// El tiempo por pregunta por defecto es el tiempo total dividido por el número de preguntas.
+export const OFFICIAL_PAES: Record<Subject, { minutes: number; questions: number }> = {
+  M1: { minutes: 140, questions: 65 }, // 2 h 20 min
+  M2: { minutes: 140, questions: 55 }, // 2 h 20 min
+  L: { minutes: 150, questions: 65 },  // 2 h 30 min
+  C: { minutes: 160, questions: 80 },  // 2 h 40 min
+  H: { minutes: 120, questions: 65 },  // 2 h
+};
+
+// Minutos por pregunta, redondeado al segundo.
+const officialPerQuestion = (s: Subject) =>
+  Math.round((OFFICIAL_PAES[s].minutes * 60) / OFFICIAL_PAES[s].questions) / 60;
+
+const OFFICIAL_TIME: ModeTimeSettings = {
+  M1: officialPerQuestion('M1'),
+  M2: officialPerQuestion('M2'),
+  L: officialPerQuestion('L'),
+  C: officialPerQuestion('C'),
+  H: officialPerQuestion('H'),
+};
+
+// Modo Test: también parte del tiempo oficial por pregunta (ajustable por materia).
+const DEFAULT_TEST_TIME: ModeTimeSettings = { ...OFFICIAL_TIME };
+
+// Límites y paso del ajuste manual (en minutos).
+const MIN_TIME = 0.25;
+const MAX_TIME = 6;
+const TIME_STEP = 0.25; // 15 segundos
+
 const defaultSettings: TimeSettings = {
-  test: { M1: 1, M2: 1, L: 1, C: 1, H: 1 },
-  paes: { M1: 2.15, M2: 2.55, L: 2.31, C: 2, H: 1.85 },
+  test: DEFAULT_TEST_TIME,
+  paes: OFFICIAL_TIME,
   paesQuestions: { M1: 65, M2: 55, L: 65, C: 80, H: 65 },
   readingTime: { M1: 5, M2: 5, L: 5, C: 5, H: 5 },
   reviewQuestions: { M1: 0, M2: 0, L: 0, C: 0, H: 0 },
@@ -75,11 +105,17 @@ const readingTimeOptions = [3, 5, 7, 10, 15];
 const questionOptions = [5, 10, 15, 20, 30, 40, 50, 65];
 const reviewQuestionOptions = [0, 5, 10, 15, 20, 30, 50];
 
-// Formatear tiempo en minutos a texto legible
-function formatTimeOption(time: number): string {
-  if (time === 0.5) return '30 seg';
-  return `${time} min`;
+// Formatear tiempo en minutos como m:ss (2.25 → "2:15 min", 0.5 → "30 seg")
+export function formatTimeOption(time: number): string {
+  const totalSec = Math.round(time * 60);
+  const m = Math.floor(totalSec / 60);
+  const sec = totalSec % 60;
+  if (m === 0) return `${sec} seg`;
+  return sec === 0 ? `${m} min` : `${m}:${String(sec).padStart(2, '0')} min`;
 }
+
+const clampTime = (t: number) =>
+  Math.min(MAX_TIME, Math.max(MIN_TIME, Math.round(t * 60) / 60));
 
 function formatTotalTime(totalMinutes: number): string {
   if (totalMinutes < 1) {
@@ -99,6 +135,11 @@ function formatTotalTime(totalMinutes: number): string {
 
 const allSubjects: Subject[] = ['M1', 'M2', 'L', 'C', 'H'];
 
+// Migración única: quien todavía tenía un default antiguo (no lo cambió a mano) pasa al nuevo.
+const TIME_DEFAULTS_MIGRATION_KEY = 'paes_time_defaults_2026_12';
+const OLD_TEST_DEFAULTS: Record<Subject, number[]> = { M1: [1, 2.5], M2: [1], L: [1], C: [1], H: [1] };
+const OLD_PAES_DEFAULTS: ModeTimeSettings = { M1: 2.15, M2: 2.55, L: 2.31, C: 2, H: 1.85 };
+
 export function useTimeSettings() {
   const [settings, setSettings] = useState<TimeSettings>(() => {
     if (typeof window !== 'undefined') {
@@ -106,9 +147,18 @@ export function useTimeSettings() {
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
+          const test: ModeTimeSettings = { ...defaultSettings.test, ...parsed.test };
+          const paes: ModeTimeSettings = { ...defaultSettings.paes, ...parsed.paes };
+          if (!localStorage.getItem(TIME_DEFAULTS_MIGRATION_KEY)) {
+            for (const s of allSubjects) {
+              if (OLD_TEST_DEFAULTS[s].includes(test[s])) test[s] = defaultSettings.test[s];
+              if (paes[s] === OLD_PAES_DEFAULTS[s]) paes[s] = defaultSettings.paes[s];
+            }
+            localStorage.setItem(TIME_DEFAULTS_MIGRATION_KEY, '1');
+          }
           return { 
-            test: { ...defaultSettings.test, ...parsed.test },
-            paes: { ...defaultSettings.paes, ...parsed.paes },
+            test,
+            paes,
             paesQuestions: { ...defaultSettings.paesQuestions, ...parsed.paesQuestions },
             readingTime: { ...defaultSettings.readingTime, ...parsed.readingTime },
             reviewQuestions: { ...defaultSettings.reviewQuestions, ...parsed.reviewQuestions }
@@ -736,6 +786,37 @@ export function SettingsModal({
                           </button>
                         );
                       })}
+                    </div>
+                    <div className="flex items-center gap-2 mt-2 text-sm">
+                      <span className="text-xs text-gray-500 dark:text-gray-400">Ajuste fino:</span>
+                      <button
+                        onClick={() => onUpdateSetting(activeTab, subject, clampTime(currentTimeSettings[subject] - TIME_STEP))}
+                        disabled={currentTimeSettings[subject] <= MIN_TIME}
+                        className="px-2.5 py-1 rounded-lg border border-gray-300 dark:border-gray-500 bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 disabled:opacity-40"
+                        aria-label="Restar 15 segundos"
+                      >
+                        −15 s
+                      </button>
+                      <span className="min-w-[4.5rem] text-center font-semibold text-gray-800 dark:text-gray-100">
+                        {formatTimeOption(currentTimeSettings[subject])}
+                      </span>
+                      <button
+                        onClick={() => onUpdateSetting(activeTab, subject, clampTime(currentTimeSettings[subject] + TIME_STEP))}
+                        disabled={currentTimeSettings[subject] >= MAX_TIME}
+                        className="px-2.5 py-1 rounded-lg border border-gray-300 dark:border-gray-500 bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 disabled:opacity-40"
+                        aria-label="Sumar 15 segundos"
+                      >
+                        +15 s
+                      </button>
+                      {currentTimeSettings[subject] !== defaultSettings[activeTab][subject] && (
+                        <button
+                          onClick={() => onUpdateSetting(activeTab, subject, defaultSettings[activeTab][subject])}
+                          className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+                        >
+                          Volver a {formatTimeOption(defaultSettings[activeTab][subject])}
+                          {' (oficial)'}
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}

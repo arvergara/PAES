@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Timer } from './Timer';
 import { QuestionView } from './QuestionView';
+import { TutorChat } from './TutorChat';
 import { ErrorTagPrompt, type ErrorTag } from './ErrorTagPrompt';
 import { PdfViewer } from './PdfViewer';
 import { ResultsView } from './ResultsView';
@@ -920,6 +921,15 @@ export function TestMode({
                 </p>
               )}
             </div>
+
+            {currentQuestion.id && (
+              <TutorChat
+                key={currentQuestionIndex}
+                questionId={currentQuestion.id}
+                studentAnswer={currentAnswer}
+                correctAnswer={currentQuestion.correctAnswer}
+              />
+            )}
 
             <button
               onClick={handleNext}

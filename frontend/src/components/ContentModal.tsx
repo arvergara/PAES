@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, BookOpen, ChevronRight, ChevronDown, Calculator, Languages, Landmark, Clock, FileText, Sparkles } from 'lucide-react';
+import { X, BookOpen, ChevronRight, ChevronDown, Calculator, Languages, Landmark, Clock, FileText, Sparkles, GraduationCap, CalendarRange } from 'lucide-react';
+import { getLesson } from '../data/lessons';
+import { LessonView } from './content/LessonView';
+import { TimelineView } from './content/TimelineView';
 
 interface ContentModalProps {
   isOpen: boolean;
@@ -7,6 +10,10 @@ interface ContentModalProps {
 }
 
 type SubjectKey = 'M1' | 'M2' | 'L' | 'C' | 'H';
+
+// Materias cuyo índice en public/resumenes.html (EJES_POR_MATERIA) usa exactamente
+// los mismos ejes y temas que este temario. Si cambias un nombre aquí, cámbialo allá.
+const RESUMEN_INDEXADO: SubjectKey[] = ['M1'];
 
 interface SubjectContent {
   name: string;
@@ -683,12 +690,36 @@ function SubjectCard({ subject, content, onSelect }: {
   );
 }
 
-function SubjectDetail({ content, onBack }: { 
+function SubjectDetail({ subjectKey, content, onBack }: { 
+  subjectKey: SubjectKey;
   content: SubjectContent;
   onBack: () => void;
 }) {
   const [expandedAreas, setExpandedAreas] = useState<Record<string, boolean>>({});
   const [expandedTemas, setExpandedTemas] = useState<Record<string, boolean>>({});
+  const [openTema, setOpenTema] = useState<{ name: string; subtemas: string[]; area: string } | null>(null);
+  const [showTimeline, setShowTimeline] = useState(false);
+
+  if (showTimeline) {
+    return <TimelineView onBack={() => setShowTimeline(false)} />;
+  }
+
+  if (openTema) {
+    const lesson = getLesson(subjectKey, openTema.name, openTema.area);
+    if (lesson) {
+      return (
+        <LessonView
+          subjectName={`${content.name} · ${openTema.area}`}
+          temaName={openTema.name}
+          subtemas={openTema.subtemas}
+          lesson={lesson}
+          gradient={content.gradient}
+          variant={subjectKey === 'M1' || subjectKey === 'M2' ? 'math' : 'humanities'}
+          onBack={() => setOpenTema(null)}
+        />
+      );
+    }
+  }
 
   const toggleArea = (areaName: string) => {
     setExpandedAreas(prev => ({ ...prev, [areaName]: !prev[areaName] }));
@@ -737,6 +768,23 @@ function SubjectDetail({ content, onBack }: {
         </div>
       )}
 
+      {/* Líneas de tiempo (Historia) */}
+      {subjectKey === 'H' && (
+        <button
+          onClick={() => setShowTimeline(true)}
+          className="w-full flex items-center gap-3 p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/15 transition-colors text-left"
+        >
+          <div className="p-2.5 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+            <CalendarRange className="w-5 h-5" />
+          </div>
+          <div className="flex-1">
+            <p className="font-semibold text-white">Líneas de tiempo: Mundo y Chile</p>
+            <p className="text-xs text-amber-100/70">Siglos XIX y XX en cuatro periodos, con los hitos del mundo y de Chile en paralelo</p>
+          </div>
+          <ChevronRight className="w-4 h-4 text-amber-300" />
+        </button>
+      )}
+
       {/* Áreas temáticas */}
       <div className="space-y-3">
         {content.areas.map((area, areaIdx) => (
@@ -768,7 +816,14 @@ function SubjectDetail({ content, onBack }: {
                         onClick={() => toggleTema(temaKey)}
                         className="w-full flex items-center justify-between text-left p-3 hover:bg-white/5 transition-colors"
                       >
-                        <span className="text-sm text-gray-300">{tema.name}</span>
+                        <span className="text-sm text-gray-300 flex items-center gap-2">
+                          {tema.name}
+                          {getLesson(subjectKey, tema.name, area.name) && (
+                            <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-1.5 py-0.5">
+                              Lección
+                            </span>
+                          )}
+                        </span>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-500">
                             {tema.subtemas.length}
@@ -780,6 +835,32 @@ function SubjectDetail({ content, onBack }: {
                           )}
                         </div>
                       </button>
+
+                      {expandedTemas[temaKey] && getLesson(subjectKey, tema.name, area.name) && (
+                        <div className="px-3 pb-2">
+                          <button
+                            onClick={() => setOpenTema({ name: tema.name, subtemas: tema.subtemas, area: area.name })}
+                            className={`w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-white bg-gradient-to-r ${content.gradient} hover:opacity-90 transition-opacity`}
+                          >
+                            <GraduationCap className="w-4 h-4" />
+                            Estudiar este tema: resumen, ejemplos y ejercicios
+                          </button>
+                        </div>
+                      )}
+
+                      {expandedTemas[temaKey] && RESUMEN_INDEXADO.includes(subjectKey) && (
+                        <div className="px-3 pb-2">
+                          <a
+                            href={`/resumenes.html#${subjectKey}/${encodeURIComponent(tema.name)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-gray-200 border border-gray-600 hover:bg-gray-700/50 transition-colors"
+                          >
+                            <BookOpen className="w-4 h-4" />
+                            Ver resumen de este contenido
+                          </a>
+                        </div>
+                      )}
 
                       {expandedTemas[temaKey] && (
                         <ul className="px-3 pb-3 space-y-1.5">
@@ -843,7 +924,7 @@ export function ContentModal({ isOpen, onClose }: ContentModalProps) {
       onClick={onClose}
     >
       <div 
-        className="bg-gray-900/95 backdrop-blur-xl rounded-2xl shadow-2xl w-full max-w-2xl relative my-8 border border-gray-700/50"
+        className="bg-gray-900/95 backdrop-blur-xl rounded-2xl shadow-2xl w-full max-w-3xl relative my-8 border border-gray-700/50"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -866,7 +947,7 @@ export function ContentModal({ isOpen, onClose }: ContentModalProps) {
         </div>
 
         {/* Contenido */}
-        <div className="p-5 max-h-[70vh] overflow-y-auto">
+        <div id="content-modal-scroll" className="p-5 max-h-[75vh] overflow-y-auto">
           {!selectedSubject ? (
             // Lista de materias
             <div className="space-y-3">
@@ -888,6 +969,8 @@ export function ContentModal({ isOpen, onClose }: ContentModalProps) {
           ) : (
             // Detalle de materia
             <SubjectDetail
+              key={selectedSubject}
+              subjectKey={selectedSubject}
               content={subjectContents[selectedSubject]}
               onBack={() => setSelectedSubject(null)}
             />

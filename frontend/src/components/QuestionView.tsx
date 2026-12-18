@@ -4,6 +4,8 @@ import { useThemeColors } from '../hooks/useThemeColors';
 import type { Question } from '../types';
 import { QuestionContent } from './QuestionContent';
 import { ReportQuestionModal } from './ReportQuestionModal';
+import { FlagQuestionButton } from './FlagQuestionButton';
+import { QuestionIdBadge } from './QuestionIdBadge';
 
 const SUPABASE_STORAGE_URL = 'https://bmsmmlymsjpydpealmcw.supabase.co/storage/v1/object/public/questions-images';
 
@@ -38,13 +40,22 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
   // Determinar si hay opciones con texto real
   const hasTextOptions = availableOptions.length > 0;
   
-  // Usar botones circulares SOLO si NO hay opciones con texto Y hay imagen
-  const useCircleButtons = !hasTextOptions && question.image_url;
+  // Las capturas v2/ salen del PDF oficial e incluyen las alternativas tal como
+  // las imprimió el DEMRE. En esas preguntas el texto extraído de las opciones
+  // suele venir desordenado (sobre todo en Matemática), así que solo se muestran
+  // las letras para responder.
+  const captureIncludesOptions = !!question.image_url?.startsWith('v2/');
+  const captureOptions = allOptions.filter(option => option in (question.options || {}));
+
+  // Botones circulares si la captura trae las alternativas, o si no hay texto y hay imagen
+  const useCircleButtons = captureIncludesOptions || (!hasTextOptions && question.image_url);
 
   // Opciones a mostrar
-  const optionsToShow = hasTextOptions 
-    ? availableOptions 
-    : ['a', 'b', 'c', 'd', 'e'];
+  const optionsToShow = captureIncludesOptions
+    ? (captureOptions.length >= 4 ? captureOptions : allOptions)
+    : hasTextOptions
+      ? availableOptions
+      : allOptions;
   
   const getCircleButtonClass = (option: string) => {
     const baseClass = "w-16 h-16 rounded-full border-2 transition-all duration-200 flex items-center justify-center font-bold text-xl";
@@ -86,7 +97,14 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="flex justify-end mb-2">
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <QuestionIdBadge questionId={question.id} refCode={question.ref_code} />
+        <div className="flex items-center gap-4">
+        <FlagQuestionButton
+          question={question}
+          userAnswer={answer}
+          wasCorrect={shouldShowResult && answer ? answer === question.correctAnswer.toLowerCase() : null}
+        />
         <button
           type="button"
           onClick={() => setReportOpen(true)}
@@ -96,10 +114,21 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
           <Flag className="w-3.5 h-3.5" />
           Reportar problema
         </button>
+        </div>
       </div>
 
-      {/* Imagen de la pregunta */}
-      {(question.image_url || (question as any).imagen_url) && !imageError ? (
+      {/* Imagen de la pregunta.
+          - Imágenes "rebuild/…" (Ciencias reprocesada) son SOLO la figura: se muestran
+            dentro del enunciado, que nunca debe ocultarse.
+          - El resto son capturas de la pregunta completa: se muestra solo la captura. */}
+      {question.image_url?.startsWith('rebuild/') ? (
+        <div className="mb-6 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+          <QuestionContent
+            content={question.content}
+            imagenUrl={imageError ? null : `${SUPABASE_STORAGE_URL}/${question.image_url}`}
+          />
+        </div>
+      ) : (question.image_url || (question as any).imagen_url) && !imageError ? (
         <div className="mb-6 bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-100 dark:border-gray-600 overflow-hidden p-3">
           <img
            src={question.image_url ? `${SUPABASE_STORAGE_URL}/${question.image_url}` : (question as any).imagen_url}
@@ -174,6 +203,7 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
         isOpen={reportOpen}
         onClose={() => setReportOpen(false)}
         questionId={question.id}
+        refCode={question.ref_code}
         userAnswer={answer}
       />
     </div>
