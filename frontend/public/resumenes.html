@@ -6,7 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="/PAES/favicon.svg" />
   <title>TutorPAES v7 - Resúmenes Completos</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
   <style>
     .prose h2 { font-size: 1.4rem; font-weight: 700; margin-top: 1.75rem; margin-bottom: 1rem; color: #60a5fa; border-bottom: 2px solid #3b82f6; padding-bottom: 0.5rem; }
     .prose h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #a78bfa; }
@@ -27,6 +27,15 @@
     .sidebar-item.active { background: rgba(59, 130, 246, 0.3); border-left: 3px solid #3b82f6; }
     .materia-btn { transition: all 0.25s ease; cursor: pointer; }
     .materia-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.4); }
+    .prose .alerta { background: #451a1a; border: 2px solid #f87171; color: #fecaca; padding: 0.75rem 1rem; border-radius: 0.6rem; margin: 1rem 0; line-height: 1.6; }
+    .prose .alerta.grande { font-size: 1.35rem; font-weight: 800; text-align: center; letter-spacing: 0.02em; padding: 1.1rem 1rem; color: #fff; background: linear-gradient(135deg, #7f1d1d, #991b1b); border: 3px solid #fca5a5; }
+    .prose .alerta.grande span { display: block; font-size: 0.95rem; font-weight: 400; letter-spacing: 0; margin-top: 0.4rem; color: #fee2e2; }
+    .prose .tip { background: #12301f; border-left: 4px solid #34d399; color: #d1fae5; padding: 0.75rem 1rem; border-radius: 0 0.6rem 0.6rem 0; margin: 1rem 0; line-height: 1.6; }
+    .prose .tip b, .prose .alerta b { color: #fde68a; }
+    .prose .fig { background: #0f172a; border: 1px solid #334155; border-radius: 0.6rem; padding: 0.75rem; margin: 1rem 0; text-align: center; overflow-x: auto; }
+    .prose .fig svg { display: inline-block; }
+    .prose .figcap { font-size: 0.85rem; color: #94a3b8; margin-top: 0.4rem; }
+    .eje-titulo { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; background: #0f172a; padding: 0.55rem 1rem; border-bottom: 1px solid #334155; }
   </style>
 </head>
 <body class="bg-slate-900 text-white min-h-screen">
@@ -76,6 +85,16 @@ const TEMAS_POR_MATERIA = {
   'CQ': ['Estructura atómica', 'Enlace químico', 'Reacciones químicas', 'Estequiometría', 'Soluciones químicas', 'Ácidos y bases', 'Química orgánica', 'Sustancias y mezclas']
 };
 
+// Agrupación por eje temático (DEMRE). Si una materia no aparece, el menú se muestra como lista simple.
+const EJES_POR_MATERIA = {
+  'M1': [
+    { eje: 'Eje Números', temas: ['Números enteros', 'Números racionales', 'Potencias y raíces', 'Porcentajes'] },
+    { eje: 'Eje Álgebra y funciones', temas: ['Expresiones algebraicas', 'Proporcionalidad', 'Ecuaciones de primer grado', 'Sistemas de ecuaciones', 'Inecuaciones', 'Funciones', 'Función cuadrática'] },
+    { eje: 'Eje Geometría', temas: ['Geometría', 'Cuerpos geométricos', 'Transformaciones isométricas'] },
+    { eje: 'Eje Probabilidad y estadística', temas: ['Probabilidad y estadística'] }
+  ]
+};
+
 // =====================================================
 // RESÚMENES COMPLETOS Y EXTENSOS
 // =====================================================
@@ -84,424 +103,577 @@ const RESUMENES = {
 // ==================== MATEMÁTICAS M1 ====================
 "Números enteros": `## Números Enteros (ℤ)
 
-### Definición y Representación
-**ℤ = { ..., -3, -2, -1, 0, 1, 2, 3, ... }**
+### Definición y representación
+**ℤ = { ..., −3, −2, −1, 0, 1, 2, 3, ... }**
 
-Los números enteros incluyen:
-- **Enteros positivos** (naturales): 1, 2, 3, ...
-- **Cero**: 0
-- **Enteros negativos**: -1, -2, -3, ...
+Incluye los enteros positivos (naturales), el cero y los enteros negativos. En la **recta numérica**, los positivos van a la derecha del 0 y los negativos a la izquierda: **el número que está más a la derecha siempre es mayor**.
 
-Se representan en la **recta numérica** donde los positivos están a la derecha del 0 y los negativos a la izquierda.
+### Valor absoluto
+Es la distancia de un número al cero, por eso nunca es negativo: |5| = 5, |−5| = 5, |0| = 0.
 
-### Valor Absoluto
-El **valor absoluto** de un número es su distancia al cero (siempre positiva):
-- |5| = 5
-- |-5| = 5
-- |0| = 0
+### Comparación
+- Todo negativo es menor que cero y todo positivo es mayor que cero.
+- Entre dos negativos, es mayor el de **menor valor absoluto**: −2 > −5.
 
-**Propiedades del valor absoluto:**
-- |a| ≥ 0 siempre
-- |a| = |-a|
-- |a × b| = |a| × |b|
+### Operaciones con enteros
+**Suma y resta**
+- Mismo signo: se suman los valores absolutos y se conserva el signo. (−5) + (−3) = −8
+- Distinto signo: se restan los valores absolutos y queda el signo del de mayor valor absoluto. (−5) + (+3) = −2
 
-### Comparación de Enteros
-- Todo número negativo es **menor** que cero
-- Todo número positivo es **mayor** que cero
-- Entre dos negativos, es mayor el que tiene **menor valor absoluto**: -2 > -5
-- En la recta numérica, el número de la derecha es siempre mayor
+**Multiplicación y división**
 
-### Operaciones con Enteros
-
-#### Suma y Resta
-- **Mismo signo**: se suman los valores absolutos y se conserva el signo
-  - (+5) + (+3) = +8
-  - (-5) + (-3) = -8
-- **Distinto signo**: se restan los valores absolutos y se usa el signo del mayor
-  - (+5) + (-3) = +2
-  - (-5) + (+3) = -2
-
-#### Multiplicación y División
 | Operación | Resultado |
 |-----------|----------|
-| (+) × (+) | + |
-| (-) × (-) | + |
-| (+) × (-) | - |
-| (-) × (+) | - |
+| (+) · (+) | + |
+| (−) · (−) | + |
+| (+) · (−) | − |
+| (−) · (+) | − |
 
-> **Regla**: Signos iguales dan positivo, signos distintos dan negativo.
+> **Regla**: signos iguales dan positivo, signos distintos dan negativo.
 
-### Propiedades de las Operaciones
-- **Conmutativa**: a + b = b + a ; a × b = b × a
-- **Asociativa**: (a + b) + c = a + (b + c)
-- **Distributiva**: a × (b + c) = a×b + a×c
-- **Elemento neutro**: a + 0 = a ; a × 1 = a
-- **Elemento inverso aditivo**: a + (-a) = 0
+---
+
+### Orden de las operaciones (PAPOMUDAS)
+Cuando hay varias operaciones, se resuelven en este orden:
+
+1. **Pa**réntesis (de adentro hacia afuera)
+2. **Po**tencias y raíces
+3. **Mu**ltiplicaciones y **D**ivisiones, de izquierda a derecha
+4. **A**diciones y **S**ustracciones, de izquierda a derecha
+
+**Ejemplo:** 20 − 3 · (2 + 4)² ÷ 9
+1. Paréntesis: 2 + 4 = 6 → 20 − 3 · 6² ÷ 9
+2. Potencia: 6² = 36 → 20 − 3 · 36 ÷ 9
+3. Multiplicación y división de izquierda a derecha: 3 · 36 = 108; 108 ÷ 9 = 12
+4. Resta: 20 − 12 = **8**
+
+<div class="alerta">⚠️ Multiplicaciones y divisiones van <b>siempre de izquierda a derecha</b>, sin preferencia entre ellas. 24 ÷ 4 · 2 = 6 · 2 = <b>12</b> (no 24 ÷ 8 = 3).</div>
+
+<div class="tip">💡 <b>El exponente solo "ataca" a lo que tiene justo debajo.</b> 2² = 4; (−2)² = (−2)(−2) = 4; pero −2² = −(2 · 2) = <b>−4</b>, porque el exponente está apoyado solo en el 2, no en el signo.</div>
+
+**Ejemplo con paréntesis anidados:** 5 − 2² − [4 − (3² − 2³)³] ÷ −3
+1. Paréntesis más interior: 3² − 2³ = 9 − 8 = 1, y 1³ = 1.
+2. Corchete: 4 − 1 = 3.
+3. Potencia: 2² = 4 → 5 − 4 − 3 ÷ (−3).
+4. División: 3 ÷ (−3) = −1 → 5 − 4 − (−1) = 1 + 1 = **2**.
+
+<div class="alerta">⚠️ Error típico: sumar o restar antes de multiplicar. En 2 + 3 · 4 primero va 3 · 4 = 12, y el resultado es 14 (no 20).</div>
+
+---
+
+### Múltiplos y divisores
+- **Múltiplos** de un número: se obtienen multiplicándolo por 1, 2, 3, … Múltiplos de 6: 6, 12, 18, 24, …
+- **Divisores** de un número: los que lo dividen de forma exacta. Divisores de 12: 1, 2, 3, 4, 6, 12.
+
+### Números primos y compuestos
+- **Primo**: tiene exactamente dos divisores, 1 y él mismo. Los primeros: **2, 3, 5, 7, 11, 13, 17, 19, 23, 29**.
+- **Compuesto**: tiene más de dos divisores (4, 6, 8, 9, 10, …).
+- El **1 no es primo ni compuesto** (tiene un solo divisor).
+- El **2 es el único primo par**.
+
+### Descomposición en factores primos
+Todo número compuesto se escribe como producto de primos. Se divide por el primo más chico posible hasta llegar a 1:
+
+| Número | Divido por |
+|--------|-----------|
+| 60 | 2 |
+| 30 | 2 |
+| 15 | 3 |
+| 5 | 5 |
+| 1 | |
+
+**60 = 2² · 3 · 5**
+
+### Cómo sacar el M.C.M. y el M.C.D.
+
+<div class="tip">💡 <b>¿Cuándo uso el M.C.M.?</b> Es el número más chico que es múltiplo de todos. Se usa en problemas donde hay que encontrar <b>el momento en que se vuelven a juntar</b> cosas que se repiten: buses, aviones, corredores en una pista, gotas de agua, alarmas. También para sumar fracciones.<br><br><b>¿Cuándo uso el M.C.D.?</b> Es el número <b>más grande que divide a todos</b>. Se usa para <b>recortar o repartir en partes iguales del mayor tamaño posible, sin que sobre nada</b>. Ejemplo: cortar dos telas de 24 m y 32 m en lienzos iguales lo más largos posible → M.C.D.(24, 32) = 8 m. También para simplificar fracciones.</div>
+
+**Método de la tabla (sirve para ambos):** se dividen los números al mismo tiempo por primos.
+
+Ejemplo con 12 y 18:
+
+| 12 | 18 | Primo | ¿Divide a los dos? |
+|----|----|-------|--------------------|
+| 12 | 18 | 2 | Sí ✔ |
+| 6 | 9 | 2 | No (solo al 6) |
+| 3 | 9 | 3 | Sí ✔ |
+| 1 | 3 | 3 | No (solo al 3) |
+| 1 | 1 | | |
+
+- **M.C.M.** = producto de **todos** los primos de la columna: 2 · 2 · 3 · 3 = **36**
+- **M.C.D.** = producto solo de los primos que dividieron **a los dos a la vez** (✔): 2 · 3 = **6**
+
+**Ojo con la columna del M.C.D.:** solo cuentan las filas donde el primo divide a **todos los números a la vez**. Si en una fila divide solo a uno, ese primo entra al M.C.M. pero no al M.C.D.
+
+**Problema tipo PAES:** un bus pasa cada 12 minutos y otro cada 18. Si salen juntos a las 8:00, ¿cuándo vuelven a coincidir? → M.C.M.(12, 18) = 36 → a las **8:36**.
+
+### Reglas de divisibilidad (extra, ahorran tiempo)
+
+| Un número es divisible por… | Si… | Ejemplo |
+|-----------------------------|-----|---------|
+| 2 | termina en cifra par (el 0 es par) | 548, 730 |
+| 3 | la suma de sus cifras es múltiplo de 3 | 723 → 7+2+3 = 12 |
+| 4 | sus dos últimas cifras forman un múltiplo de 4 | 1.316 → 16 |
+| 5 | termina en 0 o 5 | 735 |
+| 6 | es divisible por 2 y por 3 a la vez | 522 |
+| 8 | sus tres últimas cifras forman un múltiplo de 8 (o son 000) | 5.120 → 120 |
+| 9 | la suma de sus cifras es múltiplo de 9 | 4.518 → 18 |
+| 10 | termina en 0 | 340 |
+| 12 | es divisible por 3 y por 4 a la vez (cumple ambas reglas) | 324 |
 
 ### Síntesis PAES
-✅ Valor absoluto = distancia al 0, siempre positivo
-✅ Signos iguales al multiplicar/dividir → resultado positivo
-✅ Signos distintos → resultado negativo
-✅ Entre negativos, mayor el de menor valor absoluto`,
+✅ Orden: paréntesis → potencias → multiplicación/división → suma/resta
+✅ Signos iguales al multiplicar o dividir → positivo; distintos → negativo
+✅ Entre negativos, es mayor el de menor valor absoluto
+✅ M.C.M. → "¿cuándo coinciden?" · M.C.D. → "repartir en partes iguales"
+✅ El 1 no es primo; el 2 es el único primo par`,
 
 "Potencias y raíces": `## Potencias y Raíces
 
-### Definición de Potencia
-Una potencia es una multiplicación abreviada: **aⁿ = a × a × a × ... × a** (n veces)
+### Definición de potencia
+**aⁿ = a · a · a · … · a** (n veces). a es la **base** y n el **exponente**.
+- 2³ = 2 · 2 · 2 = 8
+- (−3)² = (−3) · (−3) = 9
+- −3² = −(3 · 3) = −9 (¡ojo con el paréntesis!)
 
-- **Base (a)**: número que se multiplica
-- **Exponente (n)**: cantidad de veces que se multiplica
-
-Ejemplos:
-- 2³ = 2 × 2 × 2 = 8
-- 5² = 5 × 5 = 25
-- (-3)² = (-3) × (-3) = 9
-- -3² = -(3 × 3) = -9 (¡atención al paréntesis!)
-
-### Propiedades de las Potencias
+### Propiedades de las potencias
 
 | Propiedad | Fórmula | Ejemplo |
 |-----------|---------|---------|
-| Multiplicación igual base | aᵐ × aⁿ = aᵐ⁺ⁿ | 2³ × 2⁴ = 2⁷ = 128 |
-| División igual base | aᵐ ÷ aⁿ = aᵐ⁻ⁿ | 3⁵ ÷ 3² = 3³ = 27 |
-| Potencia de potencia | (aᵐ)ⁿ = aᵐˣⁿ | (2³)² = 2⁶ = 64 |
-| Potencia de un producto | (a×b)ⁿ = aⁿ × bⁿ | (2×3)² = 2² × 3² = 36 |
-| Potencia de un cociente | (a/b)ⁿ = aⁿ/bⁿ | (4/2)³ = 4³/2³ = 8 |
-| Exponente 0 | a⁰ = 1 (a≠0) | 5⁰ = 1 |
-| Exponente negativo | a⁻ⁿ = 1/aⁿ | 2⁻³ = 1/2³ = 1/8 |
-| Exponente 1 | a¹ = a | 7¹ = 7 |
+| Multiplicación de igual base | aᵐ · aⁿ = aᵐ⁺ⁿ | 2³ · 2⁴ = 2⁷ = 128 |
+| División de igual base | aᵐ ÷ aⁿ = aᵐ⁻ⁿ | 3⁵ ÷ 3² = 3³ = 27 |
+| Potencia de potencia | (aᵐ)ⁿ = aᵐ·ⁿ | (2³)² = 2⁶ = 64 |
+| Potencia de un producto | (a · b)ⁿ = aⁿ · bⁿ | (2 · 3)² = 4 · 9 = 36 |
+| Potencia de un cociente | (a/b)ⁿ = aⁿ/bⁿ | (2/3)² = 4/9 |
+| Multiplicación de igual exponente | aⁿ · bⁿ = (a · b)ⁿ | 2³ · 5³ = 10³ = 1.000 |
+| Exponente 0 | a⁰ = 1 (a ≠ 0) | 5⁰ = 1 |
+| Exponente negativo | a⁻ⁿ = 1/aⁿ | 2⁻³ = 1/8 |
+| Fracción con exponente negativo | (a/b)⁻ⁿ = (b/a)ⁿ | (2/3)⁻² = 9/4 |
+| **Separar un factor** | **aⁿ⁺¹ = aⁿ · a** | 2ⁿ⁺¹ = 2ⁿ · 2 |
+
+La última es clave para simplificar expresiones como **2ⁿ⁺¹ + 2ⁿ = 2ⁿ · 2 + 2ⁿ = 2ⁿ(2 + 1) = 3 · 2ⁿ**.
+
+<div class="alerta grande">🔑 BUSCO BASES IGUALES O EXPONENTES IGUALES. NADA MÁS.<br><span>Las propiedades solo funcionan si las bases son iguales o los exponentes son iguales. Si no, primero transforma (por ejemplo, 4 = 2², 8 = 2³, 27 = 3³).</span></div>
+
+### El signo de una potencia
+- **Base positiva** → resultado siempre **positivo**.
+- **Base negativa con exponente par** → **positivo**: (−2)⁴ = 16
+- **Base negativa con exponente impar** → **negativo**: (−2)³ = −8
+- Sin paréntesis, el signo menos **no** está elevado: −2⁴ = −16
+
+### Ecuaciones exponenciales
+La incógnita está en el exponente. El método: **escribir ambos lados con la misma base e igualar los exponentes**.
+
+**Ejemplo 1:** 2ˣ = 32 → 2ˣ = 2⁵ → **x = 5**
+
+**Ejemplo 2:** 9ˣ⁺¹ = 27
+1. Base común 3: 9 = 3² y 27 = 3³
+2. (3²)ˣ⁺¹ = 3³ → 3²ˣ⁺² = 3³
+3. Igualo exponentes: 2x + 2 = 3 → **x = 1/2**
+
+**Ejemplo 3:** (1/4)ˣ = 16 → (2⁻²)ˣ = 2⁴ → −2x = 4 → **x = −2**
+
+---
 
 ### Raíces
-La raíz es la operación inversa de la potencia:
-- **Raíz cuadrada**: √a = a^(1/2)
-- **Raíz cúbica**: ∛a = a^(1/3)
-- **Raíz n-ésima**: ⁿ√a = a^(1/n)
+La raíz es la operación inversa de la potencia: ⁿ√a = b porque bⁿ = a. Y se puede escribir como potencia de exponente fraccionario: **ⁿ√aᵐ = aᵐ/ⁿ**.
 
-#### Propiedades de las Raíces
-- √(a × b) = √a × √b
-- √(a/b) = √a / √b
-- (√a)² = a
-- √a² = |a|
+### Propiedades de las raíces
+
+| Propiedad | Fórmula | Ejemplo |
+|-----------|---------|---------|
+| Raíz de un producto | ⁿ√(a · b) = ⁿ√a · ⁿ√b | √(4 · 9) = 2 · 3 = 6 |
+| Raíz de un cociente | ⁿ√(a/b) = ⁿ√a / ⁿ√b | √(25/4) = 5/2 |
+| Raíz de una raíz | ᵐ√(ⁿ√a) = ᵐ·ⁿ√a | √(∛64) = ⁶√64 = 2 |
+| Potencia de una raíz | (ⁿ√a)ᵐ = ⁿ√aᵐ | (√5)² = 5 |
+| Raíz como potencia | ⁿ√aᵐ = aᵐ/ⁿ | ∛8² = 8²/³ = 4 |
+| Índice par, cantidad negativa | √(−4) **no existe** en ℝ | ∛(−8) = −2 sí existe (índice impar) |
+| Raíz cuadrada de un cuadrado | √a² = &#124;a&#124; | √(−3)² = 3 |
+| Sumar raíces | **solo si son semejantes** (mismo índice y misma cantidad subradical) | 2√3 + 5√3 = 7√3 |
+
+<div class="alerta">⚠️ √(a + b) ≠ √a + √b. Ejemplo: √(9 + 16) = √25 = 5, pero √9 + √16 = 3 + 4 = 7.</div>
+
+**Simplificar (descomponer) una raíz:** busca el mayor cuadrado perfecto que divida a la cantidad subradical.
+- √72 = √(36 · 2) = **6√2**
+- √50 + √18 = 5√2 + 3√2 = **8√2**
 
 ### Racionalización
-Eliminar raíces del denominador:
-- 1/√a = √a/a
-- 1/(√a + √b) = (√a - √b)/(a - b)
+Racionalizar es **sacar la raíz del denominador** multiplicando arriba y abajo por algo que la elimine. El valor de la fracción no cambia, porque en el fondo se multiplica por 1.
 
-### Notación Científica
-Forma: **a × 10ⁿ** donde 1 ≤ a < 10
+**Caso 1: raíz cuadrada sola abajo** → multiplica por esa misma raíz.
 
-Ejemplos:
-- 3.500.000 = 3,5 × 10⁶
-- 0,00045 = 4,5 × 10⁻⁴
+3/√5 = (3 · √5)/(√5 · √5) = **3√5 / 5**
+
+(Funciona porque √5 · √5 = 5.)
+
+**Caso 2: binomio con raíz abajo** → multiplica por el **conjugado** (el mismo binomio con el signo del medio cambiado).
+
+<div class="tip">💡 Se usa la suma por diferencia: (a + b)(a − b) = a² − b². Al elevar al cuadrado, las raíces desaparecen.</div>
+
+4/(3 − √5)
+1. Conjugado de (3 − √5) es (3 + √5).
+2. Numerador: 4(3 + √5)
+3. Denominador: (3 − √5)(3 + √5) = 3² − (√5)² = 9 − 5 = 4
+4. Resultado: 4(3 + √5)/4 = **3 + √5**
+
+**Caso 3: raíz no cuadrada** → completa el exponente hasta el índice.
+
+2/∛3 = (2 · ∛3²)/(∛3 · ∛3²) = (2 · ∛9)/∛27 = **2∛9 / 3**
+
+### Ecuaciones irracionales
+La incógnita está **dentro de una raíz**. Pasos:
+1. **Aislar** la raíz en un lado.
+2. **Elevar** ambos lados al índice de la raíz (al cuadrado si es raíz cuadrada).
+3. Resolver la ecuación que queda.
+4. **Comprobar SIEMPRE** en la ecuación original: al elevar al cuadrado pueden aparecer soluciones falsas.
+
+**Ejemplo 1:** √(x + 3) = 4 → x + 3 = 16 → **x = 13**. Compruebo: √16 = 4 ✔
+
+**Ejemplo 2:** √(2x + 1) + 1 = x
+1. Aíslo: √(2x + 1) = x − 1
+2. Elevo al cuadrado: 2x + 1 = x² − 2x + 1
+3. Ordeno: x² − 4x = 0 → x(x − 4) = 0 → x = 0 o x = 4
+4. Compruebo x = 0: √1 + 1 = 2 ≠ 0 ✘ (falsa). Compruebo x = 4: √9 + 1 = 4 ✔
+5. **Solución: x = 4**
 
 ### Síntesis PAES
-✅ Multiplicar igual base: **sumar exponentes**
-✅ Dividir igual base: **restar exponentes**
-✅ Potencia de potencia: **multiplicar exponentes**
-✅ Exponente negativo: **invertir la fracción**
-✅ a⁰ = 1 (siempre que a ≠ 0)`,
+✅ Bases iguales o exponentes iguales, nada más
+✅ aⁿ⁺¹ = aⁿ · a (sirve para factorizar)
+✅ Base negativa: exponente par → +, impar → −
+✅ Ecuación exponencial: igualar bases y luego exponentes
+✅ Racionalizar: raíz sola → misma raíz; binomio → conjugado
+✅ Ecuación irracional: aislar, elevar y COMPROBAR`,
 
 "Porcentajes": `## Porcentajes
 
-### Concepto Fundamental
-El porcentaje expresa una cantidad como fracción de 100:
-**x% = x/100**
+### Concepto fundamental
+El porcentaje expresa una cantidad como fracción de 100: **x% = x/100**. Por ejemplo, 15% = 15/100 = 0,15.
 
-### Fórmulas Básicas
+<div class="alerta grande">✖️ EL % SIEMPRE SE MULTIPLICA POR ALGO<br><span>"15%" solo no significa nada: siempre es el 15% <b>de</b> algo. 15% de 200 = 0,15 · 200 = 30.</span></div>
 
-#### Calcular el porcentaje de un número
-**x% de N = (x/100) × N**
+<div class="tip">💡 <b>"EL DE" SIEMPRE ES EL 100%.</b> En "el 20% <b>de</b> 150", el 150 es el total, o sea el 100%. Identifica primero qué va después del "de" y ese número va junto al 100% en la regla de tres.</div>
 
-Ejemplo: 25% de 80 = (25/100) × 80 = 0,25 × 80 = 20
+### Los 3 casos de cálculo de porcentaje
+Todos se resuelven con la misma regla de tres directa (el porcentaje es proporcionalidad directa).
 
-#### Aumentos porcentuales
-**Valor final = N × (1 + p/100)**
+**Caso 1: calcular el porcentaje de un número.** ¿Cuánto es el 20% de 150?
 
-Ejemplo: Aumentar $1.000 en 15%
-= 1.000 × (1 + 15/100) = 1.000 × 1,15 = $1.150
+| Cantidad | % |
+|---|---|
+| 150 | 100 |
+| x | 20 |
 
-#### Descuentos porcentuales
-**Valor final = N × (1 - p/100)**
+x = 150 · 20 / 100 = **30**. (Atajo: 0,20 · 150 = 30.)
 
-Ejemplo: Descuento de 20% sobre $500
-= 500 × (1 - 20/100) = 500 × 0,80 = $400
+**Caso 2: qué porcentaje es un número de otro.** ¿Qué porcentaje de 80 es 20?
 
-#### Variación porcentual
-**Variación % = [(Valor final - Valor inicial) / Valor inicial] × 100**
+| Cantidad | % |
+|---|---|
+| 80 | 100 |
+| 20 | x |
 
-Ejemplo: De $80 a $100
-= [(100 - 80) / 80] × 100 = (20/80) × 100 = 25%
+x = 20 · 100 / 80 = **25%**. (Atajo: parte ÷ total · 100.)
 
-### Conversiones Importantes
+**Caso 3: calcular el total conociendo una parte.** 30 es el 15% de ¿qué número?
+
+| Cantidad | % |
+|---|---|
+| x | 100 |
+| 30 | 15 |
+
+x = 30 · 100 / 15 = **200**. (Atajo: 30 ÷ 0,15 = 200.)
+
+### Aumentos y descuentos
+- **Aumento de p%**: valor final = N · (1 + p/100). Aumentar $1.000 en 15% → 1.000 · 1,15 = **$1.150**.
+- **Descuento de p%**: valor final = N · (1 − p/100). Descontar 20% a $500 → 500 · 0,80 = **$400**.
+- **Variación porcentual** = (final − inicial) / inicial · 100. De $80 a $100 → 20/80 · 100 = **25%** de aumento.
+
+<div class="alerta">⚠️ Los aumentos y descuentos sucesivos <b>no se suman</b>. Subir 20% y luego bajar 20% da N · 1,20 · 0,80 = 0,96 · N, es decir, <b>4% menos</b> que al inicio, no lo mismo.</div>
+
+### Conversiones importantes
 
 | Porcentaje | Fracción | Decimal |
-|------------|----------|---------|
-| 100% | 1/1 | 1,0 |
+|---|---|---|
+| 100% | 1 | 1 |
+| 75% | 3/4 | 0,75 |
 | 50% | 1/2 | 0,5 |
 | 25% | 1/4 | 0,25 |
 | 20% | 1/5 | 0,2 |
 | 10% | 1/10 | 0,1 |
 | 5% | 1/20 | 0,05 |
 | 1% | 1/100 | 0,01 |
-| 33,3% | 1/3 | 0,333... |
-| 75% | 3/4 | 0,75 |
 
-### Trucos de Cálculo Mental
-- **10%**: dividir por 10
-- **5%**: la mitad del 10%
-- **20%**: el doble del 10%
-- **25%**: dividir por 4
-- **50%**: dividir por 2
-- **1%**: dividir por 100
-
-### Aumentos y Descuentos Sucesivos
-¡No se suman directamente!
-
-Ejemplo: Aumento de 20% seguido de descuento de 20%
-= N × 1,20 × 0,80 = N × 0,96 = **4% menos** que el original
+### Trucos de cálculo mental
+- **10%**: dividir por 10. **5%**: la mitad del 10%. **20%**: el doble del 10%.
+- **25%**: dividir por 4. **50%**: dividir por 2. **1%**: dividir por 100.
 
 ### Síntesis PAES
-✅ x% = x/100
-✅ Aumento: multiplicar por (1 + p/100)
-✅ Descuento: multiplicar por (1 - p/100)
-✅ Variación % = (diferencia / inicial) × 100
-✅ 10% = dividir por 10 (truco rápido)`,
+✅ El % siempre multiplica a algo: x% de N = (x/100) · N
+✅ "El de" es el 100%
+✅ 3 casos, una sola regla de tres directa
+✅ Aumento: · (1 + p/100). Descuento: · (1 − p/100)
+✅ Aumentos y descuentos sucesivos se multiplican, no se suman`,
 
 "Ecuaciones de primer grado": `## Ecuaciones de Primer Grado
 
 ### Definición
-Una ecuación de primer grado tiene la forma **ax + b = c** donde:
-- x es la incógnita (variable)
-- a, b, c son constantes conocidas
-- El exponente de x es 1
+Una ecuación de primer grado tiene la forma **ax + b = c**: la incógnita x aparece con exponente 1. Resolverla es encontrar el valor de x que hace verdadera la igualdad.
 
-### Método de Resolución (Despeje)
+### Método de resolución
+**Principio**: lo que se hace en un lado se hace en el otro.
+1. Eliminar paréntesis (distribuir).
+2. Si hay fracciones, multiplicar todo por el M.C.M. de los denominadores.
+3. Juntar los términos con x a un lado y los números al otro.
+4. Despejar x dividiendo por su coeficiente.
+5. **Verificar** reemplazando en la ecuación original.
 
-**Principio fundamental**: Lo que se hace en un lado debe hacerse en el otro.
+**Ejemplo.** 2(x + 3) = 5x − 6
+- 2x + 6 = 5x − 6
+- 2x − 5x = −6 − 6
+- −3x = −12 → **x = 4**
+- Verificación: 2(7) = 14 y 5 · 4 − 6 = 14 ✓
 
-**Pasos:**
-1. Eliminar paréntesis (distribuir)
-2. Agrupar términos con x a un lado
-3. Agrupar constantes al otro lado
-4. Despejar x dividiendo
+**Con fracciones.** x/2 + x/3 = 5
+- M.C.M.(2, 3) = 6 → 3x + 2x = 30 → 5x = 30 → **x = 6**
 
-#### Ejemplo paso a paso
-Resolver: 3x + 5 = 2x + 12
+### Problemas tipo PAES
+Pasos: (1) define qué es x, (2) traduce el enunciado a una ecuación, (3) resuelve, (4) responde lo que se pregunta y verifica.
 
-1. Restar 2x en ambos lados: 3x - 2x + 5 = 12
-2. Simplificar: x + 5 = 12
-3. Restar 5 en ambos lados: x = 12 - 5
-4. **Solución: x = 7**
+#### Problemas de edades
+<div class="tip">💡 Arma una tabla: <b>hoy</b> la edad es x; <b>hace n años</b> era x − n; <b>en n años</b> será x + n. A todas las personas se les suma o resta el mismo n.</div>
 
-#### Verificación
-Sustituir en la ecuación original:
-3(7) + 5 = 2(7) + 12
-21 + 5 = 14 + 12
-26 = 26 ✓
+Ana tiene el triple de la edad de su hijo. En 10 años, tendrá el doble. ¿Qué edad tienen hoy?
 
-### Ecuaciones con Paréntesis
-Resolver: 2(x + 3) = 5x - 6
+| | Hoy | En 10 años |
+|---|---|---|
+| Hijo | x | x + 10 |
+| Ana | 3x | 3x + 10 |
 
-1. Distribuir: 2x + 6 = 5x - 6
-2. Agrupar x: 2x - 5x = -6 - 6
-3. Simplificar: -3x = -12
-4. Dividir: x = 4
+3x + 10 = 2(x + 10) → 3x + 10 = 2x + 20 → **x = 10**. El hijo tiene 10 años y Ana 30. (En 10 años: 20 y 40 ✓)
 
-### Ecuaciones con Fracciones
-**Estrategia**: Multiplicar toda la ecuación por el MCM de los denominadores.
+#### Problemas de números
+La suma de tres números consecutivos es 72. ¿Cuáles son?
+- x + (x + 1) + (x + 2) = 72 → 3x + 3 = 72 → x = 23.
+- Los números son **23, 24 y 25**.
 
-Ejemplo: x/2 + x/3 = 5
+Consecutivos pares o impares: x, x + 2, x + 4.
 
-1. MCM(2,3) = 6
-2. Multiplicar por 6: 6(x/2) + 6(x/3) = 6(5)
-3. Simplificar: 3x + 2x = 30
-4. Resolver: 5x = 30 → **x = 6**
+#### Problemas de monedas y dinero
+<div class="tip">💡 Valor total = (cantidad de monedas) · (valor de cada una), sumando cada tipo de moneda.</div>
 
-### Sistemas de Ecuaciones 2×2
+Tengo $1.800 en 25 monedas de $50 y de $100. ¿Cuántas tengo de cada una?
+- x monedas de $100 y (25 − x) monedas de $50.
+- 100x + 50(25 − x) = 1.800 → 100x + 1.250 − 50x = 1.800 → 50x = 550 → **x = 11**.
+- 11 monedas de $100 y 14 de $50. (1.100 + 700 = 1.800 ✓)
 
-#### Método de Sustitución
-1. Despejar una variable de una ecuación
-2. Sustituir en la otra ecuación
-3. Resolver y luego encontrar la otra variable
+#### Problemas de mezclas
+<div class="tip">💡 Cantidad de sustancia pura = porcentaje · volumen. La sustancia de las partes suma la sustancia de la mezcla.</div>
 
-#### Método de Reducción (Eliminación)
-1. Multiplicar ecuaciones para igualar coeficientes
-2. Sumar o restar para eliminar una variable
-3. Resolver y sustituir
+¿Cuántos litros de jugo con 20% de azúcar hay que mezclar con 10 L de jugo con 50% de azúcar para obtener una mezcla con 30%?
+- 0,20 · x + 0,50 · 10 = 0,30 · (x + 10)
+- 0,2x + 5 = 0,3x + 3 → 2 = 0,1x → **x = 20 litros**.
 
-#### Ejemplo: Sistema
-x + y = 5
-2x - y = 1
+#### Problemas de dígitos
+<div class="tip">💡 Un número de dos cifras con decenas d y unidades u vale <b>10d + u</b> (no "du"). Ejemplo: 84 = 10 · 8 + 4. Al invertir las cifras queda 10u + d.</div>
 
-**Por reducción**: Sumar las ecuaciones
-3x = 6 → x = 2
-Sustituir: 2 + y = 5 → y = 3
-**Solución: (2, 3)**
+En un número de dos cifras, la cifra de las decenas es el doble de la de las unidades, y las cifras suman 12. ¿Cuál es el número?
+- u = unidades, d = 2u. Entonces u + 2u = 12 → u = 4 y d = 8.
+- El número es **84**.
 
-### Interpretación Gráfica
-- Cada ecuación lineal es una **recta**
-- La solución del sistema es el **punto de intersección**
-- Si las rectas son **paralelas**: no hay solución
-- Si las rectas **coinciden**: infinitas soluciones
+### Sistemas de ecuaciones: sustitución y reducción
+Cuando hay dos incógnitas se necesitan dos ecuaciones. Los dos métodos más usados:
+
+#### Método de sustitución
+Se despeja una incógnita en una ecuación y se **reemplaza** en la otra.
+
+Resolver: y = 2x − 1 y 3x + y = 14
+1. La y ya está despejada: y = 2x − 1.
+2. Reemplazar en la otra: 3x + (2x − 1) = 14 → 5x − 1 = 14 → **x = 3**.
+3. Volver a la despejada: y = 2 · 3 − 1 = **5**.
+4. Solución (3, 5). Verificación: 3 · 3 + 5 = 14 ✓
+
+<div class="tip">💡 Usa sustitución cuando alguna incógnita ya está despejada o tiene coeficiente 1.</div>
+
+#### Método de reducción
+Se suman (o restan) las ecuaciones para que **una incógnita desaparezca**.
+
+Resolver: 2x + 3y = 12 y 4x − 3y = 6
+1. Los términos en y ya son opuestos (+3y y −3y). Sumando: 6x = 18 → **x = 3**.
+2. Reemplazar en la primera: 2 · 3 + 3y = 12 → 3y = 6 → **y = 2**.
+3. Solución (3, 2). Verificación: 4 · 3 − 3 · 2 = 6 ✓
+
+Si no hay opuestos, se multiplica una ecuación para crearlos. Resolver: 3x + 2y = 16 y x + y = 6
+1. Multiplicar la segunda por −2: −2x − 2y = −12.
+2. Sumar con la primera: x = **4**. Luego 4 + y = 6 → **y = 2**.
+
+**Ejemplo con dígitos.** Un número de dos cifras suma 12 en sus cifras, y al invertirlas disminuye en 36. Planteo: d + u = 12 y (10d + u) − (10u + d) = 36, o sea 9d − 9u = 36 → d − u = 4. Sumando con d + u = 12: 2d = 16 → d = 8, u = 4. El número es **84**.
 
 ### Síntesis PAES
-✅ Siempre verificar la solución
-✅ Con fracciones: multiplicar por MCM
-✅ Sistemas: sustitución o reducción
-✅ Gráficamente: solución = intersección de rectas`,
+✅ Siempre verificar la solución en la ecuación original
+✅ Con fracciones: multiplicar por el M.C.M.
+✅ Edades: tabla hoy / hace n / en n años
+✅ Dígitos: el número es 10d + u
+✅ Sustitución si algo está despejado; reducción si hay coeficientes opuestos o fáciles de igualar`,
 
 "Funciones": `## Funciones
 
 ### Definición
-Una **función** es una relación que asigna a cada elemento x del dominio **exactamente un** elemento y del codominio.
+Una **función** asigna a cada valor x de su dominio **exactamente un** valor y. Se escribe y = f(x).
+- **Dominio**: los valores que puede tomar x.
+- **Recorrido**: los valores que efectivamente toma y.
+- **Variable independiente**: x. **Variable dependiente**: y.
 
-**Notación**: f(x) = y o y = f(x)
+### Tipos de función afín
+Todas son rectas. Lo que cambia es si pasan por el origen y cuánto se inclinan.
 
-### Elementos de una Función
-- **Dominio**: valores posibles de x (entrada)
-- **Codominio**: conjunto donde están los valores de salida
-- **Recorrido (imagen)**: valores de y que efectivamente se obtienen
-- **Variable independiente**: x
-- **Variable dependiente**: y
+| Tipo | Forma | Característica |
+|---|---|---|
+| **Lineal** | f(x) = mx | Pasa por el origen (0, 0). Es proporcionalidad directa |
+| **Afín** | f(x) = mx + n, con n ≠ 0 | Corta el eje Y en (0, n), no pasa por el origen |
+| **Identidad** | f(x) = x | Caso lineal con m = 1: cada x tiene imagen igual a sí mismo |
+| **Constante** | f(x) = n | Recta horizontal: m = 0, y siempre vale n |
 
-### Función Lineal: f(x) = mx + n
+<div class="fig"><svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:320px;width:100%;height:auto"><line x1="22.0" y1="278.0" x2="22.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="22.0" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-4</text><line x1="56.5" y1="278.0" x2="56.5" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="56.5" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-3</text><line x1="91.0" y1="278.0" x2="91.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="91.0" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-2</text><line x1="125.5" y1="278.0" x2="125.5" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="125.5" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="160.0" y1="278.0" x2="160.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><line x1="194.5" y1="278.0" x2="194.5" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="194.5" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="229.0" y1="278.0" x2="229.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="229.0" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="263.5" y1="278.0" x2="263.5" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="263.5" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="298.0" y1="278.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="298.0" y="163.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="22.0" y1="278.0" x2="298.0" y2="278.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="281.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-4</text><line x1="22.0" y1="246.0" x2="298.0" y2="246.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="249.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-3</text><line x1="22.0" y1="214.0" x2="298.0" y2="214.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="217.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-2</text><line x1="22.0" y1="182.0" x2="298.0" y2="182.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="185.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-1</text><line x1="22.0" y1="150.0" x2="298.0" y2="150.0" stroke="#334155" stroke-width="0.6"/><line x1="22.0" y1="118.0" x2="298.0" y2="118.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="121.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">1</text><line x1="22.0" y1="86.0" x2="298.0" y2="86.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="89.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">2</text><line x1="22.0" y1="54.0" x2="298.0" y2="54.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="57.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">3</text><line x1="22.0" y1="22.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="154.0" y="25.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">4</text><line x1="22.0" y1="150.0" x2="298.0" y2="150.0" stroke="#94a3b8" stroke-width="1.4"/><line x1="160.0" y1="278.0" x2="160.0" y2="22.0" stroke="#94a3b8" stroke-width="1.4"/><text x="294.0" y="144.0" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="normal">x</text><text x="168.0" y="34.0" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">y</text><polyline points="91.0,278.0 92.4,275.4 93.8,272.9 95.1,270.3 96.5,267.8 97.9,265.2 99.3,262.6 100.7,260.1 102.0,257.5 103.4,255.0 104.8,252.4 106.2,249.8 107.6,247.3 108.9,244.7 110.3,242.2 111.7,239.6 113.1,237.0 114.5,234.5 115.8,231.9 117.2,229.4 118.6,226.8 120.0,224.2 121.4,221.7 122.7,219.1 124.1,216.6 125.5,214.0 126.9,211.4 128.3,208.9 129.6,206.3 131.0,203.8 132.4,201.2 133.8,198.6 135.2,196.1 136.5,193.5 137.9,191.0 139.3,188.4 140.7,185.8 142.1,183.3 143.4,180.7 144.8,178.2 146.2,175.6 147.6,173.0 149.0,170.5 150.3,167.9 151.7,165.4 153.1,162.8 154.5,160.2 155.9,157.7 157.2,155.1 158.6,152.6 160.0,150.0 161.4,147.4 162.8,144.9 164.1,142.3 165.5,139.8 166.9,137.2 168.3,134.6 169.7,132.1 171.0,129.5 172.4,127.0 173.8,124.4 175.2,121.8 176.6,119.3 177.9,116.7 179.3,114.2 180.7,111.6 182.1,109.0 183.5,106.5 184.8,103.9 186.2,101.4 187.6,98.8 189.0,96.2 190.4,93.7 191.7,91.1 193.1,88.6 194.5,86.0 195.9,83.4 197.3,80.9 198.6,78.3 200.0,75.8 201.4,73.2 202.8,70.6 204.2,68.1 205.5,65.5 206.9,63.0 208.3,60.4 209.7,57.8 211.1,55.3 212.4,52.7 213.8,50.2 215.2,47.6 216.6,45.0 218.0,42.5 219.3,39.9 220.7,37.4 222.1,34.8 223.5,32.2 224.9,29.7 226.2,27.1 227.6,24.6 229.0,22.0" fill="none" stroke="#60a5fa" stroke-width="2.5"/><polyline points="22.0,278.0 23.4,276.7 24.8,275.4 26.1,274.2 27.5,272.9 28.9,271.6 30.3,270.3 31.7,269.0 33.0,267.8 34.4,266.5 35.8,265.2 37.2,263.9 38.6,262.6 39.9,261.4 41.3,260.1 42.7,258.8 44.1,257.5 45.5,256.2 46.8,255.0 48.2,253.7 49.6,252.4 51.0,251.1 52.4,249.8 53.7,248.6 55.1,247.3 56.5,246.0 57.9,244.7 59.3,243.4 60.6,242.2 62.0,240.9 63.4,239.6 64.8,238.3 66.2,237.0 67.5,235.8 68.9,234.5 70.3,233.2 71.7,231.9 73.1,230.6 74.4,229.4 75.8,228.1 77.2,226.8 78.6,225.5 80.0,224.2 81.3,223.0 82.7,221.7 84.1,220.4 85.5,219.1 86.9,217.8 88.2,216.6 89.6,215.3 91.0,214.0 92.4,212.7 93.8,211.4 95.1,210.2 96.5,208.9 97.9,207.6 99.3,206.3 100.7,205.0 102.0,203.8 103.4,202.5 104.8,201.2 106.2,199.9 107.6,198.6 108.9,197.4 110.3,196.1 111.7,194.8 113.1,193.5 114.5,192.2 115.8,191.0 117.2,189.7 118.6,188.4 120.0,187.1 121.4,185.8 122.7,184.6 124.1,183.3 125.5,182.0 126.9,180.7 128.3,179.4 129.6,178.2 131.0,176.9 132.4,175.6 133.8,174.3 135.2,173.0 136.5,171.8 137.9,170.5 139.3,169.2 140.7,167.9 142.1,166.6 143.4,165.4 144.8,164.1 146.2,162.8 147.6,161.5 149.0,160.2 150.3,159.0 151.7,157.7 153.1,156.4 154.5,155.1 155.9,153.8 157.2,152.6 158.6,151.3 160.0,150.0 161.4,148.7 162.8,147.4 164.1,146.2 165.5,144.9 166.9,143.6 168.3,142.3 169.7,141.0 171.0,139.8 172.4,138.5 173.8,137.2 175.2,135.9 176.6,134.6 177.9,133.4 179.3,132.1 180.7,130.8 182.1,129.5 183.5,128.2 184.8,127.0 186.2,125.7 187.6,124.4 189.0,123.1 190.4,121.8 191.7,120.6 193.1,119.3 194.5,118.0 195.9,116.7 197.3,115.4 198.6,114.2 200.0,112.9 201.4,111.6 202.8,110.3 204.2,109.0 205.5,107.8 206.9,106.5 208.3,105.2 209.7,103.9 211.1,102.6 212.4,101.4 213.8,100.1 215.2,98.8 216.6,97.5 218.0,96.2 219.3,95.0 220.7,93.7 222.1,92.4 223.5,91.1 224.9,89.8 226.2,88.6 227.6,87.3 229.0,86.0 230.4,84.7 231.8,83.4 233.1,82.2 234.5,80.9 235.9,79.6 237.3,78.3 238.7,77.0 240.0,75.8 241.4,74.5 242.8,73.2 244.2,71.9 245.6,70.6 246.9,69.4 248.3,68.1 249.7,66.8 251.1,65.5 252.5,64.2 253.8,63.0 255.2,61.7 256.6,60.4 258.0,59.1 259.4,57.8 260.7,56.6 262.1,55.3 263.5,54.0 264.9,52.7 266.3,51.4 267.6,50.2 269.0,48.9 270.4,47.6 271.8,46.3 273.2,45.0 274.5,43.8 275.9,42.5 277.3,41.2 278.7,39.9 280.1,38.6 281.4,37.4 282.8,36.1 284.2,34.8 285.6,33.5 287.0,32.2 288.3,31.0 289.7,29.7 291.1,28.4 292.5,27.1 293.9,25.8 295.2,24.6 296.6,23.3 298.0,22.0" fill="none" stroke="#34d399" stroke-width="2.5"/><polyline points="22.0,150.0 23.4,149.4 24.8,148.7 26.1,148.1 27.5,147.4 28.9,146.8 30.3,146.2 31.7,145.5 33.0,144.9 34.4,144.2 35.8,143.6 37.2,143.0 38.6,142.3 39.9,141.7 41.3,141.0 42.7,140.4 44.1,139.8 45.5,139.1 46.8,138.5 48.2,137.8 49.6,137.2 51.0,136.6 52.4,135.9 53.7,135.3 55.1,134.6 56.5,134.0 57.9,133.4 59.3,132.7 60.6,132.1 62.0,131.4 63.4,130.8 64.8,130.2 66.2,129.5 67.5,128.9 68.9,128.2 70.3,127.6 71.7,127.0 73.1,126.3 74.4,125.7 75.8,125.0 77.2,124.4 78.6,123.8 80.0,123.1 81.3,122.5 82.7,121.8 84.1,121.2 85.5,120.6 86.9,119.9 88.2,119.3 89.6,118.6 91.0,118.0 92.4,117.4 93.8,116.7 95.1,116.1 96.5,115.4 97.9,114.8 99.3,114.2 100.7,113.5 102.0,112.9 103.4,112.2 104.8,111.6 106.2,111.0 107.6,110.3 108.9,109.7 110.3,109.0 111.7,108.4 113.1,107.8 114.5,107.1 115.8,106.5 117.2,105.8 118.6,105.2 120.0,104.6 121.4,103.9 122.7,103.3 124.1,102.6 125.5,102.0 126.9,101.4 128.3,100.7 129.6,100.1 131.0,99.4 132.4,98.8 133.8,98.2 135.2,97.5 136.5,96.9 137.9,96.2 139.3,95.6 140.7,95.0 142.1,94.3 143.4,93.7 144.8,93.0 146.2,92.4 147.6,91.8 149.0,91.1 150.3,90.5 151.7,89.8 153.1,89.2 154.5,88.6 155.9,87.9 157.2,87.3 158.6,86.6 160.0,86.0 161.4,85.4 162.8,84.7 164.1,84.1 165.5,83.4 166.9,82.8 168.3,82.2 169.7,81.5 171.0,80.9 172.4,80.2 173.8,79.6 175.2,79.0 176.6,78.3 177.9,77.7 179.3,77.0 180.7,76.4 182.1,75.8 183.5,75.1 184.8,74.5 186.2,73.8 187.6,73.2 189.0,72.6 190.4,71.9 191.7,71.3 193.1,70.6 194.5,70.0 195.9,69.4 197.3,68.7 198.6,68.1 200.0,67.4 201.4,66.8 202.8,66.2 204.2,65.5 205.5,64.9 206.9,64.2 208.3,63.6 209.7,63.0 211.1,62.3 212.4,61.7 213.8,61.0 215.2,60.4 216.6,59.8 218.0,59.1 219.3,58.5 220.7,57.8 222.1,57.2 223.5,56.6 224.9,55.9 226.2,55.3 227.6,54.6 229.0,54.0 230.4,53.4 231.8,52.7 233.1,52.1 234.5,51.4 235.9,50.8 237.3,50.2 238.7,49.5 240.0,48.9 241.4,48.2 242.8,47.6 244.2,47.0 245.6,46.3 246.9,45.7 248.3,45.0 249.7,44.4 251.1,43.8 252.5,43.1 253.8,42.5 255.2,41.8 256.6,41.2 258.0,40.6 259.4,39.9 260.7,39.3 262.1,38.6 263.5,38.0 264.9,37.4 266.3,36.7 267.6,36.1 269.0,35.4 270.4,34.8 271.8,34.2 273.2,33.5 274.5,32.9 275.9,32.2 277.3,31.6 278.7,31.0 280.1,30.3 281.4,29.7 282.8,29.0 284.2,28.4 285.6,27.8 287.0,27.1 288.3,26.5 289.7,25.8 291.1,25.2 292.5,24.6 293.9,23.9 295.2,23.3 296.6,22.6 298.0,22.0" fill="none" stroke="#fbbf24" stroke-width="2.5"/><polyline points="22.0,230.0 23.4,230.0 24.8,230.0 26.1,230.0 27.5,230.0 28.9,230.0 30.3,230.0 31.7,230.0 33.0,230.0 34.4,230.0 35.8,230.0 37.2,230.0 38.6,230.0 39.9,230.0 41.3,230.0 42.7,230.0 44.1,230.0 45.5,230.0 46.8,230.0 48.2,230.0 49.6,230.0 51.0,230.0 52.4,230.0 53.7,230.0 55.1,230.0 56.5,230.0 57.9,230.0 59.3,230.0 60.6,230.0 62.0,230.0 63.4,230.0 64.8,230.0 66.2,230.0 67.5,230.0 68.9,230.0 70.3,230.0 71.7,230.0 73.1,230.0 74.4,230.0 75.8,230.0 77.2,230.0 78.6,230.0 80.0,230.0 81.3,230.0 82.7,230.0 84.1,230.0 85.5,230.0 86.9,230.0 88.2,230.0 89.6,230.0 91.0,230.0 92.4,230.0 93.8,230.0 95.1,230.0 96.5,230.0 97.9,230.0 99.3,230.0 100.7,230.0 102.0,230.0 103.4,230.0 104.8,230.0 106.2,230.0 107.6,230.0 108.9,230.0 110.3,230.0 111.7,230.0 113.1,230.0 114.5,230.0 115.8,230.0 117.2,230.0 118.6,230.0 120.0,230.0 121.4,230.0 122.7,230.0 124.1,230.0 125.5,230.0 126.9,230.0 128.3,230.0 129.6,230.0 131.0,230.0 132.4,230.0 133.8,230.0 135.2,230.0 136.5,230.0 137.9,230.0 139.3,230.0 140.7,230.0 142.1,230.0 143.4,230.0 144.8,230.0 146.2,230.0 147.6,230.0 149.0,230.0 150.3,230.0 151.7,230.0 153.1,230.0 154.5,230.0 155.9,230.0 157.2,230.0 158.6,230.0 160.0,230.0 161.4,230.0 162.8,230.0 164.1,230.0 165.5,230.0 166.9,230.0 168.3,230.0 169.7,230.0 171.0,230.0 172.4,230.0 173.8,230.0 175.2,230.0 176.6,230.0 177.9,230.0 179.3,230.0 180.7,230.0 182.1,230.0 183.5,230.0 184.8,230.0 186.2,230.0 187.6,230.0 189.0,230.0 190.4,230.0 191.7,230.0 193.1,230.0 194.5,230.0 195.9,230.0 197.3,230.0 198.6,230.0 200.0,230.0 201.4,230.0 202.8,230.0 204.2,230.0 205.5,230.0 206.9,230.0 208.3,230.0 209.7,230.0 211.1,230.0 212.4,230.0 213.8,230.0 215.2,230.0 216.6,230.0 218.0,230.0 219.3,230.0 220.7,230.0 222.1,230.0 223.5,230.0 224.9,230.0 226.2,230.0 227.6,230.0 229.0,230.0 230.4,230.0 231.8,230.0 233.1,230.0 234.5,230.0 235.9,230.0 237.3,230.0 238.7,230.0 240.0,230.0 241.4,230.0 242.8,230.0 244.2,230.0 245.6,230.0 246.9,230.0 248.3,230.0 249.7,230.0 251.1,230.0 252.5,230.0 253.8,230.0 255.2,230.0 256.6,230.0 258.0,230.0 259.4,230.0 260.7,230.0 262.1,230.0 263.5,230.0 264.9,230.0 266.3,230.0 267.6,230.0 269.0,230.0 270.4,230.0 271.8,230.0 273.2,230.0 274.5,230.0 275.9,230.0 277.3,230.0 278.7,230.0 280.1,230.0 281.4,230.0 282.8,230.0 284.2,230.0 285.6,230.0 287.0,230.0 288.3,230.0 289.7,230.0 291.1,230.0 292.5,230.0 293.9,230.0 295.2,230.0 296.6,230.0 298.0,230.0" fill="none" stroke="#f472b6" stroke-width="2.5"/><text x="201.4" y="34.8" font-size="11" fill="#60a5fa" text-anchor="start" font-weight="normal">lineal y = 2x</text><text x="25.5" y="108.4" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">afín y = x/2 + 2</text><text x="235.9" y="102.0" font-size="11" fill="#34d399" text-anchor="start" font-weight="normal">identidad y = x</text><text x="25.5" y="220.4" font-size="11" fill="#f472b6" text-anchor="start" font-weight="normal">constante y = −2,5</text></svg></div>
 
-Es una recta en el plano cartesiano.
+<div class="tip">💡 <b>¿Cómo sé si una ecuación es una recta?</b> Si x e y están elevadas a 1 y <b>no se multiplican entre sí</b>, es una recta. 3x − 2y = 6 sí es recta. xy = 4, y = x², y = √x o y = 1/x no lo son.</div>
 
-- **m = pendiente**: indica inclinación
-  - m > 0: función **creciente** (sube)
-  - m < 0: función **decreciente** (baja)
-  - m = 0: función **constante** (horizontal)
-- **n = intercepto Y**: punto donde corta el eje Y (0, n)
+### Pendiente e intercepto
+En y = mx + n:
+- **m = pendiente**: cuánto sube y cuando x avanza 1. m &gt; 0 creciente, m &lt; 0 decreciente, m = 0 constante.
+- **n = coeficiente de posición**: el punto (0, n) donde corta el eje Y.
 
-#### Calcular la Pendiente
-**m = (y₂ - y₁) / (x₂ - x₁)**
+Pendiente entre dos puntos: **m = (y₂ − y₁) / (x₂ − x₁)**. Con (1, 3) y (4, 9): m = 6/3 = 2.
 
-Dados los puntos (1, 3) y (4, 9):
-m = (9 - 3) / (4 - 1) = 6/3 = 2
+### Ecuación punto-pendiente
+**y − y₁ = m(x − x₁)**
 
-#### Ecuación punto-pendiente
-**y - y₁ = m(x - x₁)**
+**¿Para qué sirve?** Para encontrar la ecuación de una recta cuando conoces **un punto (x₁, y₁) y la pendiente m**. Si te dan dos puntos, primero calculas m y después usas cualquiera de los dos puntos.
 
-### Función Cuadrática: f(x) = ax² + bx + c
+**Ejemplo 1.** Recta que pasa por (2, 3) con pendiente 4.
+- y − 3 = 4(x − 2) → y − 3 = 4x − 8 → **y = 4x − 5**.
+- Verificación: con x = 2, y = 8 − 5 = 3 ✓
 
-Su gráfico es una **parábola**.
+**Ejemplo 2.** Recta que pasa por (1, 3) y (4, 9).
+- m = (9 − 3)/(4 − 1) = 2.
+- y − 3 = 2(x − 1) → **y = 2x + 1**.
+- Verificación con el otro punto: 2 · 4 + 1 = 9 ✓
 
-- **a > 0**: parábola abre hacia **arriba** ∪ (mínimo)
-- **a < 0**: parábola abre hacia **abajo** ∩ (máximo)
+### Punto medio y distancia entre dos puntos
+Para A(x₁, y₁) y B(x₂, y₂):
 
-#### Elementos importantes
+**Punto medio**: M = ((x₁ + x₂)/2 , (y₁ + y₂)/2). Es el promedio de las x y el promedio de las y.
 
-**Vértice** (punto máximo o mínimo):
-- x_v = -b / (2a)
-- y_v = f(x_v)
+**Distancia**: d = √((x₂ − x₁)² + (y₂ − y₁)²). Es Pitágoras: los catetos son la diferencia de las x y la diferencia de las y.
 
-**Eje de simetría**: x = -b / (2a)
+**Ejemplo.** A(1, 2) y B(5, 5).
+- M = ((1 + 5)/2 , (2 + 5)/2) = **(3 ; 3,5)**
+- d = √(4² + 3²) = √(16 + 9) = √25 = **5**
 
-**Intercepto Y**: punto (0, c)
+<div class="fig"><svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:320px;width:100%;height:auto"><line x1="22.0" y1="278.0" x2="22.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="22.0" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="61.4" y1="278.0" x2="61.4" y2="22.0" stroke="#334155" stroke-width="0.6"/><line x1="100.9" y1="278.0" x2="100.9" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="100.9" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="140.3" y1="278.0" x2="140.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="140.3" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="179.7" y1="278.0" x2="179.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="179.7" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="219.1" y1="278.0" x2="219.1" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="219.1" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="258.6" y1="278.0" x2="258.6" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="258.6" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="298.0" y1="278.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="298.0" y="262.6" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="22.0" y1="278.0" x2="298.0" y2="278.0" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="281.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-1</text><line x1="22.0" y1="249.6" x2="298.0" y2="249.6" stroke="#334155" stroke-width="0.6"/><line x1="22.0" y1="221.1" x2="298.0" y2="221.1" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="224.1" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">1</text><line x1="22.0" y1="192.7" x2="298.0" y2="192.7" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="195.7" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">2</text><line x1="22.0" y1="164.2" x2="298.0" y2="164.2" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="167.2" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">3</text><line x1="22.0" y1="135.8" x2="298.0" y2="135.8" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="138.8" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">4</text><line x1="22.0" y1="107.3" x2="298.0" y2="107.3" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="110.3" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">5</text><line x1="22.0" y1="78.9" x2="298.0" y2="78.9" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="81.9" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">6</text><line x1="22.0" y1="50.4" x2="298.0" y2="50.4" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="53.4" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">7</text><line x1="22.0" y1="22.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="55.4" y="25.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">8</text><line x1="22.0" y1="249.6" x2="298.0" y2="249.6" stroke="#94a3b8" stroke-width="1.4"/><line x1="61.4" y1="278.0" x2="61.4" y2="22.0" stroke="#94a3b8" stroke-width="1.4"/><text x="294.0" y="243.6" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="normal">x</text><text x="69.4" y="34.0" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">y</text><line x1="100.9" y1="192.7" x2="258.6" y2="192.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="258.6" y1="192.7" x2="258.6" y2="107.3" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="100.9" y1="192.7" x2="258.6" y2="107.3" stroke="#60a5fa" stroke-width="2.5"/><circle cx="100.9" cy="192.7" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="94.9" y="206.7" font-size="11" fill="#fbbf24" text-anchor="end" font-weight="normal">A(1, 2)</text><circle cx="258.6" cy="107.3" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="252.6" y="99.3" font-size="11" fill="#fbbf24" text-anchor="end" font-weight="normal">B(5, 5)</text><circle cx="179.7" cy="150.0" r="4" stroke="#34d399" stroke-width="2" fill="#34d399"/><text x="171.7" y="144.0" font-size="11" fill="#34d399" text-anchor="end" font-weight="normal">M(3; 3,5)</text><text x="179.7" y="211.2" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="normal">Δx = 4</text><text x="264.5" y="152.8" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="normal">Δy = 3</text><text x="156.1" y="118.7" font-size="12" fill="#60a5fa" text-anchor="middle" font-weight="normal">d = 5</text></svg><div class="figcap">La distancia es la hipotenusa del triángulo de catetos Δx y Δy.</div></div>
 
-**Raíces (interceptos X)**: valores donde f(x) = 0
+### Traslación de funciones
+Mover el gráfico de una función sin cambiar su forma:
 
-### Fórmula General (Raíces)
-**x = [-b ± √(b² - 4ac)] / 2a**
+| Cambio | Efecto |
+|---|---|
+| f(x) + k | sube k unidades |
+| f(x) − k | baja k unidades |
+| f(x − h) | se mueve h unidades a la **derecha** |
+| f(x + h) | se mueve h unidades a la **izquierda** |
 
-### Discriminante: Δ = b² - 4ac
+<div class="alerta">⚠️ Lo de adentro del paréntesis va al revés de lo que parece: f(x − 3) se mueve a la <b>derecha</b> y f(x + 3) a la <b>izquierda</b>.</div>
 
-| Discriminante | Raíces | Gráfico |
-|---------------|--------|---------|
-| Δ > 0 | Dos raíces reales distintas | Corta eje X en 2 puntos |
-| Δ = 0 | Una raíz real (doble) | Toca eje X en 1 punto |
-| Δ < 0 | Sin raíces reales | No toca eje X |
+**Ejemplo.** g(x) = (x − 3)² + 2 es f(x) = x² movida 3 a la derecha y 2 hacia arriba. Su vértice pasa de (0, 0) a **(3, 2)**.
 
-### Ejemplo Completo
-f(x) = x² - 4x + 3
-
-1. **Coeficientes**: a=1, b=-4, c=3
-2. **Dirección**: a > 0 → abre arriba
-3. **Vértice**: x = -(-4)/(2×1) = 2
-   - y = (2)² - 4(2) + 3 = 4 - 8 + 3 = -1
-   - Vértice: (2, -1)
-4. **Raíces**: Δ = 16 - 12 = 4 > 0 (dos raíces)
-   - x = (4 ± 2)/2 → x = 3 o x = 1
+<div class="fig"><svg viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:320px;width:100%;height:auto"><line x1="22.0" y1="268.0" x2="22.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="22.0" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-3</text><line x1="52.7" y1="268.0" x2="52.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="52.7" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-2</text><line x1="83.3" y1="268.0" x2="83.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="83.3" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="114.0" y1="268.0" x2="114.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><line x1="144.7" y1="268.0" x2="144.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="144.7" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="175.3" y1="268.0" x2="175.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="175.3" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="206.0" y1="268.0" x2="206.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="206.0" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="236.7" y1="268.0" x2="236.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="236.7" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="267.3" y1="268.0" x2="267.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="267.3" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="298.0" y1="268.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="298.0" y="253.7" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="22.0" y1="268.0" x2="298.0" y2="268.0" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="271.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-1</text><line x1="22.0" y1="240.7" x2="298.0" y2="240.7" stroke="#334155" stroke-width="0.6"/><line x1="22.0" y1="213.3" x2="298.0" y2="213.3" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="216.3" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">1</text><line x1="22.0" y1="186.0" x2="298.0" y2="186.0" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="189.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">2</text><line x1="22.0" y1="158.7" x2="298.0" y2="158.7" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="161.7" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">3</text><line x1="22.0" y1="131.3" x2="298.0" y2="131.3" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="134.3" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">4</text><line x1="22.0" y1="104.0" x2="298.0" y2="104.0" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="107.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">5</text><line x1="22.0" y1="76.7" x2="298.0" y2="76.7" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="79.7" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">6</text><line x1="22.0" y1="49.3" x2="298.0" y2="49.3" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="52.3" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">7</text><line x1="22.0" y1="22.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="108.0" y="25.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">8</text><line x1="22.0" y1="240.7" x2="298.0" y2="240.7" stroke="#94a3b8" stroke-width="1.4"/><line x1="114.0" y1="268.0" x2="114.0" y2="22.0" stroke="#94a3b8" stroke-width="1.4"/><text x="294.0" y="234.7" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="normal">x</text><text x="122.0" y="34.0" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">y</text><polyline points="27.5,23.3 28.9,30.2 30.3,37.0 31.7,43.6 33.0,50.2 34.4,56.6 35.8,62.9 37.2,69.1 38.6,75.3 39.9,81.3 41.3,87.1 42.7,92.9 44.1,98.6 45.5,104.1 46.8,109.6 48.2,114.9 49.6,120.1 51.0,125.2 52.4,130.2 53.7,135.1 55.1,139.9 56.5,144.6 57.9,149.1 59.3,153.6 60.6,157.9 62.0,162.1 63.4,166.3 64.8,170.3 66.2,174.1 67.5,177.9 68.9,181.6 70.3,185.2 71.7,188.6 73.1,192.0 74.4,195.2 75.8,198.3 77.2,201.3 78.6,204.2 80.0,207.0 81.3,209.7 82.7,212.2 84.1,214.7 85.5,217.0 86.9,219.3 88.2,221.4 89.6,223.4 91.0,225.3 92.4,227.1 93.8,228.8 95.1,230.3 96.5,231.8 97.9,233.1 99.3,234.4 100.7,235.5 102.0,236.5 103.4,237.4 104.8,238.2 106.2,238.9 107.6,239.5 108.9,239.9 110.3,240.3 111.7,240.5 113.1,240.6 114.5,240.7 115.8,240.6 117.2,240.4 118.6,240.1 120.0,239.6 121.4,239.1 122.7,238.4 124.1,237.7 125.5,236.8 126.9,235.8 128.3,234.8 129.6,233.6 131.0,232.2 132.4,230.8 133.8,229.3 135.2,227.7 136.5,225.9 137.9,224.0 139.3,222.1 140.7,220.0 142.1,217.8 143.4,215.5 144.8,213.1 146.2,210.5 147.6,207.9 149.0,205.1 150.3,202.3 151.7,199.3 153.1,196.2 154.5,193.0 155.9,189.7 157.2,186.3 158.6,182.8 160.0,179.2 161.4,175.4 162.8,171.6 164.1,167.6 165.5,163.5 166.9,159.3 168.3,155.0 169.7,150.6 171.0,146.1 172.4,141.5 173.8,136.7 175.2,131.9 176.6,126.9 177.9,121.8 179.3,116.7 180.7,111.4 182.1,106.0 183.5,100.4 184.8,94.8 186.2,89.1 187.6,83.2 189.0,77.3 190.4,71.2 191.7,65.0 193.1,58.7 194.5,52.3 195.9,45.8 197.3,39.2 198.6,32.5 200.0,25.6" fill="none" stroke="#60a5fa" stroke-width="2.5"/><polyline points="131.0,22.6 132.4,28.6 133.8,34.4 135.2,40.1 136.5,45.8 137.9,51.3 139.3,56.7 140.7,62.0 142.1,67.2 143.4,72.2 144.8,77.2 146.2,82.1 147.6,86.8 149.0,91.4 150.3,96.0 151.7,100.4 153.1,104.7 154.5,108.9 155.9,112.9 157.2,116.9 158.6,120.8 160.0,124.5 161.4,128.1 162.8,131.7 164.1,135.1 165.5,138.4 166.9,141.6 168.3,144.6 169.7,147.6 171.0,150.5 172.4,153.2 173.8,155.9 175.2,158.4 176.6,160.8 177.9,163.1 179.3,165.3 180.7,167.4 182.1,169.4 183.5,171.2 184.8,173.0 186.2,174.6 187.6,176.2 189.0,177.6 190.4,178.9 191.7,180.1 193.1,181.2 194.5,182.2 195.9,183.0 197.3,183.8 198.6,184.4 200.0,185.0 201.4,185.4 202.8,185.7 204.2,185.9 205.5,186.0 206.9,186.0 208.3,185.8 209.7,185.6 211.1,185.3 212.4,184.8 213.8,184.2 215.2,183.5 216.6,182.7 218.0,181.8 219.3,180.8 220.7,179.7 222.1,178.5 223.5,177.1 224.9,175.7 226.2,174.1 227.6,172.4 229.0,170.6 230.4,168.7 231.8,166.7 233.1,164.6 234.5,162.4 235.9,160.0 237.3,157.6 238.7,155.0 240.0,152.3 241.4,149.5 242.8,146.6 244.2,143.6 245.6,140.5 246.9,137.3 248.3,133.9 249.7,130.5 251.1,126.9 252.5,123.3 253.8,119.5 255.2,115.6 256.6,111.6 258.0,107.5 259.4,103.2 260.7,98.9 262.1,94.5 263.5,89.9 264.9,85.2 266.3,80.5 267.6,75.6 269.0,70.6 270.4,65.5 271.8,60.2 273.2,54.9 274.5,49.5 275.9,43.9 277.3,38.2 278.7,32.5 280.1,26.6" fill="none" stroke="#fbbf24" stroke-width="2.5"/><circle cx="114.0" cy="240.7" r="4" stroke="#60a5fa" stroke-width="2" fill="#60a5fa"/><text x="120.0" y="254.7" font-size="11" fill="#60a5fa" text-anchor="start" font-weight="normal">(0, 0)</text><circle cx="206.0" cy="186.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="214.0" y="190.0" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">(3, 2)</text><text x="25.1" y="43.9" font-size="11" fill="#60a5fa" text-anchor="start" font-weight="normal">f(x) = x²</text><text x="224.4" y="43.9" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">g(x) = (x − 3)² + 2</text></svg><div class="figcap">g se obtiene moviendo f 3 a la derecha y 2 hacia arriba.</div></div>
 
 ### Síntesis PAES
-✅ Función lineal: m = pendiente, n = intercepto
-✅ m > 0 creciente, m < 0 decreciente
-✅ Cuadrática: vértice en x = -b/2a
-✅ Discriminante determina cantidad de raíces`,
+✅ Lineal y = mx pasa por el origen; afín y = mx + n no
+✅ Identidad y = x; constante y = n (horizontal)
+✅ x e y a la 1 y sin multiplicarse → recta
+✅ Punto-pendiente: con un punto y m sacas la ecuación
+✅ Punto medio = promedios; distancia = Pitágoras
+✅ f(x − h) va a la derecha, f(x + h) a la izquierda
+✅ La función cuadrática tiene su propio resumen`,
 
 "Geometría": `## Geometría
 
 ### Ángulos
 
-#### Clasificación por medida
 | Tipo | Medida |
-|------|--------|
-| Agudo | 0° < α < 90° |
-| Recto | α = 90° |
-| Obtuso | 90° < α < 180° |
-| Llano | α = 180° |
-| Cóncavo | 180° < α < 360° |
-| Completo | α = 360° |
+|---|---|
+| Agudo | entre 0° y 90° |
+| Recto | 90° |
+| Obtuso | entre 90° y 180° |
+| Llano | 180° |
+| Cóncavo (o reflejo) | entre 180° y 360° |
+| Completo | 360° |
 
-#### Relaciones entre ángulos
-- **Complementarios**: suman 90°
-- **Suplementarios**: suman 180°
-- **Opuestos por el vértice**: son iguales
+<div class="fig"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:520px;width:100%;height:auto"><line x1="30.0" y1="120.0" x2="140.0" y2="120.0" stroke="#e2e8f0" stroke-width="2"/><line x1="30.0" y1="120.0" x2="30.0" y2="20.0" stroke="#e2e8f0" stroke-width="2"/><line x1="30.0" y1="120.0" x2="107.8" y2="65.5" stroke="#fbbf24" stroke-width="2"/><rect x="30" y="108" width="12" height="12" fill="none" stroke="#94a3b8"/><text x="90.0" y="108.0" font-size="12" fill="#fbbf24" text-anchor="middle" font-weight="normal">35°</text><text x="52.0" y="65.0" font-size="12" fill="#34d399" text-anchor="middle" font-weight="normal">55°</text><text x="85.0" y="142.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">Complementarios: 90°</text><line x1="165.0" y1="110.0" x2="345.0" y2="110.0" stroke="#e2e8f0" stroke-width="2"/><line x1="255.0" y1="110.0" x2="203.6" y2="48.7" stroke="#fbbf24" stroke-width="2"/><text x="287.0" y="96.0" font-size="12" fill="#fbbf24" text-anchor="middle" font-weight="normal">130°</text><text x="203.0" y="100.0" font-size="12" fill="#34d399" text-anchor="middle" font-weight="normal">50°</text><text x="255.0" y="142.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">Suplementarios: 180°</text><line x1="384.4" y1="105.0" x2="505.6" y2="35.0" stroke="#e2e8f0" stroke-width="2"/><line x1="384.4" y1="35.0" x2="505.6" y2="105.0" stroke="#e2e8f0" stroke-width="2"/><text x="479.0" y="75.0" font-size="14" fill="#fbbf24" text-anchor="middle" font-weight="normal">α</text><text x="411.0" y="75.0" font-size="14" fill="#fbbf24" text-anchor="middle" font-weight="normal">α</text><text x="445.0" y="48.0" font-size="14" fill="#34d399" text-anchor="middle" font-weight="normal">β</text><text x="445.0" y="102.0" font-size="14" fill="#34d399" text-anchor="middle" font-weight="normal">β</text><text x="445.0" y="142.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">Opuestos por el vértice</text></svg></div>
+
+- **Complementarios**: suman 90°. El complemento de x es 90° − x.
+- **Suplementarios**: suman 180°. El suplemento de x es 180° − x.
+- **Opuestos por el vértice**: son iguales.
+
+<div class="tip">💡 La <b>C</b> va antes que la <b>S</b>, igual que 90 va antes que 180: <b>C</b>omplemento 90°, <b>S</b>uplemento 180°.</div>
 
 ### Triángulos
-
-#### Suma de ángulos interiores = 180°
-
-#### Clasificación por lados
-- **Equilátero**: 3 lados iguales (3 ángulos de 60°)
-- **Isósceles**: 2 lados iguales
-- **Escaleno**: todos los lados diferentes
-
-#### Clasificación por ángulos
-- **Acutángulo**: 3 ángulos agudos
-- **Rectángulo**: 1 ángulo recto (90°)
-- **Obtusángulo**: 1 ángulo obtuso
+- La **suma de los ángulos interiores es 180°**.
+- Un **ángulo exterior** es igual a la suma de los dos interiores no adyacentes.
+- Por lados: **equilátero** (3 iguales, ángulos de 60°), **isósceles** (2 iguales), **escaleno** (todos distintos).
+- Por ángulos: **acutángulo** (3 agudos), **rectángulo** (uno de 90°), **obtusángulo** (uno obtuso).
 
 ### Teorema de Pitágoras
-En un triángulo rectángulo:
-**a² + b² = c²**
+Solo en triángulos rectángulos: **a² + b² = c²**, donde c es la **hipotenusa** (frente al ángulo recto) y a, b son los **catetos**.
 
-Donde c es la hipotenusa (lado mayor, opuesto al ángulo recto) y a, b son los catetos.
+<div class="fig"><svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:300px;width:100%;height:auto"><polygon points="40,170 240,170 40,20" fill="#1e3a8a55" stroke="#60a5fa" stroke-width="2"/><rect x="40" y="156" width="14" height="14" fill="none" stroke="#94a3b8"/><text x="140.0" y="190.0" font-size="13" fill="#34d399" text-anchor="middle" font-weight="normal">cateto b = 4</text><text x="30.0" y="100.0" font-size="13" fill="#34d399" text-anchor="end" font-weight="normal">a = 3</text><text x="155.0" y="85.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="normal">hipotenusa c = 5</text><text x="150.0" y="14.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">3² + 4² = 9 + 16 = 25 = 5²</text></svg><div class="figcap">La hipotenusa está frente al ángulo recto y es el lado más largo.</div></div>
 
-**Ternas pitagóricas comunes**: 3-4-5, 5-12-13, 8-15-17, 7-24-25
+**Ejemplo.** Catetos 6 y 8 → c² = 36 + 64 = 100 → c = **10**.
 
-### Perímetros y Áreas
+**Ternas pitagóricas comunes**: 3-4-5, 5-12-13, 8-15-17, 7-24-25 (y sus múltiplos, como 6-8-10).
+
+### Perímetros y áreas
+El **perímetro** es la suma de los lados (el borde). El **área** es la superficie (lo de adentro).
+
+<div class="fig"><svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:560px;width:100%;height:auto"><polygon points="20,130 140,130 95,40" fill="#1e3a8a55" stroke="#60a5fa" stroke-width="2"/><line x1="95.0" y1="40.0" x2="95.0" y2="130.0" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="95" y="120" width="10" height="10" fill="none" stroke="#94a3b8"/><text x="80.0" y="145.0" font-size="13" fill="#34d399" text-anchor="middle" font-weight="normal">b</text><text x="102.0" y="90.0" font-size="13" fill="#f472b6" text-anchor="start" font-weight="normal">h</text><text x="80.0" y="165.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">A = b·h / 2</text><polygon points="170,130 300,130 270,50 205,50" fill="#1e3a8a55" stroke="#60a5fa" stroke-width="2"/><line x1="235.0" y1="50.0" x2="235.0" y2="130.0" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 3"/><text x="235.0" y="145.0" font-size="13" fill="#34d399" text-anchor="middle" font-weight="normal">B</text><text x="237.0" y="44.0" font-size="13" fill="#34d399" text-anchor="middle" font-weight="normal">b</text><text x="241.0" y="95.0" font-size="13" fill="#f472b6" text-anchor="start" font-weight="normal">h</text><text x="235.0" y="165.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">A = (B + b)·h / 2</text><polygon points="385,35 430,85 385,135 340,85" fill="#1e3a8a55" stroke="#60a5fa" stroke-width="2"/><line x1="340.0" y1="85.0" x2="430.0" y2="85.0" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="385.0" y1="35.0" x2="385.0" y2="135.0" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/><text x="407.0" y="80.0" font-size="13" fill="#f472b6" text-anchor="middle" font-weight="normal">d</text><text x="393.0" y="60.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="normal">D</text><text x="385.0" y="165.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">A = D·d / 2</text><circle cx="500" cy="85" r="45" fill="#1e3a8a55" stroke="#60a5fa" stroke-width="2"/><line x1="500.0" y1="85.0" x2="545.0" y2="85.0" stroke="#fbbf24" stroke-width="2"/><circle cx="500.0" cy="85.0" r="2" stroke="#e2e8f0" stroke-width="2" fill="#e2e8f0"/><text x="522.0" y="79.0" font-size="13" fill="#fbbf24" text-anchor="middle" font-weight="normal">r</text><text x="500.0" y="165.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">A = πr², P = 2πr</text></svg></div>
 
 | Figura | Perímetro | Área |
-|--------|-----------|------|
-| **Triángulo** | P = a + b + c | A = (b × h) / 2 |
-| **Cuadrado** | P = 4L | A = L² |
-| **Rectángulo** | P = 2L + 2a | A = L × a |
-| **Rombo** | P = 4L | A = (D × d) / 2 |
-| **Paralelogramo** | P = 2a + 2b | A = b × h |
-| **Trapecio** | P = suma lados | A = [(B + b) × h] / 2 |
-| **Círculo** | P = 2πr | A = πr² |
+|---|---|---|
+| Triángulo | a + b + c | b · h / 2 |
+| Cuadrado | 4L | L² |
+| Rectángulo | 2L + 2a | L · a |
+| Rombo | 4L | D · d / 2 |
+| Paralelogramo | 2a + 2b | b · h |
+| Trapecio | suma de lados | (B + b) · h / 2 |
+| Círculo | 2πr | πr² |
+
+<div class="alerta">⚠️ La altura h siempre es <b>perpendicular</b> a la base (forma 90°), no es el lado inclinado.</div>
 
 ### Cuadriláteros
 
 | Cuadrilátero | Lados | Ángulos | Diagonales |
-|--------------|-------|---------|------------|
-| **Cuadrado** | 4 iguales | 4 rectos | Iguales, perpendiculares |
-| **Rectángulo** | Opuestos iguales | 4 rectos | Iguales |
-| **Rombo** | 4 iguales | Opuestos iguales | Perpendiculares |
-| **Paralelogramo** | Opuestos iguales y paralelos | Opuestos iguales | Se bisecan |
-| **Trapecio** | 1 par paralelo | Variables | Variables |
+|---|---|---|---|
+| Cuadrado | 4 iguales | 4 rectos | Iguales y perpendiculares |
+| Rectángulo | Opuestos iguales | 4 rectos | Iguales |
+| Rombo | 4 iguales | Opuestos iguales | Perpendiculares |
+| Paralelogramo | Opuestos iguales y paralelos | Opuestos iguales | Se dimidian |
+| Trapecio | Un par de lados paralelos | Variables | Variables |
+
+La suma de los ángulos interiores de cualquier cuadrilátero es 360°. En un polígono de n lados es **(n − 2) · 180°**.
 
 ### Teorema de Tales
-Si dos rectas son cortadas por rectas paralelas, los segmentos correspondientes son proporcionales.
+Si dos rectas que se cortan son atravesadas por rectas **paralelas**, los segmentos que se forman son **proporcionales**.
+
+<div class="fig"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:320px;width:100%;height:auto"><line x1="20.0" y1="180.0" x2="300.0" y2="20.0" stroke="#e2e8f0" stroke-width="2"/><line x1="20.0" y1="180.0" x2="300.0" y2="180.0" stroke="#e2e8f0" stroke-width="2"/><line x1="130.0" y1="117.0" x2="130.0" y2="180.0" stroke="#fbbf24" stroke-width="2"/><line x1="250.0" y1="49.0" x2="250.0" y2="180.0" stroke="#fbbf24" stroke-width="2"/><text x="75.0" y="140.0" font-size="13" fill="#34d399" text-anchor="middle" font-weight="normal">a</text><text x="190.0" y="75.0" font-size="13" fill="#34d399" text-anchor="middle" font-weight="normal">b</text><text x="75.0" y="195.0" font-size="13" fill="#f472b6" text-anchor="middle" font-weight="normal">c</text><text x="190.0" y="195.0" font-size="13" fill="#f472b6" text-anchor="middle" font-weight="normal">d</text><text x="140.0" y="150.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="normal">L₁</text><text x="258.0" y="120.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="normal">L₂</text><text x="160.0" y="14.0" font-size="13" fill="#e2e8f0" text-anchor="middle" font-weight="normal">L₁ ∥ L₂  ⟹  a/b = c/d</text></svg></div>
+
+**Ejemplo.** Si a = 4, b = 6 y c = 6, entonces 4/6 = 6/d → d = **9**.
 
 ### Síntesis PAES
-✅ Suma ángulos triángulo = 180°
-✅ Pitágoras: a² + b² = c² (solo rectángulos)
-✅ Área triángulo = (base × altura) / 2
-✅ Área círculo = πr²`,
+✅ Ángulos del triángulo suman 180°; del cuadrilátero, 360°
+✅ Pitágoras: a² + b² = c², solo en triángulos rectángulos
+✅ Área del triángulo = base · altura / 2 (altura perpendicular)
+✅ Área del círculo = πr²; perímetro = 2πr
+✅ Tales: paralelas → segmentos proporcionales`,
 
 "Probabilidad y estadística": `## Probabilidad y Estadística
 
@@ -4431,332 +4603,447 @@ Mecanismo de autorregulación hormonal:
 "Números racionales": `## Números Racionales (ℚ)
 
 ### Definición
-**ℚ = {a/b : a,b ∈ ℤ, b ≠ 0}**
+**ℚ = { a/b : a, b ∈ ℤ, b ≠ 0 }**
 
-Todo número que puede escribirse como fracción.
+Es todo número que se puede escribir como fracción: enteros (5 = 5/1), fracciones (2/3) y decimales finitos o periódicos.
 
-Incluye:
-- Enteros: 5 = 5/1, -3 = -3/1
-- Fracciones: 2/3, -7/4
+<div class="alerta grande">🚫 EL CERO NUNCA VA ABAJO EN UNA FRACCIÓN<br><span>a/0 no existe: está <b>indefinido</b>. (En cambio, 0/a = 0 sin problema.)</span></div>
+
+### Fracción propia e impropia
+- **Propia**: el numerador es **menor** que el denominador, vale menos que 1. Ej: 3/5.
+- **Impropia**: el numerador es **mayor o igual** que el denominador, vale 1 o más. Ej: 7/4.
+- Una impropia se puede escribir como **número mixto**: 7/4 = 1 ¾ (porque 7 ÷ 4 = 1 y sobran 3).
+
+### Fracciones equivalentes y producto cruzado
+Dos fracciones son **equivalentes** si representan la misma cantidad. Se comprueba **multiplicando en cruz**:
+
+<div class="fig"><svg viewBox="0 0 320 120" width="320" height="120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="60" y="45" font-size="30" fill="#e2e8f0" text-anchor="middle">1</text><line x1="40" y1="55" x2="80" y2="55" stroke="#e2e8f0" stroke-width="2"/><text x="60" y="88" font-size="30" fill="#e2e8f0" text-anchor="middle">2</text><text x="120" y="68" font-size="30" fill="#e2e8f0" text-anchor="middle">=</text><text x="180" y="45" font-size="30" fill="#e2e8f0" text-anchor="middle">2</text><line x1="160" y1="55" x2="200" y2="55" stroke="#e2e8f0" stroke-width="2"/><text x="180" y="88" font-size="30" fill="#e2e8f0" text-anchor="middle">4</text><line x1="72" y1="35" x2="168" y2="80" stroke="#fbbf24" stroke-width="2.5"/><line x1="72" y1="80" x2="168" y2="35" stroke="#34d399" stroke-width="2.5"/><text x="215" y="40" font-size="16" fill="#34d399">2 · 2 = 4</text><text x="215" y="90" font-size="16" fill="#fbbf24">1 · 4 = 4</text></svg></div>
+
+**1/2 = 2/4 porque 1 · 4 = 2 · 2** (ambos dan 4). Si los productos cruzados son iguales, las fracciones son equivalentes.
+
+También sirve para **comparar**: ¿3/4 o 5/7? → 3 · 7 = 21 y 4 · 5 = 20. Como 21 > 20, **3/4 > 5/7** (el lado con el producto mayor es la fracción mayor, multiplicando cada numerador por el denominador de la otra).
+
+### Propiedades de las operaciones en ℚ
+- **Conmutativa**: a/b + c/d = c/d + a/b y lo mismo con la multiplicación.
+- **Asociativa**: se pueden agrupar sumandos o factores como se quiera.
+- **Distributiva**: a/b · (c/d + e/f) = a/b · c/d + a/b · e/f.
+- **Neutro**: sumar 0 o multiplicar por 1 no cambia la fracción.
+- **Inverso aditivo**: a/b + (−a/b) = 0.
+- **Inverso multiplicativo (recíproco)**: a/b · b/a = 1. Por eso **dividir es multiplicar por el recíproco**.
+- **Densidad**: entre dos racionales siempre hay otro (por ejemplo, su promedio).
+
+### Propiedades de los signos y del cero en una fracción
+Con a, b, n enteros:
+
+| Propiedad | Ejemplo |
+|-----------|---------|
+| −a/−b = a/b (dos menos se anulan) | −3/−4 = 3/4 |
+| −a/b = a/−b = −(a/b) (el signo puede ir en cualquier lugar) | −3/4 = 3/−4 |
+| na/nb = a/b, con n ≠ 0 (amplificar o simplificar) | 6/8 = 3/4 |
+| 0/b = 0, con b ≠ 0 | 0/7 = 0 |
+| b/0 no está definido (indefinido) | 5/0 no existe |
+| 0/0 es indeterminado | — |
+
+<div class="tip">💡 <b>Mismos términos con signos al revés → da −1.</b> Si el numerador y el denominador tienen lo mismo pero con todos los signos opuestos, la fracción vale −1: (a − b)/(b − a) = −1, porque a − b = −(b − a). Igual (a + b − c)/(c − a − b) = −1.</div>
+
+### Operaciones con fracciones
+
+| Operación | Cómo se hace | Ejemplo |
+|-----------|--------------|---------|
+| Suma/resta | Igualar denominadores (M.C.M.) | 2/3 + 1/4 = 8/12 + 3/12 = 11/12 |
+| Multiplicación | Numerador por numerador, denominador por denominador | 3/5 · 2/7 = 6/35 |
+| División | Multiplicar por el recíproco | 5/6 ÷ 2/3 = 5/6 · 3/2 = 15/12 = 5/4 |
 
 ---
 
-### Representación Decimal
+### De fracción a decimal
+Se **divide el numerador por el denominador**.
+- 3/8 = 3 ÷ 8 = **0,375** (decimal finito)
+- 2/3 = 2 ÷ 3 = **0,666…** (periódico puro)
+- 1/6 = 1 ÷ 6 = **0,1666…** (semiperiódico)
 
-| Tipo | Descripción | Ejemplo |
-|------|-------------|---------|
-| **Exacto** | Finitas cifras decimales | 1/4 = 0,25 |
-| **Periódico puro** | Repite desde el inicio | 1/3 = 0,333... = 0,3̄ |
-| **Periódico mixto** | Parte no periódica + periódica | 1/6 = 0,1666... = 0,16̄ |
+### De decimal a fracción
+
+**1) Decimal finito:** el número sin coma, dividido por 1 seguido de tantos ceros como decimales tenga.
+- 0,375 = 375/1000 = **3/8** (simplificando por 125)
+- 2,4 = 24/10 = **12/5**
+
+**2) Periódico puro** (el período empieza justo después de la coma):
+
+<div class="tip">💡 <b>Numerador</b>: el número completo sin coma, menos la parte entera.<br><b>Denominador</b>: tantos <b>9</b> como cifras tenga el período.</div>
+
+- 0,333… = 0,3̄ → (3 − 0)/9 = 3/9 = **1/3**
+- 0,2727… = 0,27̄ → (27 − 0)/99 = 27/99 = **3/11**
+- 1,4̄ → (14 − 1)/9 = **13/9**
+
+**3) Semiperiódico** (hay cifras que no se repiten antes del período):
+
+<div class="tip">💡 <b>Numerador</b>: el número completo sin coma, menos lo que está antes del período (sin coma).<br><b>Denominador</b>: tantos <b>9</b> como cifras del período, seguidos de tantos <b>0</b> como cifras del anteperíodo.</div>
+
+- 0,1666… = 0,16̄ → anteperíodo "1", período "6" → (16 − 1)/90 = 15/90 = **1/6**
+- 0,2353535… = 0,235̄ (período "35") → (235 − 2)/990 = **233/990**
+- 2,13̄ (período "3") → (213 − 21)/90 = 192/90 = **32/15**
 
 ---
 
-### Conversión Decimal → Fracción
+### Operatoria con decimales
+- **Sumar y restar:** se alinean las comas. 3,25 + 1,7 = 3,25 + 1,70 = **4,95**
+- **Multiplicar:** se multiplica sin comas y el resultado lleva tantos decimales como sumen los factores. 1,2 · 0,03 → 12 · 3 = 36, con 1 + 2 = 3 decimales → **0,036**
+- **Dividir:** se corre la coma del divisor hasta que sea entero, y la del dividendo el mismo número de lugares. 4,8 ÷ 0,12 = 480 ÷ 12 = **40**
 
-**Decimal exacto:** dividir por 10ⁿ
-- 0,375 = 375/1000 = 3/8
+### Potencias de base 10
+- 10¹ = 10, 10² = 100, 10³ = 1.000 → el exponente es la **cantidad de ceros**.
+- 10⁻¹ = 0,1, 10⁻² = 0,01, 10⁻³ = 0,001 → el exponente negativo indica **cuántos lugares** hay detrás de la coma.
+- **Multiplicar por 10ⁿ**: la coma se corre n lugares a la **derecha**. 3,47 · 10² = 347
+- **Multiplicar por 10⁻ⁿ** (o dividir por 10ⁿ): la coma se corre n lugares a la **izquierda**. 52 · 10⁻³ = 0,052
+- Al operar se usan las propiedades de potencias: 10⁵ · 10⁻² = 10³ = 1.000; (2 · 10³) · (4 · 10²) = 8 · 10⁵
 
-**Periódico puro:** dividir por 9...9 (tantos 9 como cifras del período)
-- 0,3̄ = 3/9 = 1/3
-- 0,27̄ = 27/99 = 3/11
-
----
-
-### Operaciones con Fracciones
-
-| Operación | Fórmula | Ejemplo |
-|-----------|---------|---------|
-| **Suma/Resta** | a/b ± c/d = (ad ± bc)/bd | 2/3 + 1/4 = (8+3)/12 = 11/12 |
-| **Multiplicación** | a/b × c/d = ac/bd | 3/5 × 2/7 = 6/35 |
-| **División** | a/b ÷ c/d = a/b × d/c | 5/6 ÷ 2/3 = 5/6 × 3/2 = 15/12 = 5/4 |
-
----
-
-### Comparación de Fracciones
-
-**Mismo denominador:** comparar numeradores
-- 7/9 > 5/9 porque 7 > 5
-
-**Distinto denominador:** producto cruzado
-- ¿3/4 vs 5/7? → 3×7=21, 5×4=20 → 21>20 → 3/4 > 5/7
+### Aproximación y redondeo
+- **Truncar**: cortar en la cifra pedida sin mirar la siguiente. 3,478 truncado a la décima → **3,4**
+- **Redondear**: mirar la cifra siguiente a la que se conserva. Si es **5 o más**, se sube una unidad; si es **menor que 5**, queda igual.
+  - 3,478 a la décima → la siguiente es 7 → **3,5**
+  - 3,478 a la centésima → la siguiente es 8 → **3,48**
+  - 2,449 a la décima → la siguiente es 4 → **2,4**
+- **Aproximar por exceso** es redondear hacia arriba y **por defecto**, hacia abajo.
 
 ### Síntesis PAES
-✅ ℚ = fracciones a/b con b≠0
-✅ Decimales: exactos, periódicos puros, periódicos mixtos
-✅ Dividir fracciones = multiplicar por el inverso
-✅ Comparar: producto cruzado o convertir a decimal`,
+✅ El cero NUNCA abajo: a/0 está indefinido
+✅ Producto cruzado: a/b = c/d si a · d = b · c
+✅ Periódico puro: denominador con 9; semiperiódico: 9 y luego 0
+✅ Dividir fracciones = multiplicar por el recíproco
+✅ Redondear: 5 o más sube, menos de 5 queda igual`,
 
 "Expresiones algebraicas": `## Expresiones Algebraicas
 
-### Definición
+### Lenguaje algebraico
+Traducir frases a expresiones es la mitad de cualquier problema de PAES. Llamamos x al número desconocido.
 
-Combinación de números, letras (variables) y operaciones.
+| Frase | Expresión |
+|---|---|
+| El doble de un número | 2x |
+| El triple de un número, aumentado en 5 | 3x + 5 |
+| La mitad de un número | x/2 |
+| El cuadrado de un número | x² |
+| El sucesor / el antecesor de un número | x + 1 / x − 1 |
+| El opuesto (inverso aditivo) de x | −x |
+| El recíproco (inverso multiplicativo) de x | 1/x = x⁻¹, con x ≠ 0 |
+| El exceso de x sobre y | x − y |
+| La diferencia entre a y b | a − b |
+| a disminuido en b | a − b |
+| a restado de b | **b − a** (¡al revés!) |
+| El producto de x e y | x · y |
+| El cociente entre x e y | x : y |
+| La media aritmética (promedio) de x e y | (x + y)/2 |
+| El cuadrado del opuesto de x | (−x)² |
+| El opuesto del cuadrado de x | −x² |
+| El doble del cuadrado de x | 2x² |
+| El cuadrado del doble de x | (2x)² |
+| El cuadrado del sucesor de x | (x + 1)² |
+| El sucesor del cuadrado de x | x² + 1 |
+| El cuadrado de la suma de a y b | (a + b)² |
+| La suma de los cuadrados de a y b | a² + b² |
+| Dos números consecutivos | x y x + 1 |
+| Un número par / impar | 2x / 2x + 1 o 2x − 1 |
+| El complemento de un ángulo α | 90° − α |
+| El suplemento de un ángulo α | 180° − α |
+
+<div class="tip">💡 <b>Lo que se lee primero, se escribe primero.</b> "El cuadrado del doble" → primero el cuadrado (lo de afuera), después el doble (lo de adentro): (2x)². "El doble del cuadrado" → 2x². Si te confunde, cambia x por un número y prueba: con x = 3, el doble del cuadrado es 18 y el cuadrado del doble es 36. Excepción: "a restado <b>de</b> b" es b − a.</div>
+
+<div class="tip">💡 <b>Complemento = 90°, suplemento = 180°.</b> Truco: la <b>C</b> va antes que la <b>S</b> en el abecedario, igual que <b>90</b> va antes que <b>180</b>. Otro truco: "<b>C</b>omplemento hace una <b>esquina</b>" (ángulo recto), "<b>S</b>uplemento hace una <b>recta</b>" (ángulo llano).</div>
+
+### Conceptos básicos
 
 | Concepto | Definición | Ejemplo |
-|----------|------------|---------|
-| **Término** | Cada parte separada por + o - | En 3x²-5x+7: términos son 3x², -5x, 7 |
-| **Coeficiente** | Número que multiplica a la variable | En 5x³: coeficiente es 5 |
-| **Variable** | Letra que representa un número | En 5x³y²: variables son x, y |
-| **Grado** | Suma de exponentes del término | En 5x³y²: grado = 3+2 = 5 |
+|---|---|---|
+| **Término** | Cada parte separada por + o − | En 3x² − 5x + 7: 3x², −5x y 7 |
+| **Coeficiente** | Número que multiplica a las letras | En 5x³ es 5 |
+| **Parte literal** | Las letras con sus exponentes | En 5x³y² es x³y² |
+| **Grado** | Suma de exponentes del término | 5x³y² tiene grado 5 |
+| **Términos semejantes** | Misma parte literal | 3x²y y −7x²y |
 
----
+Según la cantidad de términos: **monomio** (1), **binomio** (2), **trinomio** (3), **polinomio** (2 o más).
 
-### Clasificación
+### Valorizar una expresión
+Valorizar es **reemplazar las letras por números** y calcular, respetando la prioridad de operaciones.
 
-| Tipo | Cantidad de términos | Ejemplo |
-|------|---------------------|---------|
-| **Monomio** | 1 | 5x, -3a²b |
-| **Binomio** | 2 | x+2, 3x²-5 |
-| **Trinomio** | 3 | x²+3x+2 |
-| **Polinomio** | 2 o más | 4x³-3x²+x-9 |
+**Ejemplo.** Valoriza 3x² − 2xy con x = −2 e y = 3.
+- 3 · (−2)² − 2 · (−2) · 3
+- 3 · 4 − (−12)
+- 12 + 12 = **24**
 
----
+<div class="alerta">⚠️ Reemplaza <b>siempre con paréntesis</b>, sobre todo los negativos. (−2)² = 4, pero −2² = −4.</div>
 
-### Operaciones
+### Suma y resta
+Solo se suman o restan **términos semejantes**: se suman los coeficientes y la parte literal queda igual.
+- (3x² + 5x) + (2x² − 3x) = **5x² + 2x**
+- (4a − 2b) − (a − 5b) = 4a − 2b − a + 5b = **3a + 3b** (el menos cambia el signo de todo el paréntesis).
 
-**Suma/Resta:** solo términos semejantes (misma parte literal)
-- (3x²+5x) + (2x²-3x) = 5x²+2x
+### Multiplicación
+**Monomio por monomio**: se multiplican los coeficientes y se suman los exponentes de letras iguales.
+- (3x²y) · (−4xy³) = **−12x³y⁴**
 
-**Multiplicación:** propiedad distributiva
-- 2(3x-1) = 6x-2
-- (x+2)(x+3) = x²+5x+6
+**Monomio por polinomio**: el monomio multiplica a cada término (distributividad).
+- 2x · (3x² − 5x + 1) = **6x³ − 10x² + 2x**
 
----
+**Polinomio por polinomio**: cada término del primero multiplica a cada término del segundo, y después se reducen los semejantes.
+- (x + 3)(2x − 1) = 2x² − x + 6x − 3 = **2x² + 5x − 3**
 
-### Productos Notables
+### Productos notables
 
-| Producto | Fórmula | Ejemplo |
-|----------|---------|---------|
-| **(a+b)²** | a²+2ab+b² | (x+3)² = x²+6x+9 |
-| **(a-b)²** | a²-2ab+b² | (2x-5)² = 4x²-20x+25 |
-| **(a+b)(a-b)** | a²-b² | (x+4)(x-4) = x²-16 |
-| **(a+b)³** | a³+3a²b+3ab²+b³ | (x+2)³ = x³+6x²+12x+8 |
+| Producto | Resultado | Ejemplo |
+|---|---|---|
+| (a + b)² | a² + 2ab + b² | (x + 3)² = x² + 6x + 9 |
+| (a − b)² | a² − 2ab + b² | (2x − 5)² = 4x² − 20x + 25 |
+| (a + b)(a − b) | a² − b² | (x + 4)(x − 4) = x² − 16 |
+| (x + a)(x + b) | x² + (a + b)x + ab | (x + 2)(x + 5) = x² + 7x + 10 |
+| (a + b)³ | a³ + 3a²b + 3ab² + b³ | (x + 2)³ = x³ + 6x² + 12x + 8 |
 
----
+<div class="alerta">⚠️ (a + b)² ≠ a² + b². Falta el término del medio 2ab.</div>
 
-### Factorización
+### Factorización (el camino inverso)
+Factorizar es escribir la expresión como una multiplicación. Prueba en este orden:
 
-| Tipo | Método | Ejemplo |
-|------|--------|---------|
-| **Factor común** | Extraer lo repetido | 6x+12 = 6(x+2) |
-| **Diferencia de cuadrados** | a²-b² = (a+b)(a-b) | x²-9 = (x+3)(x-3) |
-| **Trinomio cuadrado perfecto** | a²±2ab+b² = (a±b)² | x²+6x+9 = (x+3)² |
+**1. Factor común**: saca lo que se repite en todos los términos.
+- 6x² + 9x = **3x(2x + 3)**
+
+**2. Diferencia de cuadrados**: a² − b² = (a + b)(a − b).
+- 4x² − 25 = **(2x + 5)(2x − 5)**
+
+**3. Trinomio cuadrado perfecto**: a² ± 2ab + b² = (a ± b)².
+- x² − 10x + 25 = **(x − 5)²** (verifica: el del medio es 2 · x · 5 = 10x).
+
+**4. Trinomio x² + bx + c**: busca dos números que **multiplicados den c** y **sumados den b**.
+- x² + 5x + 6: 2 · 3 = 6 y 2 + 3 = 5 → **(x + 2)(x + 3)**
+- x² − x − 12: (−4) · 3 = −12 y −4 + 3 = −1 → **(x − 4)(x + 3)**
+
+**5. Trinomio ax² + bx + c** (a ≠ 1). Ejemplo: **6x² + 7x + 2**
+1. Multiplica a · c = 6 · 2 = 12.
+2. Busca dos números que multiplicados den 12 y sumados den 7: **3 y 4**.
+3. Separa el término del medio: 6x² + 3x + 4x + 2.
+4. Agrupa de a dos y saca factor común: 3x(2x + 1) + 2(2x + 1).
+5. Saca el paréntesis común: **(2x + 1)(3x + 2)**.
+
+Comprobación: (2x + 1)(3x + 2) = 6x² + 4x + 3x + 2 = 6x² + 7x + 2 ✓
 
 ### Síntesis PAES
-✅ (a+b)² = a²+2ab+b²
-✅ (a-b)² = a²-2ab+b²
-✅ (a+b)(a-b) = a²-b²
-✅ Factor común: sacar lo que se repite`,
+✅ Lenguaje algebraico: lee despacio, cuidado con "el cuadrado de la suma" vs "la suma de los cuadrados"
+✅ Complemento 90°, suplemento 180°
+✅ Valorizar: reemplaza con paréntesis
+✅ Multiplicar: todos por todos y reducir
+✅ Factorizar: factor común → diferencia de cuadrados → cuadrado perfecto → trinomios`,
 
 "Inecuaciones": `## Inecuaciones de Primer Grado
 
 ### Definición
-Desigualdad con una variable de exponente 1.
+Una inecuación es una desigualdad con una incógnita. Su solución no es un número, sino un **conjunto de números** (un intervalo).
 
-**Símbolos:**
-- < menor que (no incluye)
-- > mayor que (no incluye)
-- ≤ menor o igual (incluye)
-- ≥ mayor o igual (incluye)
+| Símbolo | Se lee | ¿Incluye el borde? |
+|---|---|---|
+| &lt; | menor que | No |
+| &gt; | mayor que | No |
+| ≤ | menor o igual que | Sí |
+| ≥ | mayor o igual que | Sí |
 
----
+### Lenguaje de las desigualdades
+En PAES las desigualdades casi nunca vienen con símbolos, sino con palabras:
 
-### Propiedades Fundamentales
+| Frase | Símbolo | Ejemplo |
+|---|---|---|
+| "a lo más", "a lo sumo", "como máximo", "no es mayor que", "no supera" | ≤ | Gasto a lo más $5.000 → g ≤ 5.000 |
+| "por lo menos", "al menos", "como mínimo", "no es menor que" | ≥ | Al menos 18 años → e ≥ 18 |
+| "supera", "más de", "excede", "mayor que" | &gt; | Pesa más de 2 kg → p &gt; 2 |
+| "menos de", "no alcanza", "inferior a" | &lt; | Menos de 30 alumnos → a &lt; 30 |
+
+<div class="tip">💡 <b>Asócialo a tu plata.</b> "Tengo a lo sumo $5.000" = es lo máximo que tengo, puedo tener eso o menos → ≤. "Tengo por lo menos $5.000" = es lo mínimo, puedo tener eso o más → ≥. Ojo: "no es mayor" significa ≤ y "no es menor" significa ≥.</div>
+
+**Ejemplo.** El doble de un número aumentado en 3 es a lo más 15.
+- 2x + 3 ≤ 15 → 2x ≤ 12 → **x ≤ 6**.
+
+### Propiedades fundamentales
 
 | Operación | Efecto en la desigualdad |
-|-----------|--------------------------|
-| Sumar/Restar | NO cambia el signo |
-| Multiplicar/Dividir por (+) | NO cambia el signo |
-| Multiplicar/Dividir por (-) | **SÍ CAMBIA el signo** |
+|---|---|
+| Sumar o restar cualquier número | NO cambia |
+| Multiplicar o dividir por positivo | NO cambia |
+| Multiplicar o dividir por negativo | **SE INVIERTE** |
 
-> ⚠️ **Regla clave:** Al multiplicar o dividir por negativo, se invierte la desigualdad.
+<div class="alerta">⚠️ Al multiplicar o dividir por un número negativo, la desigualdad se da vuelta. Ejemplo: 3 &gt; 1, pero −3 &lt; −1.</div>
 
----
+### Resolución paso a paso
+**Ejemplo 1.** 4x − 3 &gt; 5 → 4x &gt; 8 → **x &gt; 2**.
 
-### Resolución Paso a Paso
+**Ejemplo 2.** 7 − 2x ≤ 1 → −2x ≤ −6 → dividir por −2 (¡se invierte!) → **x ≥ 3**.
 
-**Ejemplo 1:** 4x - 3 > 5
-1. Sumar 3: 4x > 8
-2. Dividir por 4: **x > 2**
+**Ejemplo 3 (evitar dividir por negativo).** 6 − x &lt; 9. Pasa la x al otro lado para que quede positiva: 6 &lt; 9 + x → −3 &lt; x, es decir **x &gt; −3**.
 
-**Ejemplo 2:** 7 - 2x ≤ 1
-1. Restar 7: -2x ≤ -6
-2. Dividir por -2 (¡cambiar signo!): **x ≥ 3**
+**Ejemplo 4 (con fracciones).** x/4 − 1/5 ≤ 1. Multiplica todo por 20 para eliminar denominadores: 5x − 4 ≤ 20 → 5x ≤ 24 → **x ≤ 24/5**.
 
----
+Esto mismo pasa con fracciones: si a &gt; b y c &lt; 0, entonces a/c &lt; b/c.
 
-### Representación en Recta Numérica
+### Representación en la recta numérica
+- **Círculo vacío (○)** con &lt; y &gt;: el borde **no** es parte de la solución.
+- **Círculo lleno (●)** con ≤ y ≥: el borde **sí** es parte de la solución.
+- Se pinta hacia la derecha si x es mayor, y hacia la izquierda si x es menor.
 
-| Símbolo | Representación |
-|---------|----------------|
-| < o > | Círculo vacío ○ |
-| ≤ o ≥ | Círculo lleno ● |
+<div class="fig"><svg viewBox="0 0 340 70" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:340px;width:100%;height:auto"><line x1="8.0" y1="34.0" x2="332.0" y2="34.0" stroke="#94a3b8" stroke-width="1.5"/><polygon points="332,34 324,29 324,39" fill="#94a3b8"/><polygon points="8,34 16,29 16,39" fill="#94a3b8"/><line x1="24.0" y1="29.0" x2="24.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="24.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-2</text><line x1="60.5" y1="29.0" x2="60.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="60.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="97.0" y1="29.0" x2="97.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="97.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">0</text><line x1="133.5" y1="29.0" x2="133.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="133.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="170.0" y1="29.0" x2="170.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="170.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="206.5" y1="29.0" x2="206.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="206.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="243.0" y1="29.0" x2="243.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="243.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="279.5" y1="29.0" x2="279.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="279.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="316.0" y1="29.0" x2="316.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="316.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="170.0" y1="34.0" x2="330.0" y2="34.0" stroke="#fbbf24" stroke-width="5"/><polygon points="334,34 324,27 324,41" fill="#fbbf24"/><circle cx="170.0" cy="34.0" r="6" stroke="#fbbf24" stroke-width="2" fill="#0f172a"/><text x="170.0" y="12.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">x &gt; 2  →  ]2, +∞[</text></svg></div>
 
-- x > 2: ○ en 2, pintar hacia derecha →
-- x ≤ 3: ● en 3, pintar hacia izquierda ←
+<div class="fig"><svg viewBox="0 0 340 70" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:340px;width:100%;height:auto"><line x1="8.0" y1="34.0" x2="332.0" y2="34.0" stroke="#94a3b8" stroke-width="1.5"/><polygon points="332,34 324,29 324,39" fill="#94a3b8"/><polygon points="8,34 16,29 16,39" fill="#94a3b8"/><line x1="24.0" y1="29.0" x2="24.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="24.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-2</text><line x1="60.5" y1="29.0" x2="60.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="60.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="97.0" y1="29.0" x2="97.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="97.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">0</text><line x1="133.5" y1="29.0" x2="133.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="133.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="170.0" y1="29.0" x2="170.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="170.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="206.5" y1="29.0" x2="206.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="206.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="243.0" y1="29.0" x2="243.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="243.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="279.5" y1="29.0" x2="279.5" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="279.5" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="316.0" y1="29.0" x2="316.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="316.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="10.0" y1="34.0" x2="206.5" y2="34.0" stroke="#fbbf24" stroke-width="5"/><polygon points="6,34 16,27 16,41" fill="#fbbf24"/><circle cx="206.5" cy="34.0" r="6" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="170.0" y="12.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">x ≤ 3  →  ]−∞, 3]</text></svg></div>
 
----
+<div class="fig"><svg viewBox="0 0 340 70" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:340px;width:100%;height:auto"><line x1="8.0" y1="34.0" x2="332.0" y2="34.0" stroke="#94a3b8" stroke-width="1.5"/><polygon points="332,34 324,29 324,39" fill="#94a3b8"/><polygon points="8,34 16,29 16,39" fill="#94a3b8"/><line x1="24.0" y1="29.0" x2="24.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="24.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-3</text><line x1="56.4" y1="29.0" x2="56.4" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="56.4" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-2</text><line x1="88.9" y1="29.0" x2="88.9" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="88.9" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="121.3" y1="29.0" x2="121.3" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="121.3" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">0</text><line x1="153.8" y1="29.0" x2="153.8" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="153.8" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="186.2" y1="29.0" x2="186.2" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="186.2" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="218.7" y1="29.0" x2="218.7" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="218.7" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="251.1" y1="29.0" x2="251.1" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="251.1" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="283.6" y1="29.0" x2="283.6" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="283.6" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="316.0" y1="29.0" x2="316.0" y2="39.0" stroke="#94a3b8" stroke-width="1"/><text x="316.0" y="54.0" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="88.9" y1="34.0" x2="251.1" y2="34.0" stroke="#fbbf24" stroke-width="5"/><circle cx="88.9" cy="34.0" r="6" stroke="#fbbf24" stroke-width="2" fill="#0f172a"/><circle cx="251.1" cy="34.0" r="6" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="170.0" y="12.0" font-size="12" fill="#e2e8f0" text-anchor="middle" font-weight="normal">−1 &lt; x ≤ 4  →  ]−1, 4]</text></svg></div>
 
-### Notación de Intervalos
+### Intervalos
+Un intervalo es un conjunto de números reales entre dos extremos. En Chile se usa mucho la notación con **corchetes hacia afuera** ] [ para los extremos que no se incluyen; también verás paréntesis ( ). Significan lo mismo.
 
-| Inecuación | Intervalo |
-|------------|-----------|
-| x > 7 | (7, +∞) |
-| x ≥ 7 | [7, +∞) |
-| x < 3 | (-∞, 3) |
-| x ≤ 3 | (-∞, 3] |
-| 2 < x ≤ 5 | (2, 5] |
+| Tipo | Inecuación | Notación chilena | Con paréntesis | Recta |
+|---|---|---|---|---|
+| Cerrado | a ≤ x ≤ b | [a, b] | [a, b] | ● en a, ● en b |
+| Abierto | a &lt; x &lt; b | ]a, b[ | (a, b) | ○ en a, ○ en b |
+| Semiabierto | a ≤ x &lt; b | [a, b[ | [a, b) | ● en a, ○ en b |
+| Semiabierto | a &lt; x ≤ b | ]a, b] | (a, b] | ○ en a, ● en b |
+| Infinito a la derecha | x &gt; a | ]a, +∞[ | (a, +∞) | ○ en a, hacia la derecha |
+| Infinito a la izquierda | x ≤ a | ]−∞, a] | (−∞, a] | ● en a, hacia la izquierda |
 
-**Nota:** ∞ siempre con paréntesis (nunca corchete)
+<div class="tip">💡 Corchete "abrazando" el número [a = círculo lleno (se incluye). Corchete dado vuelta ]a o paréntesis (a = círculo vacío (no se incluye). El infinito <b>nunca</b> se incluye: siempre va abierto.</div>
 
 ### Síntesis PAES
-✅ Al multiplicar/dividir por negativo, cambiar signo
-✅ < > usa círculo vacío
-✅ ≤ ≥ usa círculo lleno
-✅ Infinito siempre con paréntesis`,
+✅ "A lo más" es ≤; "al menos" es ≥
+✅ Multiplicar o dividir por negativo invierte el signo
+✅ &lt; y &gt;: círculo vacío, ]a, b[ o (a, b)
+✅ ≤ y ≥: círculo lleno, [a, b]
+✅ ∞ siempre abierto`,
 
 "Función cuadrática": `## Función Cuadrática
 
-### Forma General
-**f(x) = ax² + bx + c** donde a ≠ 0
+### Forma general
+**f(x) = ax² + bx + c**, con a ≠ 0. Su gráfico es una **parábola**.
+- **a &gt; 0**: abre hacia arriba (∪), el vértice es un **mínimo**.
+- **a &lt; 0**: abre hacia abajo (∩), el vértice es un **máximo**.
+- **c**: la parábola corta el eje Y en (0, c).
 
----
+<div class="fig"><svg viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:320px;width:100%;height:auto"><line x1="22.0" y1="268.0" x2="22.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="22.0" y="219.5" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">-1</text><line x1="68.0" y1="268.0" x2="68.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><line x1="114.0" y1="268.0" x2="114.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="114.0" y="219.5" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="160.0" y1="268.0" x2="160.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="160.0" y="219.5" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="206.0" y1="268.0" x2="206.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="206.0" y="219.5" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="252.0" y1="268.0" x2="252.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="252.0" y="219.5" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="298.0" y1="268.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="298.0" y="219.5" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="22.0" y1="268.0" x2="298.0" y2="268.0" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="271.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-2</text><line x1="22.0" y1="237.2" x2="298.0" y2="237.2" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="240.2" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">-1</text><line x1="22.0" y1="206.5" x2="298.0" y2="206.5" stroke="#334155" stroke-width="0.6"/><line x1="22.0" y1="175.8" x2="298.0" y2="175.8" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="178.8" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">1</text><line x1="22.0" y1="145.0" x2="298.0" y2="145.0" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="148.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">2</text><line x1="22.0" y1="114.2" x2="298.0" y2="114.2" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="117.2" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">3</text><line x1="22.0" y1="83.5" x2="298.0" y2="83.5" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="86.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">4</text><line x1="22.0" y1="52.8" x2="298.0" y2="52.8" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="55.8" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">5</text><line x1="22.0" y1="22.0" x2="298.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="62.0" y="25.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">6</text><line x1="22.0" y1="206.5" x2="298.0" y2="206.5" stroke="#94a3b8" stroke-width="1.4"/><line x1="68.0" y1="268.0" x2="68.0" y2="22.0" stroke="#94a3b8" stroke-width="1.4"/><text x="294.0" y="200.5" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="normal">x</text><text x="76.0" y="34.0" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">y</text><polyline points="38.6,22.9 39.9,27.8 41.3,32.6 42.7,37.3 44.1,42.0 45.5,46.6 46.8,51.2 48.2,55.7 49.6,60.1 51.0,64.5 52.4,68.9 53.7,73.2 55.1,77.4 56.5,81.6 57.9,85.7 59.3,89.8 60.6,93.8 62.0,97.7 63.4,101.6 64.8,105.5 66.2,109.3 67.5,113.0 68.9,116.7 70.3,120.3 71.7,123.9 73.1,127.4 74.4,130.9 75.8,134.3 77.2,137.6 78.6,140.9 80.0,144.2 81.3,147.3 82.7,150.5 84.1,153.5 85.5,156.5 86.9,159.5 88.2,162.4 89.6,165.3 91.0,168.1 92.4,170.8 93.8,173.5 95.1,176.1 96.5,178.7 97.9,181.2 99.3,183.7 100.7,186.1 102.0,188.4 103.4,190.7 104.8,193.0 106.2,195.2 107.6,197.3 108.9,199.4 110.3,201.4 111.7,203.3 113.1,205.3 114.5,207.1 115.8,208.9 117.2,210.7 118.6,212.3 120.0,214.0 121.4,215.6 122.7,217.1 124.1,218.5 125.5,220.0 126.9,221.3 128.3,222.6 129.6,223.9 131.0,225.0 132.4,226.2 133.8,227.3 135.2,228.3 136.5,229.3 137.9,230.2 139.3,231.0 140.7,231.8 142.1,232.6 143.4,233.3 144.8,233.9 146.2,234.5 147.6,235.0 149.0,235.5 150.3,235.9 151.7,236.3 153.1,236.6 154.5,236.8 155.9,237.0 157.2,237.1 158.6,237.2 160.0,237.2 161.4,237.2 162.8,237.1 164.1,237.0 165.5,236.8 166.9,236.6 168.3,236.3 169.7,235.9 171.0,235.5 172.4,235.0 173.8,234.5 175.2,233.9 176.6,233.3 177.9,232.6 179.3,231.8 180.7,231.0 182.1,230.2 183.5,229.3 184.8,228.3 186.2,227.3 187.6,226.2 189.0,225.0 190.4,223.9 191.7,222.6 193.1,221.3 194.5,220.0 195.9,218.5 197.3,217.1 198.6,215.6 200.0,214.0 201.4,212.3 202.8,210.7 204.2,208.9 205.5,207.1 206.9,205.3 208.3,203.3 209.7,201.4 211.1,199.4 212.4,197.3 213.8,195.2 215.2,193.0 216.6,190.7 218.0,188.4 219.3,186.1 220.7,183.7 222.1,181.2 223.5,178.7 224.9,176.1 226.2,173.5 227.6,170.8 229.0,168.1 230.4,165.3 231.8,162.4 233.1,159.5 234.5,156.5 235.9,153.5 237.3,150.5 238.7,147.3 240.0,144.2 241.4,140.9 242.8,137.6 244.2,134.3 245.6,130.9 246.9,127.4 248.3,123.9 249.7,120.3 251.1,116.7 252.5,113.0 253.8,109.3 255.2,105.5 256.6,101.6 258.0,97.7 259.4,93.8 260.7,89.8 262.1,85.7 263.5,81.6 264.9,77.4 266.3,73.2 267.6,68.9 269.0,64.5 270.4,60.1 271.8,55.7 273.2,51.2 274.5,46.6 275.9,42.0 277.3,37.3 278.7,32.6 280.1,27.8 281.4,22.9" fill="none" stroke="#60a5fa" stroke-width="2.5"/><line x1="160.0" y1="268.0" x2="160.0" y2="22.0" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="160.0" cy="237.2" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="168.0" y="251.2" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">V(2, −1)</text><circle cx="114.0" cy="206.5" r="4" stroke="#34d399" stroke-width="2" fill="#34d399"/><text x="108.0" y="198.5" font-size="11" fill="#34d399" text-anchor="end" font-weight="normal">x₁ = 1</text><circle cx="206.0" cy="206.5" r="4" stroke="#34d399" stroke-width="2" fill="#34d399"/><text x="212.0" y="198.5" font-size="11" fill="#34d399" text-anchor="start" font-weight="normal">x₂ = 3</text><circle cx="68.0" cy="114.2" r="4" stroke="#a78bfa" stroke-width="2" fill="#a78bfa"/><text x="74.0" y="112.2" font-size="11" fill="#a78bfa" text-anchor="start" font-weight="normal">(0, 3) = c</text><text x="164.6" y="40.4" font-size="11" fill="#f472b6" text-anchor="start" font-weight="normal">eje de simetría x = 2</text></svg><div class="figcap">f(x) = x² − 4x + 3</div></div>
 
-### Gráfico: Parábola
+### Vértice
+El vértice es el punto más bajo (o más alto) de la parábola.
 
-| Elemento | Descripción |
-|----------|-------------|
-| **Vértice** | Punto máximo (a<0) o mínimo (a>0) |
-| **Eje de simetría** | Recta vertical x = -b/(2a) |
-| **Concavidad** | ∪ si a>0 (abre arriba), ∩ si a<0 (abre abajo) |
-| **Corte eje Y** | Punto (0, c) |
-| **Cortes eje X** | Raíces o ceros |
+- **x del vértice** = −b / (2a)
+- **y del vértice** = f(x del vértice), es decir, reemplazas en la función. También se puede calcular directo con **y del vértice = (4ac − b²) / (4a)**.
 
----
+**Ejemplo.** f(x) = x² − 4x + 3 (a = 1, b = −4, c = 3)
+- x del vértice = −(−4) / (2 · 1) = **2**
+- y del vértice = f(2) = 4 − 8 + 3 = **−1**. Con la fórmula: (4 · 1 · 3 − 16) / 4 = −4/4 = −1 ✓
+- **V = (2, −1)**
 
-### Fórmula del Vértice
+### Eje de simetría
+Es la **recta vertical que pasa por el vértice**: x = −b/(2a). La parábola es un espejo a cada lado de ella. Por eso las dos raíces están a la misma distancia del eje: en el ejemplo, 1 y 3 están a 1 unidad de x = 2.
 
-**V = (-b/2a, f(-b/2a))**
+<div class="tip">💡 Si conoces las raíces, el x del vértice es su promedio: (x₁ + x₂)/2. Con 1 y 3 → (1 + 3)/2 = 2.</div>
 
-**Ejemplo:** f(x) = x² - 4x + 3
-- x del vértice: -(-4)/(2·1) = 2
-- y del vértice: f(2) = 4-8+3 = -1
-- **V = (2, -1)**
+### Discriminante: Δ = b² − 4ac
+Antes de calcular, pregúntate **qué te están pidiendo**:
 
----
+**a) ¿Cuántas veces corta el eje X?** Calcula **solo el discriminante**, no necesitas resolver.
 
-### Raíces (Fórmula Cuadrática)
+| Δ | Cortes con el eje X | Raíces reales |
+|---|---|---|
+| Δ &gt; 0 | Corta en 2 puntos | 2 distintas |
+| Δ = 0 | Toca en 1 punto (el vértice) | 1 (doble) |
+| Δ &lt; 0 | No lo toca | Ninguna |
 
-**x = (-b ± √Δ) / 2a**
+**b) ¿En qué puntos corta el eje X?** Ahí sí hay que **resolver la ecuación** ax² + bx + c = 0 y encontrar las raíces, con la fórmula:
 
-donde **Δ = b² - 4ac** (discriminante)
+**x = (−b ± √Δ) / (2a)**
 
-**Ejemplo:** x² - 5x + 6 = 0
-- Δ = 25 - 24 = 1
-- x = (5±1)/2 → **x = 3 o x = 2**
+**Ejemplo.** x² − 5x + 6 = 0 → Δ = 25 − 24 = 1 &gt; 0, así que corta 2 veces. x = (5 ± 1)/2 → **x = 3 y x = 2**. Los puntos son (2, 0) y (3, 0).
 
----
+### Propiedades de las raíces
+Sin resolver la ecuación, con x₁ y x₂ como raíces:
+- **Suma**: x₁ + x₂ = −b/a
+- **Producto**: x₁ · x₂ = c/a
 
-### Discriminante y Soluciones
+**Ejemplo.** En x² − 5x + 6: suma = −(−5)/1 = 5 y producto = 6/1 = 6. Efectivamente 2 + 3 = 5 y 2 · 3 = 6 ✓
 
-| Δ | Raíces | Gráfico |
-|---|--------|---------|
-| Δ > 0 | 2 raíces reales distintas | Cruza eje X en 2 puntos |
-| Δ = 0 | 1 raíz real doble | Toca eje X en vértice |
-| Δ < 0 | Sin raíces reales | No toca eje X |
+### Formas de escribirla
 
----
+| Forma | Ecuación | Qué muestra |
+|---|---|---|
+| General | ax² + bx + c | c (corte con eje Y) |
+| Factorizada | a(x − x₁)(x − x₂) | Las raíces x₁ y x₂ |
+| Canónica | a(x − h)² + k | El vértice (h, k) |
 
-### Formas de la Función Cuadrática
-
-| Forma | Ecuación | Utilidad |
-|-------|----------|----------|
-| **General** | ax²+bx+c | Identifica coeficientes |
-| **Factorizada** | a(x-r₁)(x-r₂) | Muestra raíces r₁, r₂ |
-| **Canónica** | a(x-h)²+k | Muestra vértice (h,k) |
-
-**Ejemplo:** f(x) = 2(x-1)(x-3)
-- Raíces: x=1 y x=3
-- General: 2x²-8x+6
+**Ejemplo.** f(x) = 2(x − 1)(x − 3) tiene raíces 1 y 3, y en forma general es 2x² − 8x + 6.
 
 ### Síntesis PAES
-✅ Vértice: x = -b/(2a)
-✅ Raíces: x = (-b±√Δ)/(2a)
-✅ Δ>0: 2 raíces, Δ=0: 1 raíz, Δ<0: sin raíces reales
-✅ a>0 abre arriba (∪), a<0 abre abajo (∩)`,
+✅ a &gt; 0 abre arriba (mínimo); a &lt; 0 abre abajo (máximo)
+✅ x del vértice = −b/(2a); y del vértice = f(x del vértice) = (4ac − b²)/(4a)
+✅ Eje de simetría: recta vertical por el vértice
+✅ ¿Cuántos cortes? Solo Δ. ¿Dónde corta? Resolver la ecuación
+✅ x₁ + x₂ = −b/a; x₁ · x₂ = c/a`,
 
 "Proporcionalidad": `## Proporcionalidad
 
-### Razón y Proporción
+### Razón y proporción
+- **Razón**: comparación de dos cantidades mediante división, a : b = a/b.
+- **Proporción**: igualdad de dos razones, a/b = c/d. Se cumple que **a · d = b · c** (producto cruzado).
 
-**Razón:** Comparación de dos cantidades mediante división
-- a : b = a/b
+### Proporcionalidad directa
+Dos magnitudes son directamente proporcionales si **al aumentar una, la otra aumenta en la misma razón** (si una se duplica, la otra se duplica; si una se reduce a la mitad, la otra también).
 
-**Proporción:** Igualdad de dos razones
-- a/b = c/d → a·d = b·c (propiedad fundamental)
+- **Lo constante es el cociente**: y / x = k.
+- Fórmula: **y = k · x**.
+- Gráfico: **recta que pasa por el origen**.
 
----
+<div class="tip">💡 <b>Directa → División.</b> En la directa lo que se mantiene es la <b>división</b> y/x. En la inversa lo que se mantiene es la <b>multiplicación</b> x · y.</div>
 
-### Proporcionalidad Directa
+**Ejemplo.** 3 kg de manzanas cuestan $6.000. ¿Cuánto cuestan 5 kg?
+- k = 6.000 / 3 = 2.000 $/kg (el cociente es constante).
+- 5 kg → 2.000 · 5 = **$10.000**.
 
-**A mayor X, mayor Y** (y viceversa)
+| kg (x) | 1 | 3 | 5 |
+|---|---|---|---|
+| precio (y) | 2.000 | 6.000 | 10.000 |
+| y / x | 2.000 | 2.000 | 2.000 |
 
-| Característica | Descripción |
-|----------------|-------------|
-| **Fórmula** | y = k·x |
-| **Constante** | k = y/x (siempre igual) |
-| **Gráfico** | Recta que pasa por el origen |
+<div class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:300px;width:100%;height:auto"><line x1="22.0" y1="208.0" x2="22.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><line x1="64.7" y1="208.0" x2="64.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="64.7" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="107.3" y1="208.0" x2="107.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="107.3" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="150.0" y1="208.0" x2="150.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="150.0" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="192.7" y1="208.0" x2="192.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="192.7" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="235.3" y1="208.0" x2="235.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="235.3" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="278.0" y1="208.0" x2="278.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="278.0" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="22.0" y1="208.0" x2="278.0" y2="208.0" stroke="#334155" stroke-width="0.6"/><line x1="22.0" y1="192.5" x2="278.0" y2="192.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="195.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">1</text><line x1="22.0" y1="177.0" x2="278.0" y2="177.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="180.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">2</text><line x1="22.0" y1="161.5" x2="278.0" y2="161.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="164.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">3</text><line x1="22.0" y1="146.0" x2="278.0" y2="146.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="149.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">4</text><line x1="22.0" y1="130.5" x2="278.0" y2="130.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="133.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">5</text><line x1="22.0" y1="115.0" x2="278.0" y2="115.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="118.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">6</text><line x1="22.0" y1="99.5" x2="278.0" y2="99.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="102.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">7</text><line x1="22.0" y1="84.0" x2="278.0" y2="84.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="87.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">8</text><line x1="22.0" y1="68.5" x2="278.0" y2="68.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="71.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">9</text><line x1="22.0" y1="53.0" x2="278.0" y2="53.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="56.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">10</text><line x1="22.0" y1="37.5" x2="278.0" y2="37.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="40.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">11</text><line x1="22.0" y1="22.0" x2="278.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="25.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">12</text><line x1="22.0" y1="208.0" x2="278.0" y2="208.0" stroke="#94a3b8" stroke-width="1.4"/><line x1="22.0" y1="208.0" x2="22.0" y2="22.0" stroke="#94a3b8" stroke-width="1.4"/><text x="274.0" y="202.0" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="normal">x</text><text x="30.0" y="34.0" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">y</text><polyline points="22.0,208.0 23.3,207.1 24.6,206.1 25.8,205.2 27.1,204.3 28.4,203.3 29.7,202.4 31.0,201.5 32.2,200.6 33.5,199.6 34.8,198.7 36.1,197.8 37.4,196.8 38.6,195.9 39.9,195.0 41.2,194.1 42.5,193.1 43.8,192.2 45.0,191.3 46.3,190.3 47.6,189.4 48.9,188.5 50.2,187.5 51.4,186.6 52.7,185.7 54.0,184.8 55.3,183.8 56.6,182.9 57.8,182.0 59.1,181.0 60.4,180.1 61.7,179.2 63.0,178.2 64.2,177.3 65.5,176.4 66.8,175.4 68.1,174.5 69.4,173.6 70.6,172.7 71.9,171.7 73.2,170.8 74.5,169.9 75.8,168.9 77.0,168.0 78.3,167.1 79.6,166.2 80.9,165.2 82.2,164.3 83.4,163.4 84.7,162.4 86.0,161.5 87.3,160.6 88.6,159.6 89.8,158.7 91.1,157.8 92.4,156.9 93.7,155.9 95.0,155.0 96.2,154.1 97.5,153.1 98.8,152.2 100.1,151.3 101.4,150.3 102.6,149.4 103.9,148.5 105.2,147.6 106.5,146.6 107.8,145.7 109.0,144.8 110.3,143.8 111.6,142.9 112.9,142.0 114.2,141.0 115.4,140.1 116.7,139.2 118.0,138.2 119.3,137.3 120.6,136.4 121.8,135.5 123.1,134.5 124.4,133.6 125.7,132.7 127.0,131.7 128.2,130.8 129.5,129.9 130.8,128.9 132.1,128.0 133.4,127.1 134.6,126.2 135.9,125.2 137.2,124.3 138.5,123.4 139.8,122.4 141.0,121.5 142.3,120.6 143.6,119.6 144.9,118.7 146.2,117.8 147.4,116.9 148.7,115.9 150.0,115.0 151.3,114.1 152.6,113.1 153.8,112.2 155.1,111.3 156.4,110.3 157.7,109.4 159.0,108.5 160.2,107.6 161.5,106.6 162.8,105.7 164.1,104.8 165.4,103.8 166.6,102.9 167.9,102.0 169.2,101.0 170.5,100.1 171.8,99.2 173.0,98.3 174.3,97.3 175.6,96.4 176.9,95.5 178.2,94.5 179.4,93.6 180.7,92.7 182.0,91.8 183.3,90.8 184.6,89.9 185.8,89.0 187.1,88.0 188.4,87.1 189.7,86.2 191.0,85.2 192.2,84.3 193.5,83.4 194.8,82.5 196.1,81.5 197.4,80.6 198.6,79.7 199.9,78.7 201.2,77.8 202.5,76.9 203.8,75.9 205.0,75.0 206.3,74.1 207.6,73.2 208.9,72.2 210.2,71.3 211.4,70.4 212.7,69.4 214.0,68.5 215.3,67.6 216.6,66.6 217.8,65.7 219.1,64.8 220.4,63.8 221.7,62.9 223.0,62.0 224.2,61.1 225.5,60.1 226.8,59.2 228.1,58.3 229.4,57.3 230.6,56.4 231.9,55.5 233.2,54.5 234.5,53.6 235.8,52.7 237.0,51.8 238.3,50.8 239.6,49.9 240.9,49.0 242.2,48.0 243.4,47.1 244.7,46.2 246.0,45.2 247.3,44.3 248.6,43.4 249.8,42.5 251.1,41.5 252.4,40.6 253.7,39.7 255.0,38.7 256.2,37.8 257.5,36.9 258.8,36.0 260.1,35.0 261.4,34.1 262.6,33.2 263.9,32.2 265.2,31.3 266.5,30.4 267.8,29.4 269.0,28.5 270.3,27.6 271.6,26.7 272.9,25.7 274.2,24.8 275.4,23.9 276.7,22.9 278.0,22.0" fill="none" stroke="#60a5fa" stroke-width="2.5"/><circle cx="64.7" cy="177.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="70.7" y="171.0" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">(1, 2)</text><circle cx="150.0" cy="115.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="156.0" y="109.0" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">(3, 6)</text><circle cx="235.3" cy="53.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="229.3" y="47.0" font-size="11" fill="#fbbf24" text-anchor="end" font-weight="normal">(5, 10)</text><text x="175.6" y="37.5" font-size="11" fill="#60a5fa" text-anchor="start" font-weight="normal">y = 2x</text></svg><div class="figcap">Directa: recta que pasa por el origen. y/x = 2 siempre.</div></div>
 
-**Ejemplo:** Si 3 kg cuestan $6.000, ¿cuánto cuestan 5 kg?
-- k = 6000/3 = 2000 $/kg
-- 5 kg: y = 2000 × 5 = **$10.000**
+**La directa permite la regla de tres directa**, y **los porcentajes son proporcionalidad directa** (el porcentaje crece igual que la cantidad). Por eso todo problema de porcentaje se resuelve con regla de tres directa.
 
----
+Regla de tres directa: si x₁ → y₁ y x₂ → ?, entonces **? = y₁ · x₂ / x₁** (se multiplica cruzado y se divide).
 
-### Proporcionalidad Inversa
+### Proporcionalidad inversa
+Dos magnitudes son inversamente proporcionales si **al aumentar una, la otra disminuye en la misma razón** (si una se duplica, la otra se reduce a la mitad).
 
-**A mayor X, menor Y** (y viceversa)
+- **Lo constante es el producto**: x · y = k.
+- Fórmula: **y = k / x**.
+- Gráfico: **hipérbola** (nunca toca los ejes).
 
-| Característica | Descripción |
-|----------------|-------------|
-| **Fórmula** | y = k/x |
-| **Constante** | k = x·y (siempre igual) |
-| **Gráfico** | Hipérbola |
+**Ejemplo.** 6 obreros hacen una obra en 10 días. ¿Cuánto demoran 15 obreros?
+- k = 6 · 10 = 60 (el producto es constante).
+- 15 obreros → 60 / 15 = **4 días**.
 
-**Ejemplo:** 6 obreros demoran 10 días. ¿Cuánto demoran 15 obreros?
-- k = 6 × 10 = 60
-- 15 obreros: y = 60/15 = **4 días**
+| obreros (x) | 6 | 12 | 15 |
+|---|---|---|---|
+| días (y) | 10 | 5 | 4 |
+| x · y | 60 | 60 | 60 |
 
----
+<div class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" style="max-width:300px;width:100%;height:auto"><line x1="22.0" y1="208.0" x2="22.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><line x1="43.3" y1="208.0" x2="43.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="43.3" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">1</text><line x1="64.7" y1="208.0" x2="64.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="64.7" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">2</text><line x1="86.0" y1="208.0" x2="86.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="86.0" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">3</text><line x1="107.3" y1="208.0" x2="107.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="107.3" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">4</text><line x1="128.7" y1="208.0" x2="128.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="128.7" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">5</text><line x1="150.0" y1="208.0" x2="150.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="150.0" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">6</text><line x1="171.3" y1="208.0" x2="171.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="171.3" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">7</text><line x1="192.7" y1="208.0" x2="192.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="192.7" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">8</text><line x1="214.0" y1="208.0" x2="214.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="214.0" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">9</text><line x1="235.3" y1="208.0" x2="235.3" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="235.3" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">10</text><line x1="256.7" y1="208.0" x2="256.7" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="256.7" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">11</text><line x1="278.0" y1="208.0" x2="278.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="278.0" y="221.0" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="normal">12</text><line x1="22.0" y1="208.0" x2="278.0" y2="208.0" stroke="#334155" stroke-width="0.6"/><line x1="22.0" y1="192.5" x2="278.0" y2="192.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="195.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">1</text><line x1="22.0" y1="177.0" x2="278.0" y2="177.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="180.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">2</text><line x1="22.0" y1="161.5" x2="278.0" y2="161.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="164.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">3</text><line x1="22.0" y1="146.0" x2="278.0" y2="146.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="149.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">4</text><line x1="22.0" y1="130.5" x2="278.0" y2="130.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="133.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">5</text><line x1="22.0" y1="115.0" x2="278.0" y2="115.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="118.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">6</text><line x1="22.0" y1="99.5" x2="278.0" y2="99.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="102.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">7</text><line x1="22.0" y1="84.0" x2="278.0" y2="84.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="87.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">8</text><line x1="22.0" y1="68.5" x2="278.0" y2="68.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="71.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">9</text><line x1="22.0" y1="53.0" x2="278.0" y2="53.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="56.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">10</text><line x1="22.0" y1="37.5" x2="278.0" y2="37.5" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="40.5" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">11</text><line x1="22.0" y1="22.0" x2="278.0" y2="22.0" stroke="#334155" stroke-width="0.6"/><text x="16.0" y="25.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="normal">12</text><line x1="22.0" y1="208.0" x2="278.0" y2="208.0" stroke="#94a3b8" stroke-width="1.4"/><line x1="22.0" y1="208.0" x2="22.0" y2="22.0" stroke="#94a3b8" stroke-width="1.4"/><text x="274.0" y="202.0" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="normal">x</text><text x="30.0" y="34.0" font-size="12" fill="#94a3b8" text-anchor="start" font-weight="normal">y</text><polyline points="43.6,24.0 44.8,33.6 45.9,42.2 47.1,50.0 48.3,57.1 49.5,63.6 50.7,69.6 51.9,75.1 53.0,80.2 54.2,84.9 55.4,89.2 56.6,93.3 57.8,97.1 59.0,100.6 60.1,104.0 61.3,107.1 62.5,110.1 63.7,112.8 64.9,115.5 66.1,117.9 67.2,120.3 68.4,122.5 69.6,124.7 70.8,126.7 72.0,128.6 73.2,130.5 74.4,132.2 75.5,133.9 76.7,135.5 77.9,137.0 79.1,138.5 80.3,139.9 81.5,141.3 82.6,142.6 83.8,143.8 85.0,145.0 86.2,146.2 87.4,147.3 88.6,148.4 89.7,149.4 90.9,150.4 92.1,151.4 93.3,152.3 94.5,153.3 95.7,154.1 96.8,155.0 98.0,155.8 99.2,156.6 100.4,157.4 101.6,158.1 102.8,158.9 104.0,159.6 105.1,160.3 106.3,160.9 107.5,161.6 108.7,162.2 109.9,162.8 111.1,163.4 112.2,164.0 113.4,164.6 114.6,165.2 115.8,165.7 117.0,166.2 118.2,166.7 119.3,167.2 120.5,167.7 121.7,168.2 122.9,168.7 124.1,169.1 125.3,169.6 126.4,170.0 127.6,170.4 128.8,170.9 130.0,171.3 131.2,171.7 132.4,172.0 133.6,172.4 134.7,172.8 135.9,173.2 137.1,173.5 138.3,173.9 139.5,174.2 140.7,174.6 141.8,174.9 143.0,175.2 144.2,175.5 145.4,175.8 146.6,176.1 147.8,176.4 148.9,176.7 150.1,177.0 151.3,177.3 152.5,177.6 153.7,177.9 154.9,178.1 156.0,178.4 157.2,178.7 158.4,178.9 159.6,179.2 160.8,179.4 162.0,179.7 163.2,179.9 164.3,180.1 165.5,180.4 166.7,180.6 167.9,180.8 169.1,181.0 170.3,181.2 171.4,181.4 172.6,181.7 173.8,181.9 175.0,182.1 176.2,182.3 177.4,182.5 178.5,182.7 179.7,182.8 180.9,183.0 182.1,183.2 183.3,183.4 184.5,183.6 185.6,183.8 186.8,183.9 188.0,184.1 189.2,184.3 190.4,184.4 191.6,184.6 192.8,184.8 193.9,184.9 195.1,185.1 196.3,185.2 197.5,185.4 198.7,185.5 199.9,185.7 201.0,185.8 202.2,186.0 203.4,186.1 204.6,186.3 205.8,186.4 207.0,186.5 208.1,186.7 209.3,186.8 210.5,187.0 211.7,187.1 212.9,187.2 214.1,187.3 215.2,187.5 216.4,187.6 217.6,187.7 218.8,187.8 220.0,188.0 221.2,188.1 222.4,188.2 223.5,188.3 224.7,188.4 225.9,188.5 227.1,188.7 228.3,188.8 229.5,188.9 230.6,189.0 231.8,189.1 233.0,189.2 234.2,189.3 235.4,189.4 236.6,189.5 237.7,189.6 238.9,189.7 240.1,189.8 241.3,189.9 242.5,190.0 243.7,190.1 244.8,190.2 246.0,190.3 247.2,190.4 248.4,190.5 249.6,190.6 250.8,190.7 252.0,190.7 253.1,190.8 254.3,190.9 255.5,191.0 256.7,191.1 257.9,191.2 259.1,191.3 260.2,191.3 261.4,191.4 262.6,191.5 263.8,191.6 265.0,191.7 266.2,191.7 267.3,191.8 268.5,191.9 269.7,192.0 270.9,192.1 272.1,192.1 273.3,192.2 274.4,192.3 275.6,192.4 276.8,192.4 278.0,192.5" fill="none" stroke="#f472b6" stroke-width="2.5"/><circle cx="64.7" cy="115.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="70.7" y="109.0" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">(2, 6)</text><circle cx="86.0" cy="146.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="92.0" y="140.0" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">(3, 4)</text><circle cx="150.0" cy="177.0" r="4" stroke="#fbbf24" stroke-width="2" fill="#fbbf24"/><text x="156.0" y="171.0" font-size="11" fill="#fbbf24" text-anchor="start" font-weight="normal">(6, 2)</text><text x="182.0" y="155.3" font-size="11" fill="#f472b6" text-anchor="start" font-weight="normal">y = 12/x</text></svg><div class="figcap">Inversa: hipérbola. x · y = 12 siempre.</div></div>
 
-### Regla de Tres
+Regla de tres inversa: si x₁ → y₁ y x₂ → ?, entonces **? = x₁ · y₁ / x₂** (se multiplica en línea y se divide).
 
-**Directa:**
-| x₁ | → | y₁ |
-| x₂ | → | y₂ |
+### Cómo identificar cuál es
 
-y₂ = y₁ × (x₂/x₁)
+| Pregunta | Tipo | Ejemplo |
+|---|---|---|
+| ¿Más de uno → más del otro? | Directa | más kg → más precio |
+| ¿Más de uno → menos del otro? | Inversa | más obreros → menos días |
+| ¿Más velocidad → menos tiempo? | Inversa | mismo camino, auto más rápido |
 
-**Inversa:**
-| x₁ | → | y₁ |
-| x₂ | → | y₂ |
-
-y₂ = y₁ × (x₁/x₂)
-
----
-
-### Cómo Identificar
-
-| Tipo | Pregunta clave | Ejemplo |
-|------|----------------|---------|
-| **Directa** | ¿Más de uno → más de otro? | Más kg → más precio |
-| **Inversa** | ¿Más de uno → menos de otro? | Más obreros → menos días |
+<div class="alerta">⚠️ Que ambas crezcan no basta: tienen que crecer en la <b>misma razón</b>. La edad y la estatura crecen juntas, pero no son proporcionales.</div>
 
 ### Síntesis PAES
-✅ Directa: k = y/x constante, y = kx
-✅ Inversa: k = x·y constante, y = k/x
-✅ Más obreros = menos tiempo (inversa)
-✅ Más cantidad = más precio (directa)`,
+✅ Directa: y/x = k constante, y = kx, recta por el origen
+✅ Inversa: x · y = k constante, y = k/x, hipérbola
+✅ Directa → división; inversa → multiplicación
+✅ Porcentajes = proporcionalidad directa → regla de tres directa`,
 
 "Transformaciones isométricas": `## Transformaciones Isométricas
 
@@ -7257,16 +7544,19 @@ function seleccionarMateria(key) {
     <div class="p-4 border-b border-slate-700 font-semibold text-blue-400 flex items-center gap-2">
       📚 Temas disponibles
     </div>
-    ${temas.map(tema => {
-      const tieneResumen = RESUMENES[tema];
-      return `
-        <button onclick="mostrarResumen('${tema}')"
-          class="sidebar-item w-full text-left p-4 text-sm hover:bg-blue-600/30 border-b border-slate-700/50 flex items-center gap-2 ${tieneResumen ? '' : 'opacity-50'}">
-          <span class="${tieneResumen ? 'star' : 'text-slate-500'}">${tieneResumen ? '★' : '○'}</span> 
-          <span>${tema}</span>
-        </button>
-      `;
-    }).join('')}
+    ${(EJES_POR_MATERIA[key] || [{ eje: null, temas }]).map(grupo => `
+      ${grupo.eje ? `<div class="eje-titulo">${grupo.eje}</div>` : ''}
+      ${grupo.temas.map(tema => {
+        const tieneResumen = RESUMENES[tema];
+        return `
+          <button onclick="mostrarResumen('${tema}')"
+            class="sidebar-item w-full text-left p-4 text-sm hover:bg-blue-600/30 border-b border-slate-700/50 flex items-center gap-2 ${tieneResumen ? '' : 'opacity-50'}">
+            <span class="${tieneResumen ? 'star' : 'text-slate-500'}">${tieneResumen ? '★' : '○'}</span> 
+            <span>${tema}</span>
+          </button>
+        `;
+      }).join('')}
+    `).join('')}
   `;
   
   document.getElementById('content').innerHTML = `
@@ -7306,7 +7596,7 @@ function mostrarResumen(tema) {
         <p class="text-white/60 text-sm mt-1">${mat.nombre}</p>
       </div>
       <div class="p-6 prose max-w-none text-slate-200">
-        ${marked.parse(resumen)}
+        ${marked.parse(resumen, { breaks: true })}
       </div>
     </div>
   `;
