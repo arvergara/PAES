@@ -12,6 +12,7 @@ import { useThemeColors } from '../hooks/useThemeColors';
 import type { PausedSession } from '../hooks/useTestSession';
 import { ErrorTagPrompt, type ErrorTag } from './ErrorTagPrompt';
 import toast from 'react-hot-toast';
+import { formatTimeOption } from './SettingsMenu';
 
 interface ReadingTestModeProps {
   subject: Subject;
@@ -573,7 +574,7 @@ export function ReadingTestMode({
             <Clock className="w-5 h-5" />
             <span>
               Tienes <span className="font-bold">{readingTime} minutos</span> para leer el texto. 
-              Luego tendrás <span className="font-bold">{timePerQuestion} min</span> por cada una de las {totalQuestions} preguntas.
+              Luego tendrás <span className="font-bold">{formatTimeOption(timePerQuestion)}</span> por cada una de las {totalQuestions} preguntas.
             </span>
           </div>
         </div>
