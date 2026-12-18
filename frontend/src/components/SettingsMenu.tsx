@@ -42,8 +42,8 @@ const OFFICIAL_TIME: ModeTimeSettings = {
   H: officialPerQuestion('H'),
 };
 
-// Modo Test: M1 parte con 2 min 15 s (pedido del equipo); el resto, el tiempo oficial por pregunta.
-const DEFAULT_TEST_TIME: ModeTimeSettings = { ...OFFICIAL_TIME, M1: 2.25 };
+// Modo Test: también parte del tiempo oficial por pregunta (ajustable por materia).
+const DEFAULT_TEST_TIME: ModeTimeSettings = { ...OFFICIAL_TIME };
 
 // Límites y paso del ajuste manual (en minutos).
 const MIN_TIME = 0.25;
@@ -814,7 +814,7 @@ export function SettingsModal({
                           className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
                         >
                           Volver a {formatTimeOption(defaultSettings[activeTab][subject])}
-                          {activeTab === 'paes' || subject !== 'M1' ? ' (oficial)' : ''}
+                          {' (oficial)'}
                         </button>
                       )}
                     </div>
