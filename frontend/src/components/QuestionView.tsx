@@ -4,6 +4,7 @@ import { useThemeColors } from '../hooks/useThemeColors';
 import type { Question } from '../types';
 import { QuestionContent } from './QuestionContent';
 import { ReportQuestionModal } from './ReportQuestionModal';
+import { FlagQuestionButton } from './FlagQuestionButton';
 
 const SUPABASE_STORAGE_URL = 'https://bmsmmlymsjpydpealmcw.supabase.co/storage/v1/object/public/questions-images';
 
@@ -86,7 +87,12 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="flex justify-end mb-2">
+      <div className="flex justify-end items-center gap-4 mb-2">
+        <FlagQuestionButton
+          question={question}
+          userAnswer={answer}
+          wasCorrect={shouldShowResult && answer ? answer === question.correctAnswer.toLowerCase() : null}
+        />
         <button
           type="button"
           onClick={() => setReportOpen(true)}

@@ -12,6 +12,8 @@ import { PAESMode } from './components/PAESMode';
 import { ReviewMode } from './components/ReviewMode';
 import { StrengthsModal } from './components/StrengthsModal';
 import { RecuperablesModal } from './components/RecuperablesModal';
+import { ReinforcementModal } from './components/ReinforcementModal';
+import { ReinforcementEntry } from './components/ReinforcementEntry';
 import { MasteryMapModal } from './components/MasteryMapModal';
 import { NextStepPanel } from './components/NextStepPanel';
 import { useTimeSettings } from './components/SettingsMenu';
@@ -165,6 +167,7 @@ function AuthenticatedApp({ userId }: AuthenticatedAppProps) {
   const [showStrengthsModal, setShowStrengthsModal] = useState(false);
   const [showRecuperablesModal, setShowRecuperablesModal] = useState(false);
   const [showMasteryModal, setShowMasteryModal] = useState(false);
+  const [showReinforcementModal, setShowReinforcementModal] = useState(false);
   const [retestIds, setRetestIds] = useState<string[] | null>(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [pendingSubject, setPendingSubject] = useState<Subject | null>(null);
@@ -295,6 +298,7 @@ function AuthenticatedApp({ userId }: AuthenticatedAppProps) {
     if (ids.length === 0) return;
     setShowRecuperablesModal(false);
     setShowMasteryModal(false);
+    setShowReinforcementModal(false);
     setResumeData(null);
     setRetestIds(ids);
     setSelectedSubject(subject);
@@ -494,6 +498,7 @@ function AuthenticatedApp({ userId }: AuthenticatedAppProps) {
           onOpenRecuperables={() => setShowRecuperablesModal(true)}
           onOpenStrengths={() => setShowStrengthsModal(true)}
         />
+        <ReinforcementEntry onOpen={() => setShowReinforcementModal(true)} />
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 text-center">O practica libre por materia</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {subjects.map((subject) => (
@@ -552,6 +557,12 @@ function AuthenticatedApp({ userId }: AuthenticatedAppProps) {
         isOpen={showRecuperablesModal}
         onClose={() => setShowRecuperablesModal(false)}
         onRetest={handleStartRetest}
+      />
+
+      <ReinforcementModal
+        isOpen={showReinforcementModal}
+        onClose={() => setShowReinforcementModal(false)}
+        onStartGuide={handleStartRetest}
       />
 
       <MasteryMapModal
