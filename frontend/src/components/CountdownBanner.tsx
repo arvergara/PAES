@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Calendar, X } from 'lucide-react';
-
-const PAES_DATE = '2026-11-24T00:00:00';
+import { NEXT_PAES, daysUntilNextPaes } from '../config/paesDate';
 
 export function CountdownBanner() {
   const [daysLeft, setDaysLeft] = useState(0);
@@ -11,13 +10,7 @@ export function CountdownBanner() {
     const dismissed = localStorage.getItem('countdownBannerDismissed');
     if (dismissed === 'true') setIsDismissed(true);
 
-    const calculateDays = () => {
-      const now = new Date();
-      const paesDate = new Date(PAES_DATE);
-      const diffTime = paesDate.getTime() - now.getTime();
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      setDaysLeft(Math.max(0, diffDays));
-    };
+    const calculateDays = () => setDaysLeft(daysUntilNextPaes());
 
     calculateDays();
     const interval = setInterval(calculateDays, 60000);
@@ -41,8 +34,10 @@ export function CountdownBanner() {
               <Calendar className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white">PAES 2026</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">24 de noviembre</p>
+              <h3 className="font-semibold text-gray-900 dark:text-white">{NEXT_PAES.NAME}</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                {NEXT_PAES.LABEL}{!NEXT_PAES.CONFIRMED && ' · fecha estimada'}
+              </p>
             </div>
           </div>
           <button
