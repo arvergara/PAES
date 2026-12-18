@@ -11,6 +11,10 @@ interface ContentModalProps {
 
 type SubjectKey = 'M1' | 'M2' | 'L' | 'C' | 'H';
 
+// Materias cuyo índice en public/resumenes.html (EJES_POR_MATERIA) usa exactamente
+// los mismos ejes y temas que este temario. Si cambias un nombre aquí, cámbialo allá.
+const RESUMEN_INDEXADO: SubjectKey[] = ['M1'];
+
 interface SubjectContent {
   name: string;
   shortName: string;
@@ -841,6 +845,20 @@ function SubjectDetail({ subjectKey, content, onBack }: {
                             <GraduationCap className="w-4 h-4" />
                             Estudiar este tema: resumen, ejemplos y ejercicios
                           </button>
+                        </div>
+                      )}
+
+                      {expandedTemas[temaKey] && RESUMEN_INDEXADO.includes(subjectKey) && (
+                        <div className="px-3 pb-2">
+                          <a
+                            href={`/resumenes.html#${subjectKey}/${encodeURIComponent(tema.name)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold text-gray-200 border border-gray-600 hover:bg-gray-700/50 transition-colors"
+                          >
+                            <BookOpen className="w-4 h-4" />
+                            Ver resumen de este contenido
+                          </a>
                         </div>
                       )}
 

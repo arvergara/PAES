@@ -85,15 +85,42 @@ const TEMAS_POR_MATERIA = {
   'CQ': ['Estructura atómica', 'Enlace químico', 'Reacciones químicas', 'Estequiometría', 'Soluciones químicas', 'Ácidos y bases', 'Química orgánica', 'Sustancias y mezclas']
 };
 
-// Agrupación por eje temático (DEMRE). Si una materia no aparece, el menú se muestra como lista simple.
+// Índice por eje = temario oficial que muestra "Contenidos PAES" (src/components/ContentModal.tsx).
+// Los nombres de eje y tema deben ser idénticos a los de allá: ContentModal enlaza a
+// resumenes.html#M1/<tema>. Cada tema muestra uno o más resúmenes de RESUMENES, en orden.
 const EJES_POR_MATERIA = {
   'M1': [
-    { eje: 'Eje Números', temas: ['Números enteros', 'Números racionales', 'Potencias y raíces', 'Porcentajes'] },
-    { eje: 'Eje Álgebra y funciones', temas: ['Expresiones algebraicas', 'Proporcionalidad', 'Ecuaciones de primer grado', 'Sistemas de ecuaciones', 'Inecuaciones', 'Funciones', 'Función cuadrática'] },
-    { eje: 'Eje Geometría', temas: ['Geometría', 'Cuerpos geométricos', 'Transformaciones isométricas'] },
-    { eje: 'Eje Probabilidad y estadística', temas: ['Probabilidad y estadística'] }
+    { eje: 'Números', temas: [
+      { nombre: 'Conjunto de los números enteros y racionales', resumenes: ['Números enteros', 'Números racionales'] },
+      { nombre: 'Porcentaje', resumenes: ['Porcentajes'] },
+      { nombre: 'Potencias y raíces enésimas', resumenes: ['Potencias y raíces'] }
+    ] },
+    { eje: 'Álgebra y Funciones', temas: [
+      { nombre: 'Expresiones algebraicas', resumenes: ['Expresiones algebraicas'] },
+      { nombre: 'Proporcionalidad', resumenes: ['Proporcionalidad'] },
+      { nombre: 'Ecuaciones e inecuaciones de primer grado', resumenes: ['Ecuaciones de primer grado', 'Inecuaciones'] },
+      { nombre: 'Sistemas de ecuaciones lineales (2x2)', resumenes: ['Sistemas de ecuaciones'] },
+      { nombre: 'Función lineal y afín', resumenes: ['Funciones'] },
+      { nombre: 'Función cuadrática', resumenes: ['Función cuadrática'] }
+    ] },
+    { eje: 'Geometría', temas: [
+      { nombre: 'Figuras geométricas', resumenes: ['Geometría'] },
+      { nombre: 'Cuerpos geométricos', resumenes: ['Cuerpos geométricos'] },
+      { nombre: 'Transformaciones isométricas', resumenes: ['Transformaciones isométricas'] }
+    ] },
+    { eje: 'Probabilidad y Estadística', temas: [
+      { nombre: 'Representación de datos a través de tablas y gráficos', resumenes: ['Probabilidad y estadística'] },
+      { nombre: 'Medidas de posición', resumenes: ['Probabilidad y estadística'] },
+      { nombre: 'Reglas de las probabilidades', resumenes: ['Probabilidad y estadística'] }
+    ] }
   ]
 };
+
+// Lista de temas de una materia como [{ nombre, resumenes }], con o sin ejes.
+function temasDeMateria(key) {
+  if (EJES_POR_MATERIA[key]) return EJES_POR_MATERIA[key].flatMap(g => g.temas);
+  return (TEMAS_POR_MATERIA[key] || []).map(t => ({ nombre: t, resumenes: [t] }));
+}
 
 // =====================================================
 // RESÚMENES COMPLETOS Y EXTENSOS
@@ -7507,7 +7534,7 @@ function init() {
 function renderMaterias() {
   const container = document.getElementById('materias-grid');
   container.innerHTML = Object.entries(MATERIAS).map(([key, mat]) => {
-    const temas = TEMAS_POR_MATERIA[key] || [];
+    const temas = temasDeMateria(key);
     return `
       <button onclick="seleccionarMateria('${key}')" 
         class="materia-btn bg-gradient-to-br ${mat.color} p-6 rounded-2xl text-left shadow-lg border border-white/10 min-h-[140px] flex flex-col justify-between">
@@ -7524,7 +7551,7 @@ function renderMaterias() {
 function seleccionarMateria(key) {
   materiaActual = key;
   const mat = MATERIAS[key];
-  const temas = TEMAS_POR_MATERIA[key] || [];
+  const temas = temasDeMateria(key);
   
   document.getElementById('materias-grid').innerHTML = `
     <div class="col-span-full bg-gradient-to-r ${mat.color} p-5 rounded-xl flex items-center gap-4 border border-white/10">
@@ -7545,14 +7572,14 @@ function seleccionarMateria(key) {
       📚 Temas disponibles
     </div>
     ${(EJES_POR_MATERIA[key] || [{ eje: null, temas }]).map(grupo => `
-      ${grupo.eje ? `<div class="eje-titulo">${grupo.eje}</div>` : ''}
+      ${grupo.eje ? `<div class="eje-titulo">Eje ${grupo.eje}</div>` : ''}
       ${grupo.temas.map(tema => {
-        const tieneResumen = RESUMENES[tema];
+        const tieneResumen = tema.resumenes.some(r => RESUMENES[r]);
         return `
-          <button onclick="mostrarResumen('${tema}')"
+          <button onclick="mostrarTema(this.dataset.tema)" data-tema="${tema.nombre}"
             class="sidebar-item w-full text-left p-4 text-sm hover:bg-blue-600/30 border-b border-slate-700/50 flex items-center gap-2 ${tieneResumen ? '' : 'opacity-50'}">
             <span class="${tieneResumen ? 'star' : 'text-slate-500'}">${tieneResumen ? '★' : '○'}</span> 
-            <span>${tema}</span>
+            <span>${tema.nombre}</span>
           </button>
         `;
       }).join('')}
@@ -7568,42 +7595,57 @@ function seleccionarMateria(key) {
   `;
 }
 
-function mostrarResumen(tema) {
+function mostrarTema(nombre) {
   const mat = MATERIAS[materiaActual];
-  const resumen = RESUMENES[tema];
-  
-  if (!resumen) {
+  const tema = temasDeMateria(materiaActual).find(t => t.nombre === nombre);
+  if (!tema) return;
+  const partes = tema.resumenes.filter(r => RESUMENES[r]);
+
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.toggle('active', el.dataset.tema === nombre));
+  history.replaceState(null, '', '#' + materiaActual + '/' + encodeURIComponent(nombre));
+
+  if (partes.length === 0) {
     document.getElementById('content').innerHTML = `
       <div class="bg-slate-800 rounded-xl p-8 text-center border border-slate-700">
         <div class="text-6xl mb-4">🚧</div>
-        <h3 class="text-xl font-semibold mb-2">${tema}</h3>
+        <h3 class="text-xl font-semibold mb-2">${nombre}</h3>
         <p class="text-slate-400">Este resumen está en desarrollo.</p>
       </div>
     `;
     return;
   }
-  
-  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
-  event.target.closest('.sidebar-item')?.classList.add('active');
-  
+
   document.getElementById('content').innerHTML = `
     <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
       <div class="bg-gradient-to-r ${mat.color} p-6">
         <div class="flex items-center gap-3">
           <span class="star text-3xl">★</span>
-          <h2 class="text-2xl font-bold">${tema}</h2>
+          <h2 class="text-2xl font-bold">${nombre}</h2>
         </div>
         <p class="text-white/60 text-sm mt-1">${mat.nombre}</p>
       </div>
       <div class="p-6 prose max-w-none text-slate-200">
-        ${marked.parse(resumen, { breaks: true })}
+        ${partes.map(r => marked.parse(RESUMENES[r], { breaks: true })).join('<hr>')}
       </div>
     </div>
   `;
+  window.scrollTo({ top: 0 });
+}
+
+// Abre materia y tema desde la URL: resumenes.html#M1/<tema>
+function abrirDesdeHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return;
+  const [key, ...resto] = h.split('/');
+  if (!MATERIAS[key]) return;
+  seleccionarMateria(key);
+  const nombre = resto.join('/');
+  if (nombre) mostrarTema(nombre);
 }
 
 function volverMaterias() {
   materiaActual = null;
+  history.replaceState(null, '', location.pathname);
   document.getElementById('sidebar').classList.add('hidden');
   document.getElementById('sidebar').querySelector('div').innerHTML = '';
   document.getElementById('content').innerHTML = '';
@@ -7612,6 +7654,7 @@ function volverMaterias() {
 }
 
 init();
+abrirDesdeHash();
   </script>
 </body>
 </html>
