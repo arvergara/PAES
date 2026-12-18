@@ -47,6 +47,8 @@ export interface Question {
   metadata?: Record<string, unknown>;
   reading_id?: number;
   question_number?: number;
+  /** Identificador único y visible (ej. M1_00967). */
+  ref_code?: string;
   topic?: string;
   classification_confidence?: number;
   ai_classification?: {

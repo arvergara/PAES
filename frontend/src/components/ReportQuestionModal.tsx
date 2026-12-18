@@ -1,12 +1,18 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { X, Flag } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { reportQuestion, type QuestionReportReason } from '../lib/questions';
+import {
+  reportQuestion,
+  ReportQuestionError,
+  type QuestionReportReason,
+} from '../lib/questions';
+import { useQuestionRefCode } from './QuestionIdBadge';
 
 interface ReportQuestionModalProps {
   isOpen: boolean;
   onClose: () => void;
   questionId: string;
+  refCode?: string | null;
   userAnswer?: string | null;
 }
 
@@ -47,16 +53,20 @@ export function ReportQuestionModal({
   isOpen,
   onClose,
   questionId,
+  refCode,
   userAnswer,
 }: ReportQuestionModalProps) {
+  const code = useQuestionRefCode(questionId, refCode);
   const [reason, setReason] = useState<QuestionReportReason | null>(null);
   const [details, setDetails] = useState('');
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState<{ message: string; technical?: string } | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setReason(null);
       setDetails('');
+      setSubmitError(null);
     }
   }, [isOpen]);
 
@@ -77,6 +87,7 @@ export function ReportQuestionModal({
       return;
     }
     setLoading(true);
+    setSubmitError(null);
     try {
       await reportQuestion({
         questionId,
@@ -84,10 +95,17 @@ export function ReportQuestionModal({
         details,
         userAnswer,
       });
-      toast.success('¡Gracias! Revisaremos tu reporte pronto.');
+      toast.success(`¡Gracias! Revisaremos la pregunta #${code} pronto.`);
       onClose();
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Error al enviar';
+      const message = error instanceof Error ? error.message : 'No se pudo enviar el reporte.';
+      const technical =
+        error instanceof ReportQuestionError
+          ? error.technical
+          : error instanceof Error
+            ? undefined
+            : String(error);
+      setSubmitError({ message, technical });
       toast.error(message);
     } finally {
       setLoading(false);
@@ -109,6 +127,7 @@ export function ReportQuestionModal({
             <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
               Reportar problema
             </h2>
+            <span className="text-xs font-mono text-gray-400">#{code}</span>
           </div>
           <button
             onClick={onClose}
@@ -170,6 +189,20 @@ export function ReportQuestionModal({
               {details.length}/500
             </div>
           </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="rounded-lg border border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-900/20 p-3 text-sm text-red-700 dark:text-red-300"
+            >
+              <p className="font-medium">{submitError.message}</p>
+              {submitError.technical && (
+                <p className="mt-1 text-xs font-mono break-words opacity-80">
+                  Detalle: {submitError.technical}
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="flex gap-2 pt-2">
             <button

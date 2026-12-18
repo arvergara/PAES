@@ -25,7 +25,8 @@ const VIEW_SELECT = `
   reading_text_id,
   question_number,
   image_url,
-  distractor_diagnosis
+  distractor_diagnosis,
+  ref_code
 `;
 
 const TABLE_SELECT = `
@@ -46,7 +47,8 @@ const TABLE_SELECT = `
   reading_text_id,
   question_number,
   image_url,
-  distractor_diagnosis
+  distractor_diagnosis,
+  ref_code
 `;
 
 const OPTION_LABELS = ['a', 'b', 'c', 'd', 'e'];
@@ -249,6 +251,7 @@ function mapQuestion(row: any): Question {
     metadata: row.metadata || undefined,
     reading_text_id: row.reading_text_id || undefined,
     question_number: row.question_number || undefined,
+    ref_code: row.ref_code || undefined,
     image_url: row.image_url || undefined,  // NUEVO: campo para imágenes de Storage
   };
 }
@@ -320,11 +323,17 @@ export async function reportQuestion({
   details,
   userAnswer,
 }: ReportQuestionInput): Promise<void> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) {
-    throw new Error('Debes iniciar sesión para reportar un problema');
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) {
+    if (authError) console.error('Error reporting question (auth):', authError);
+    throw new ReportQuestionError(
+      'Tu sesión expiró o no has iniciado sesión. Vuelve a entrar e intenta de nuevo.',
+      authError?.message,
+    );
   }
 
+  // Sin .select(): el usuario no necesita leer la fila de vuelta y así el
+  // insert no depende de la policy de SELECT.
   const { error } = await supabase.from('question_reports').insert({
     question_id: questionId,
     user_id: user.id,
@@ -334,9 +343,66 @@ export async function reportQuestion({
   });
 
   if (error) {
-    console.error('Error reporting question:', error);
-    throw new Error('No se pudo enviar el reporte. Intenta nuevamente.');
+    console.error('Error reporting question:', {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
+    throw new ReportQuestionError(describeReportError(error), formatPgError(error));
   }
+}
+
+/** Error con un mensaje legible y el detalle técnico (código Postgres/PostgREST). */
+export class ReportQuestionError extends Error {
+  technical?: string;
+  constructor(message: string, technical?: string) {
+    super(message);
+    this.name = 'ReportQuestionError';
+    this.technical = technical;
+  }
+}
+
+interface PgLikeError {
+  code?: string;
+  message?: string;
+  details?: string | null;
+  hint?: string | null;
+}
+
+function formatPgError(error: PgLikeError): string {
+  return [error.code, error.message].filter(Boolean).join(': ');
+}
+
+/**
+ * Traduce los errores conocidos de Supabase/PostgREST a la causa real, para que
+ * el modal no muestre siempre el mismo "intenta nuevamente".
+ */
+function describeReportError(error: PgLikeError): string {
+  const msg = (error.message ?? '').toLowerCase();
+  switch (error.code) {
+    case '42P01': // relation does not exist
+    case 'PGRST205': // table not in schema cache
+      return 'La tabla de reportes no existe en la base de datos (falta aplicar la migración).';
+    case '42703': // undefined column
+    case 'PGRST204': // column not in schema cache
+      return 'La tabla de reportes tiene un esquema antiguo (falta aplicar la migración).';
+    case '42501': // RLS / permisos
+      return 'La base de datos rechazó el reporte por permisos (política RLS o GRANT faltante).';
+    case '23503': // FK
+      return 'Esta pregunta ya no existe en la base de datos, no se pudo asociar el reporte.';
+    case '23514': // check constraint
+      return 'La base de datos no acepta este motivo de reporte (restricción desactualizada).';
+    case '23502': // not null
+      return 'La tabla de reportes exige un campo que la app no envía (esquema desactualizado).';
+    case 'PGRST301':
+    case 'PGRST303':
+      return 'Tu sesión expiró. Vuelve a iniciar sesión e intenta de nuevo.';
+  }
+  if (msg.includes('failed to fetch') || msg.includes('network')) {
+    return 'No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.';
+  }
+  return 'No se pudo enviar el reporte.';
 }
 
 export type QuestionReportStatus = 'open' | 'reviewing' | 'resolved' | 'rejected';
@@ -354,6 +420,7 @@ export interface AdminReportRow {
   resolution_note: string | null;
   question: {
     id: string;
+    ref_code: string | null;
     subject: string;
     area_tematica: string | null;
     tema: string | null;
@@ -387,7 +454,7 @@ export async function getAdminReports(
       id, created_at, status, reason, details, user_answer,
       user_id, reviewed_at, reviewed_by, resolution_note,
       question:questions!inner (
-        id, subject, area_tematica, tema, subtema, content,
+        id, ref_code, subject, area_tematica, tema, subtema, content,
         correct_answer, options, explanation, origen, image_url
       )
     `)
@@ -452,15 +519,95 @@ export async function updateReportStatus(
     patch.resolution_note = resolutionNote?.trim() || null;
   }
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('question_reports')
     .update(patch)
-    .eq('id', reportId);
+    .eq('id', reportId)
+    .select('id');
 
   if (error) {
     console.error('Error updating report:', error);
-    throw new Error('No se pudo actualizar el reporte');
+    throw new Error(`No se pudo actualizar el reporte (${formatPgError(error)})`);
   }
+  // Si RLS bloquea el UPDATE, Postgres no da error: simplemente actualiza 0 filas.
+  if (!data || data.length === 0) {
+    throw new Error(
+      'La base de datos no dejó actualizar el reporte. Revisa que tu usuario sea admin (profiles.is_admin).'
+    );
+  }
+}
+
+export interface QuestionCorrection {
+  content: string;
+  options: Record<string, string>;
+  correct_answer: string;
+  explanation: string | null;
+}
+
+/**
+ * Corrige una pregunta desde el panel de reportes (solo admins, validado por RLS)
+ * y, si se pide, marca como corregidos todos los reportes abiertos de esa pregunta.
+ * Devuelve cuántos reportes se cerraron.
+ */
+export async function saveQuestionCorrection(
+  questionId: string,
+  correction: QuestionCorrection,
+  options: { resolveReports?: boolean; resolutionNote?: string | null } = {}
+): Promise<number> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('No autenticado');
+
+  const correct = correction.correct_answer.trim().toLowerCase();
+  if (!['a', 'b', 'c', 'd', 'e'].includes(correct)) {
+    throw new Error('La clave debe ser una letra entre A y E');
+  }
+  const cleanOptions: Record<string, string> = {};
+  for (const [k, v] of Object.entries(correction.options)) {
+    if (v.trim()) cleanOptions[k] = v.trim();
+  }
+
+  const { data, error } = await supabase
+    .from('questions')
+    .update({
+      content: correction.content.trim(),
+      options: cleanOptions,
+      correct_answer: correct,
+      explanation: correction.explanation?.trim() || null,
+    } as never)
+    .eq('id', questionId)
+    .select('id');
+
+  if (error) {
+    console.error('Error saving question correction:', error);
+    throw new Error(`No se pudo guardar la pregunta (${formatPgError(error)})`);
+  }
+  if (!data || data.length === 0) {
+    throw new Error(
+      'La base de datos no dejó editar la pregunta: falta aplicar la migración 20261216_reportes_admin_y_ref_code.sql.'
+    );
+  }
+
+  if (!options.resolveReports) return 0;
+
+  const { data: closed, error: closeError } = await supabase
+    .from('question_reports')
+    .update({
+      status: 'resolved',
+      reviewed_at: new Date().toISOString(),
+      reviewed_by: user.id,
+      resolution_note: options.resolutionNote?.trim() || null,
+    } as never)
+    .eq('question_id', questionId)
+    .in('status', ['open', 'reviewing'])
+    .select('id');
+
+  if (closeError) {
+    console.error('Error closing reports:', closeError);
+    throw new Error(
+      `La pregunta se guardó, pero no se pudieron cerrar sus reportes (${formatPgError(closeError)})`
+    );
+  }
+  return closed?.length ?? 0;
 }
 
 export async function bulkUpdateReportStatus(

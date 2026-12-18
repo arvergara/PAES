@@ -5,6 +5,7 @@ import type { Question } from '../types';
 import { QuestionContent } from './QuestionContent';
 import { ReportQuestionModal } from './ReportQuestionModal';
 import { FlagQuestionButton } from './FlagQuestionButton';
+import { QuestionIdBadge } from './QuestionIdBadge';
 
 const SUPABASE_STORAGE_URL = 'https://bmsmmlymsjpydpealmcw.supabase.co/storage/v1/object/public/questions-images';
 
@@ -87,7 +88,9 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="flex justify-end items-center gap-4 mb-2">
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <QuestionIdBadge questionId={question.id} refCode={question.ref_code} />
+        <div className="flex items-center gap-4">
         <FlagQuestionButton
           question={question}
           userAnswer={answer}
@@ -102,6 +105,7 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
           <Flag className="w-3.5 h-3.5" />
           Reportar problema
         </button>
+        </div>
       </div>
 
       {/* Imagen de la pregunta */}
@@ -180,6 +184,7 @@ export function QuestionView({ question, onAnswer, showResult = false, selectedA
         isOpen={reportOpen}
         onClose={() => setReportOpen(false)}
         questionId={question.id}
+        refCode={question.ref_code}
         userAnswer={answer}
       />
     </div>
